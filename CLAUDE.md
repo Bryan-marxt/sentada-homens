@@ -15,6 +15,9 @@ ser preenchidas. Produto só pode ser feito se seguir as etapas."
 - Se, por urgência, algo for feito fora da esteira, grave o resultado na etapa correspondente da oferta (para a tela
   mostrar) e alinhe com o que a esteira produzir depois. Isso é exceção, não caminho.
 - O que a tela mostra é a verdade: oferta "pronta" = todas as etapas preenchidas e revisadas.
+- Vale para PRODUTO NOVO (Igor, 30/11: "a esteira é só de novos produtos"). Criativo novo para produto que já existe
+  no Creative Lab (ex.: modelar anúncios de concorrente para o DanceGo/DGO) não passa pela esteira: vira remessa nova
+  no Creative Lab, com os criativos de referência mapeados na aba "<COD> Spy".
 - Produto novo também nasce no Creative Lab (Igor, 16/11: "não criou o produto em creative lab também"): uma linha em
   `lab_produtos` (código de 3 letras, nome, cor, as 10 abas "<COD> Briefing… <COD> Takes", pasta no Drive "<COD>-BR -
   ANÚNCIOS" ao lado das outras) para cada usuário que tem os outros produtos, e `etapas.producao.produto_takes` da oferta
