@@ -47,3 +47,12 @@ que ser coisa real… a copy também não ficou boa… a gente tá usando a inte
   fica sem nicho.
 - Para modelar copy e criativos, a base de dissecação usa só infoproduto do nicho (ebook, app, curso, guia, método).
 - Regra gravada para os agentes em `ofertas_time_eventos` (`pedido_do_dono`, chaves `nicho` e `analise`).
+
+## Oferta de aplicativo é "App", nunca X1 (Igor, 30/11)
+"O link de destino dela leva pro Google Play… então ele é um aplicativo… gravar isso como regra… e não descartar."
+
+- Anúncio que leva para a Google Play, a App Store ou outra loja de app (ou "instale/baixe o app") = categoria "App"
+  na Spy Library e no garimpo (`src/components/spy/funis.ts` no tgtracker), nunca X1 nem Página.
+- App é infoproduto: não descartar; gravar o link da loja como destino e usar na base de dissecação do nicho.
+- Gravado na skill tg-mineracao (e na cópia `app_config.skill_minerador_spy`) e para os agentes
+  (`ofertas_time_eventos` `pedido_do_dono`, chaves `nicho` e `analise`).
