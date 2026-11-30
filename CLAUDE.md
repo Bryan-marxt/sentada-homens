@@ -71,3 +71,5 @@ que ser coisa real… a copy também não ficou boa… a gente tá usando a inte
   o TEMPLATE BRIEFING ANÚNCIOS (Drive, id 1Z4o1ApzG3DvYx2gSrBq52hHnOTfV5sCBjWwMWd-4MBk) não tem mais Cluster, Fatia de
   Público nem Nível de Consciência (backup: "TEMPLATE BRIEFING ANÚNCIOS (backup antes de simplificar, 30-11)"). Vale para
   todos os produtos; o Apps Script pula campo que não acha no template.
+- Ângulo no briefing é curto e direto, 2 a 6 palavras, sem travessão (Igor, 30/11): "top 3 passos", "marido perdeu
+  tesão no casamento", "o vestido que não entrava".
