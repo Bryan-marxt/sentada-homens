@@ -59,3 +59,11 @@ que ser coisa real… a copy também não ficou boa… a gente tá usando a inte
 - App é infoproduto: não descartar; gravar o link da loja como destino e usar na base de dissecação do nicho.
 - Gravado na skill tg-mineracao (e na cópia `app_config.skill_minerador_spy`) e para os agentes
   (`ofertas_time_eventos` `pedido_do_dono`, chaves `nicho` e `analise`).
+
+## Criativo de produto existente sai como remessa no Creative Lab; DGO fala Zumba (Igor, 30/11)
+"Vc criou a remessa no creative lab, no modelo de briefing padrão com o documento no docs? Esse é o processo, não me mandar aqui." / "Quero usar o nome ZUMBA… o que mais escalamos falava de zumba."
+
+- Anúncio novo para produto que já existe = remessa no Creative Lab pela TG Copy (enviar_documento.py: Google Doc da
+  remessa + linhas em Criativos IA / Remessas IA), feita pela máquina 24h (tarefa `gerar_remessa`). Rascunho no chat
+  ou em doc à parte é só para revisão, nunca a entrega.
+- DanceGo (DGO): usar "Zumba" nos criativos ("Desafio de Zumba de 28 Dias do DanceGo").
