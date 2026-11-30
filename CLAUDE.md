@@ -87,3 +87,14 @@ Vitor: imagem ilimitada no Nano Banana Pro)
   modo "Lower priority" (ilimitado, sem crédito). Higgsfield só se o Google não fizer (ex.: lip sync), avisando o gasto.
 - Gravado em `app_config.render_maquina_prompt` e para os agentes (criativos, edicao, takes).
 - Copy com personagens (novela): "Mari:", "(outra noite)", "CTA DO MEIO:" e placeholders são instrução, nunca vão pro áudio.
+
+## Voz do público no Creative Lab; oferta no dossiê cria o produto sozinha (Igor, 30/11)
+"Na aba de creative lab não tem uma aba com essa pesquisa e com os ângulos extraídos… produto que entrou na aba ofertas e
+foi pro dossiê cria o produto automaticamente no creative lab."
+
+- Creative Lab → Produtos → "Voz do público": mostra o estudo de voz da esteira (oferta com `producao.produto_takes` = o
+  produto) e os estudos pedidos ali (botão "Pedir estudo de voz" → `lab_voz_pedir` → tarefa `voz_produto` na máquina 24h,
+  skill TG Voz; resultado em `lab_voz`). Vale para produto novo e para produto que já existe.
+- Oferta em `lab_ofertas` que chega em dossie/plano_aprovado/producao sem `produto_destino`: herda o `produto_takes` da
+  esteira ou abre tarefa `criar_produto` (Sistema → "Novo produto" na Biblioteca de Ângulos, `produtos.py sincronizar`,
+  Briefing/Produto/Público preenchidos pelo dossiê). Trigger `lab_oferta_cria_produto`.
