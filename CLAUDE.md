@@ -78,3 +78,12 @@ que ser coisa real… a copy também não ficou boa… a gente tá usando a inte
 - Instruções de edição do briefing (Igor, 30/11): simples, cada linha é o que aparece na tela, presa à fala e ao que o
   concorrente modelado faz; gancho visual de 1 a 3 linhas; instruções gerais só REFERÊNCIA + DURAÇÃO + ATENÇÃO.
   Texto das edições em Arial 11, sem negrito, fundo amarelo, centralizado, com linha em branco antes e depois.
+
+## Geração com IA = Google (Veo 3 / Nano Banana Pro), não Higgsfield (Igor, 30/11)
+"Qualquer geração de vídeo ou imagem agora pode jogar no Veo 3 ao invés do Higgsfield… lá é de graça." (e o editor
+Vitor: imagem ilimitada no Nano Banana Pro)
+
+- Vídeo de IA: Veo 3. Imagem de IA: Nano Banana Pro. No Google (Flow / Gemini) logado no Chrome da máquina 24h, sempre no
+  modo "Lower priority" (ilimitado, sem crédito). Higgsfield só se o Google não fizer (ex.: lip sync), avisando o gasto.
+- Gravado em `app_config.render_maquina_prompt` e para os agentes (criativos, edicao, takes).
+- Copy com personagens (novela): "Mari:", "(outra noite)", "CTA DO MEIO:" e placeholders são instrução, nunca vão pro áudio.
