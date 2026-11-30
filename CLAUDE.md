@@ -75,3 +75,6 @@ que ser coisa real… a copy também não ficou boa… a gente tá usando a inte
   tesão no casamento", "o vestido que não entrava".
 - Formato no briefing é só o nome, 1 a 4 palavras, sem descrição nem duração (Igor, 30/11): "novela 3D", "UGC da
   expert", "talking head", "animação 2D". O detalhe vai nas instruções gerais.
+- Instruções de edição do briefing (Igor, 30/11): simples, cada linha é o que aparece na tela, presa à fala e ao que o
+  concorrente modelado faz; gancho visual de 1 a 3 linhas; instruções gerais só REFERÊNCIA + DURAÇÃO + ATENÇÃO.
+  Texto das edições em Arial 11, sem negrito, fundo amarelo, centralizado, com linha em branco antes e depois.
