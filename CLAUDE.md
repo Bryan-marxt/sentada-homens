@@ -73,3 +73,5 @@ que ser coisa real… a copy também não ficou boa… a gente tá usando a inte
   todos os produtos; o Apps Script pula campo que não acha no template.
 - Ângulo no briefing é curto e direto, 2 a 6 palavras, sem travessão (Igor, 30/11): "top 3 passos", "marido perdeu
   tesão no casamento", "o vestido que não entrava".
+- Formato no briefing é só o nome, 1 a 4 palavras, sem descrição nem duração (Igor, 30/11): "novela 3D", "UGC da
+  expert", "talking head", "animação 2D". O detalhe vai nas instruções gerais.
