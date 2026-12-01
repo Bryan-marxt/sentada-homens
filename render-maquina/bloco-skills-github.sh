@@ -15,10 +15,10 @@ if [ -s "$HOME/.github-token" ] && command -v git >/dev/null; then
     novo=$(git -C "$G" rev-parse HEAD)
     if [ "$novo" != "$(cat "$HOME/.claude/skills/.github-versao" 2>/dev/null)" ] && [ -f "$G/SKILL.md" ]; then
       # skill mãe: sem apagar nem sobrescrever o que é só da máquina (chaves, local.json, config.json, estado.json com a
-      # numeração de AD/remessa, histórico, logs)
+      # numeração de AD/remessa, histórico, logs; o Codigo.gs da máquina pode ter o token do Apps Script colado)
       mkdir -p "$SKILL_DIR"
       tar -C "$G" --exclude=./.git --exclude=./skills --exclude=./chaves --exclude=./local.json --exclude=./config.json \
-        --exclude=./estado.json --exclude=./historico --exclude='*.log' -cf - . | tar -C "$SKILL_DIR" -xf -
+        --exclude=./estado.json --exclude=./historico --exclude=./apps-script/Codigo.gs --exclude='*.log' -cf - . | tar -C "$SKILL_DIR" -xf -
       for d in "$G"/skills/tg-*/ "$G"/skills/compradas/*/; do
         [ -f "$d/SKILL.md" ] || continue
         dest="$HOME/.claude/skills/$(basename "$d")"

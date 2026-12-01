@@ -71,7 +71,13 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - Junção pronta no ramo `claude/focused-carson-k6l8yd` da criativos-sda: `skills/` (tg-* e compradas) e
   `scripts/skills_tg/` (gerador e empacotador com caminhos relativos). O pacote gerado do GitHub tem 4.590.629 bytes; o
   do storage, 4.594.877: ~4 KB existem só no pacote da máquina (provável "Processo obrigatório da edição").
-- Tarefa `8e71b560` (prio 125, só leitura): compara o instalado com o GitHub e sobe os diffs. Com o resultado:
+- Comparação feita (tarefas `8e71b560` e `714e1ef5`): na máquina, tg-copy, tg-edicao, tg-mineracao e tg-takes eram
+  mais novas que o GitHub; já foram levadas, idênticas (md5), para o ramo `claude/focused-carson-k6l8yd` da
+  criativos-sda (commit 3f436e4). A skill mãe da máquina é de 16/11 (a do GitHub é a nova). Compradas iguais.
+- FALTA: (1) ok do Igor para levar o ramo para o main da criativos-sda (fast-forward); (2) colocar no
+  render_maquina_script o bloco `render-maquina/bloco-skills-github.sh` antes do bloco do pacote e prefixar o
+  `chamar "{\"acao\":\"skills\"...` com `[ "${GH_OK:-0}" = 1 ] ||`; (3) conferir no log "skills atualizadas do
+  GitHub"; (4) despausar a fila. Com o resultado:
   levar para o GitHub o que só existe na máquina; depois mudar o script para git pull + sincronizar sem apagar
   arquivos locais (chaves/, local.json, estado.json, config.json, historico/).
 
