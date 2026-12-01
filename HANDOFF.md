@@ -55,8 +55,10 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - **Nomes:** "DGO AD00X Hn V2.mp4" (V3 na próxima rodada). Reprovados vão para REPROVADOS.
 
 ## Pendências
-1. Enxugar `render_maquina_prompt` (~44 mil para ~12 mil letras), sem tirar regra, só repetição. O Igor aprovou. Fazer
-   backup antes.
+1. Enxugar `render_maquina_prompt`: já está em ~25,3 mil letras (era 46 mil; backups `backup_01_12c` = original e
+   `backup_01_12g` = estado de 25,4 mil). Só repetição já saiu; o que sobra é regra. Chegar a ~12 mil exige tirar
+   blocos (esquemas da parte TAREFA, animação por código, passo a passo de render) e movê-los para as skills tg-edicao,
+   tg-takes e criativos-sda, que a máquina lê do GitHub. Decisão do Igor antes de seguir.
 2. Montar a tela "Esteira de criativos" no tgtracker (Agentes): cartão por anúncio com etapa, skill, modelo, horários e
    bloqueio, usando `maquina_tarefas`. São 7 etapas com portão: copy, plano, takes, geração de IA, montagem H1 + Lambda,
    revisão, H2/H3 + entrega. Proposto; o Igor ainda não confirmou.
