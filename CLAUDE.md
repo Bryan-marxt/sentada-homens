@@ -146,6 +146,11 @@ executar aqui no terminal."
 - Mão única: a máquina só lê o GitHub (token de leitura). O que mudar numa skill dentro da máquina é sobrescrito em
   até 2 min; por isso a regra 20 da máquina proíbe editar skill lá e manda devolver `sugestao_skill` no resultado,
   que este terminal aplica no GitHub.
+- Skill autocontida (Igor, 01/12: "se eu compactar a skill e mandar para alguém, tem que estar tudo lá"): toda regra
+  de COMO FAZER (edição, copy, takes, mineração) mora na skill. O prompt da máquina (`app_config.render_maquina_prompt`)
+  e as regras dos cargos (`ofertas_time_eventos`) guardam só operação do sistema e dizem "siga a skill"; regra nova do
+  Igor vai para a skill primeiro. Chaves e integrações do TG (Creative Lab, fila, Supabase, pastas do Drive) ficam fora,
+  e a skill funciona sem elas (ex.: sem o TG, take minerado vai para uma pasta de aprovação).
 - Não rode `scripts/skills_tg/gerar_skills_tg.py` sem conferir: ele reescreve as TG a partir da skill mãe.
 - A máquina 24h e este terminal puxam do GitHub; o PC do Igor é cópia opcional (instalador), nunca o original.
 - O Igor não mexe no terminal da máquina 24h: o que precisar ser feito lá vai como tarefa da fila (`maquina_tarefas`).
