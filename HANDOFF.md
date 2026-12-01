@@ -85,6 +85,26 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - Depois de conferido: despausar a fila (as tarefas pausadas às 14h53, com o AD002/AD006 sendo refeitos do ponto
   em que estavam em ~/render-jobs).
 
+## PRÓXIMA SESSÃO: otimização (o Igor aprovou: "pode aplicar tudo, se não diminuir performance; quero editar mais rápido")
+Regra do Igor (01/12): a esteira de ofertas e o terminal usam AS MESMAS skills; a regra de como fazer mora na skill, não
+no prompt da máquina. Feito hoje: prompt da máquina enxuto e cortado por tarefa; regra 19 (prints); navegador econômico
+na TG Base + lembrete em cada TG (criativos-sda afbe050).
+1. **Passar as regras de edição do prompt da máquina para a skill** (o maior): a seção "== RENDER / EDIÇÃO" e "== ANIMAÇÃO"
+   do `app_config.render_maquina_prompt` vão para skills/tg-edicao/SKILL.md e references/edicao.md da criativos-sda,
+   conferindo regra por regra contra o manual (não perder nenhuma; juntar repetidas). "== TAREFA" vai para as skills de
+   estudo/dissecação/voz. O prompt da máquina fica só com operação (~5 mil letras: REGRAS DA MÁQUINA + "siga a skill").
+   Ajustar o corte por tarefa do render_maquina_script às seções que sobrarem.
+2. **Medir os prints**: no script, depois de cada tarefa, contar no transcript do Claude (~/.claude/projects/*.jsonl da
+   tarefa) quantos screenshot / read_page / find / clique e gravar em ~/render-jobs/metricas.jsonl + linha no log.
+3. **Tirar o Chrome do Drive**: upload/mover/pasta por Apps Script (upload_lote) ou rclone autorizado pelo Igor.
+4. **Mineração grande uma vez** (na Hostinger, logada no TikTok/Instagram): banco DGO de barriga, pneuzinho, culote,
+   jeans, espelho, casal, dança gringa viral → lab_takes_minerados → Igor aprova → edições só escolhem do banco.
+5. **Esteira (antes de religar a fila de IA)**: as funções esteira-ofertas/esteira-producao no ar são de 15/11 (o código
+   no GitHub tgtracker é de 30/11, nunca publicado). Cortar o que não é da etapa: edição sem regras de copy/dissecação;
+   criativos 228 mil → ~60 mil (top 10 resumido em vez dos 82 mil do Ravi, copy só big idea/mecanismo/oferta/CTA);
+   revisões só a parte conferida; estudos de 15/dia para semanal; fila_ia só com as regras da máquina que importam.
+6. Sonnet em estudo/dissecação/revisão de folhas; aprovar gancho (folha) antes do render inteiro para cortar retrabalho.
+
 ## Pendências
 1. Continuar a otimização da máquina (o Igor aprovou "otimizar o que der sem perder qualidade"):
    - levar as regras de edição da seção "== RENDER" para a skill TG Edição (a do GitHub tem só 4,7 mil letras e não tem
