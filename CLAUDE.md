@@ -176,6 +176,19 @@ executar aqui no terminal."
   até 3 ao mesmo tempo, em lock próprio (`/tmp/render-fila-rapida-N.lock`); roda no Sonnet com o prompt leve. Arrumar o
   Drive, conferir pasta, verificar a máquina: use esses tipos. Edição, render e geração continuam nos slots normais.
 
+## Ver o criativo antes de modelar: quadro a quadro, de forma barata (Igor, 01/12 noite)
+"Quando eu falo 'quero modelar esse criativo', você precisa ver o criativo frame a frame… você está substituindo o trabalho de uma
+pessoa real; um editor vê a referência; sem ver, é impossível editar." (Lição do AD001, reeditado 4 vezes sem seguir a referência
+do PilatesJoy; o AD008 deu certo porque seguiu a estrutura da referência recriando a expert com IA.)
+- Toda dissecação, plano de takes, copy modelada e edição parte de VER a referência: `scripts/ver_video.py` (skill criativos-sda,
+  ffmpeg, grátis) gera folhas de contato a 2 quadros/s com o tempo; um modelo barato abre as folhas e preenche o LEIA-ME
+  quadro a quadro (estilo visual, o que se move, layout, legenda, voz, app). Exemplos: `references/produtos/DGO/spy/c1e10420-quadros/`
+  e `.../5b35ffbc-quadros/`.
+- Na esteira de ofertas, o comparativo das 3 ofertas do nicho e a análise dos maiores anúncios da oferta modelada incluem o
+  PADRÃO DE EDIÇÃO e os formatos (vistos nos quadros), nunca só a copy. Dissecação de anúncio só com copy é proibida.
+- Quando a referência tem uma pessoa/papel que não temos (expert real), recriar o papel com IA mantendo a estrutura (AD008).
+- Regra completa: `references/regras-de-edicao.md` §16 itens 10 a 13 (criativos-sda). Gravada também no prompt da máquina.
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
