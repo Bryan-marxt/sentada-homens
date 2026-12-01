@@ -72,3 +72,12 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - Sessões curtas por assunto, partindo deste arquivo.
 - Trabalho braçal em assistentes no Sonnet.
 - Checagem da máquina só quando a tarefa termina.
+
+## PAUSA em 01/12 (~14h30 Brasília), a pedido do Igor
+Motivo: Chrome da máquina com centenas de abas; o Igor vai resolver o captcha do TikTok pelo Chrome Remote Desktop.
+- Pausadas (estado `pausado`, nota em `pedido.pausa_01_12` com o estado de antes): AD001 (72cca790), AD002 (10770d16, era
+  "fazendo"), AD006 (acc5f55e, era "fazendo"), AD003 lotes 1/2/3 Veo (5dbcfdcb, 7dc32007, 4364051b), mineração de barriga
+  (4e50baaa), revisão AD008 (27d8072d), comparar skills x GitHub (8e71b560). AD003/AD004/AD005 já estavam pausados.
+- Única ativa: "Reiniciar o Chrome e abrir só o TikTok" (fce71dd4, prioridade 200).
+- Para retomar: depois do captcha, voltar essas tarefas para `aguardando`. AD002 e AD006 estavam no meio: conferir
+  ~/entregas e ~/trabalho para não refazer o que já existe.
