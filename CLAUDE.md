@@ -128,15 +128,20 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   nunca Dani nem voz do Veo. Há outra expert para o DGO que o Igor vai passar.
 - Onde roda (Igor, 01/12): a máquina 24h só toca a fila e planeja/gera/monta; o render final vai para o Remotion Lambda da
   AWS (São Paulo, concorrência 1.000, `--paralelo` da skill Criativos SDA), nunca render inteiro local na máquina.
-- Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
+- Gravado em skills/tg-edicao e tg-takes (repositório criativos-sda), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
 
 ## Skills: um lugar só, o GitHub (Igor, 01/12)
 "Eu só mexo por aqui… deveria ficar centralizado em um único local… não preciso ter essa skill no meu PC pra ela
 executar aqui no terminal."
 
-- O original de toda skill (Criativos SDA, skills TG, compradas) é o GitHub. Mudança de skill se faz lá, por este
-  terminal; nunca só na máquina 24h, só no pacote do Supabase ou só no PC.
+- O original de toda skill é o repositório **Bryan-marxt/criativos-sda**, ramo main: a skill mãe na raiz, as skills TG
+  em `skills/tg-*` e as compradas em `skills/compradas/*`. Mudança de skill se faz lá, por este terminal; nunca só na
+  máquina 24h, só no pacote do Supabase ou só no PC. O ramo `claude/relaxed-rubin-oe6x72` do tgtracker é antigo.
+- A máquina 24h baixa o main a cada ciclo de 2 min (token só de leitura em ~/.github-token; bloco em
+  `app_config.render_maquina_script`) e instala sem apagar chaves/, local.json, config.json, estado.json, historico/ e
+  apps-script/Codigo.gs. O pacote `skills_tg.json` do Supabase ficou só de reserva.
+- Não rode `scripts/skills_tg/gerar_skills_tg.py` sem conferir: ele reescreve as TG a partir da skill mãe.
 - A máquina 24h e este terminal puxam do GitHub; o PC do Igor é cópia opcional (instalador), nunca o original.
 - O Igor não mexe no terminal da máquina 24h: o que precisar ser feito lá vai como tarefa da fila (`maquina_tarefas`).
 
@@ -145,8 +150,8 @@ executar aqui no terminal."
 servidor de 1000 de processamento."
 
 - **Este terminal (Claude Code na nuvem, ligado ao GitHub e ao sistema do TG):** é onde o Igor conversa. Daqui se mexe no
-  tgtracker/Supabase e nas skills. Mudança de skill feita aqui só vale quando é publicada no GitHub da skill e chega na
-  máquina 24h (git pull / pacote skills_tg.json); não basta mudar aqui.
+  tgtracker/Supabase e nas skills. Mudança de skill vale quando vai para o main da criativos-sda (a máquina 24h puxa em
+  até 2 min).
 - **Máquina 24h (VPS da AWS, t3.medium, 2 vCPU, Claude instalado):** substitui o PC do Igor para o que precisa de máquina
   ligada: tocar a fila (`maquina_tarefas`), abrir o Chrome (TikTok, Instagram, Flow/Veo, Drive), minerar e baixar takes,
   planejar, gerar voz/IA e montar o JSON da edição. Não é para render.
