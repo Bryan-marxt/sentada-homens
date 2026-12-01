@@ -102,7 +102,10 @@ na TG Base + lembrete em cada TG (criativos-sda afbe050).
 FEITO (drive_enviar.py, regra 12), falta testar envio real; 3 tarefa de mineração grande DGO na fila (1383ec39, prio 125);
 4 esteira: patch pronto em fontes-temp/esteira-otimizada-01-12/ (criativos 171,6→69,4 mil), NÃO implantado (precisa publicar
 o ramo relaxed-rubin com testes); 5 Sonnet em estudo_formato/dissecar_produto FEITO e gancho aprovado antes do H1 na skill.
-Espelho: DGO exportado; falta a função espelho-skill (espera o Igor criar GITHUB_ESPELHO_TOKEN nos segredos do Supabase).
+Espelho: DGO exportado; função espelho-skill NO AR e testada (fila espelho_fila + gatilhos + cron). Falta só os prompts
+da esteira/máquina mandarem 'leia o índice e só os arquivos X e Y' (hoje ainda colam o material). Mineração DGO: 4 tarefas
+(1383ec39 TikTok grande, bc6461d5 Instagram A, 87bc9230 Instagram B, bad9764e TikTok 2). Função espelho-diag aposentada
+(stub 410): pode ser apagada no painel.
 Trocar o x-fleet-secret (aparece em texto puro em cron.job 71 e 72).
 2. **Medir os prints**: no script, depois de cada tarefa, contar no transcript do Claude (~/.claude/projects/*.jsonl da
    tarefa) quantos screenshot / read_page / find / clique e gravar em ~/render-jobs/metricas.jsonl + linha no log.

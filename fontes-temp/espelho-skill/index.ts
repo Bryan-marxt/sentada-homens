@@ -26,7 +26,7 @@ async function sb(path: string, init: RequestInit = {}) {
 }
 
 async function gh(path: string, init: RequestInit = {}) {
-  return await fetch(`https://api.github.com/repos/${REPO}/${path}`, {
+  return await fetch(`https://api.github.com/repos/${REPO}${path ? "/" + path : ""}`, {
     ...init,
     headers: {
       Authorization: `Bearer ${GH}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",

@@ -161,8 +161,10 @@ executar aqui no terminal."
   (convenção em `references/produtos/ESPELHO.md`). Prompts da esteira e da máquina não colam o material inteiro: mandam
   "leia o índice e só os arquivos X e Y". Toda dissecação ou estudo novo grava no banco (tela) e no arquivo (skill).
 - DGO exportado em 01/12 (commit 6e3304c: 9 spy, 28 validados, 4 dissecações, 8 estudos; sem voz/ângulos no banco).
-- A máquina só lê o GitHub; a escrita do arquivo sai por uma função do Supabase com token de escrita guardado como
-  segredo (`GITHUB_ESPELHO_TOKEN`, só criativos-sda, só Contents), nunca na máquina.
+- A máquina só lê o GitHub; a escrita do arquivo sai pela função `espelho-skill` do Supabase (token de escrita no segredo
+  `GITHUB_ESPELHO_TOKEN`, só criativos-sda, só Contents; nunca na máquina). Gatilhos em `produtos_dissecacao`,
+  `formatos_estudos` e `lab_voz` enchem a fila `espelho_fila`; o cron `espelho-skill` (5 min) grava arquivo + índice.
+  Sem produto definido vai para `references/produtos/_GERAL/`. Testado em 01/12 (commit 785187b).
 
 ## Drive sem Chrome; gancho antes do render (Igor, 01/12)
 - Vídeo e arquivo vão para o Drive por `scripts/drive_enviar.py` ou `edicao.py entregar` (Apps Script), nunca pelo upload
