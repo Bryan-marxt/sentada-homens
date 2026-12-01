@@ -66,6 +66,11 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - Hoje as skills chegam pelo pacote `agentes-globais/skills/skills_tg.json` (storage privado, gerado por
   tgtracker/scripts/gerar_skills_tg.py, que só existe no ramo `claude/relaxed-rubin-oe6x72` e tem caminhos fixos
   /home/user/...). A criativos-sda instalada na máquina não é git.
+- 01/12 ~15h: tudo da fila foi PAUSADO (pedido do Igor: "corrija isso primeiro"); só a comparação está liberada
+  (e a tarefa "Reiniciar o Chrome e abrir só o TikTok", criada por outra sessão para o captcha).
+- Junção pronta no ramo `claude/focused-carson-k6l8yd` da criativos-sda: `skills/` (tg-* e compradas) e
+  `scripts/skills_tg/` (gerador e empacotador com caminhos relativos). O pacote gerado do GitHub tem 4.590.629 bytes; o
+  do storage, 4.594.877: ~4 KB existem só no pacote da máquina (provável "Processo obrigatório da edição").
 - Tarefa `8e71b560` (prio 125, só leitura): compara o instalado com o GitHub e sobe os diffs. Com o resultado:
   levar para o GitHub o que só existe na máquina; depois mudar o script para git pull + sincronizar sem apagar
   arquivos locais (chaves/, local.json, estado.json, config.json, historico/).
