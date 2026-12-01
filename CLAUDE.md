@@ -170,6 +170,12 @@ executar aqui no terminal."
 - Vídeo e arquivo vão para o Drive por `scripts/drive_enviar.py` ou `edicao.py entregar` (Apps Script), nunca pelo upload
   do navegador. Aprovar o gancho (render só dos primeiros ~8 s + folha) antes do H1 inteiro.
 
+## Tarefa leve não espera slot: pista rápida (Igor, 01/12)
+"Tarefa que não vai gastar muito não precisa esperar ter um slot livre… se eu tivesse no meu computador eu ajustaria o Drive."
+- Com todos os slots ocupados (ou a carga alta), a máquina ainda pega tarefa LEVE (`organizar_remessa`, `tarefa_rapida`),
+  até 3 ao mesmo tempo, em lock próprio (`/tmp/render-fila-rapida-N.lock`); roda no Sonnet com o prompt leve. Arrumar o
+  Drive, conferir pasta, verificar a máquina: use esses tipos. Edição, render e geração continuam nos slots normais.
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."

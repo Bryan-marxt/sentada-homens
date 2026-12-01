@@ -102,6 +102,7 @@ na TG Base + lembrete em cada TG (criativos-sda afbe050).
 FEITO (drive_enviar.py, regra 12), falta testar envio real; 3 tarefa de mineração grande DGO na fila (1383ec39, prio 125);
 4 esteira: patch pronto em fontes-temp/esteira-otimizada-01-12/ (criativos 171,6→69,4 mil), NÃO implantado (precisa publicar
 o ramo relaxed-rubin com testes); 5 Sonnet em estudo_formato/dissecar_produto FEITO e gancho aprovado antes do H1 na skill.
+Pista rápida no script da máquina (backup_01_12k): organizar_remessa/tarefa_rapida não esperam slot. Drive do DGO R1: tarefa 15eac558 arruma (reprovados em REPROVADOS, V3 na raiz da R1 12Q6…). Troca para a máquina nova (Hostinger): tarefas de verificação 69b5f105 e 41a03a3d.
 Espelho: DGO exportado; função espelho-skill NO AR e testada (fila espelho_fila + gatilhos + cron). Falta só os prompts
 da esteira/máquina mandarem 'leia o índice e só os arquivos X e Y' (hoje ainda colam o material). Mineração DGO: 4 tarefas
 (1383ec39 TikTok grande, bc6461d5 Instagram A, 87bc9230 Instagram B, bad9764e TikTok 2). Função espelho-diag aposentada
