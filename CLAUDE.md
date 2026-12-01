@@ -113,5 +113,9 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   autoavaliação da máquina não conta.
 - 2D por código (Motion Pro/HyperFrames), nunca 2D do Veo nem pixel art; 3D (novela) no Veo; montagem no modelo do
   Mayk.
+- Legenda e texto só na montagem: Veo/Nano Banana sempre sem texto, legenda ou nomes na tela; cena com texto da IA é
+  recortada ou regerada (as legendas das animações da R9 saíram todas erradas).
+- Expert atual do DGO (a dos avatares): voz da MONIQUE no ElevenLabs (clone "Monique - Zumba Fit (AD001 AD077)"),
+  nunca Dani nem voz do Veo. Há outra expert para o DGO que o Igor vai passar.
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
