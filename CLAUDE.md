@@ -124,3 +124,17 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   AWS (São Paulo, concorrência 1.000, `--paralelo` da skill Criativos SDA), nunca render inteiro local na máquina.
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
+
+## Onde cada coisa roda (Igor, 01/12)
+"A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
+servidor de 1000 de processamento."
+
+- **Este terminal (Claude Code na nuvem, ligado ao GitHub e ao sistema do TG):** é onde o Igor conversa. Daqui se mexe no
+  tgtracker/Supabase e nas skills. Mudança de skill feita aqui só vale quando é publicada no GitHub da skill e chega na
+  máquina 24h (git pull / pacote skills_tg.json); não basta mudar aqui.
+- **Máquina 24h (VPS da AWS, t3.medium, 2 vCPU, Claude instalado):** substitui o PC do Igor para o que precisa de máquina
+  ligada: tocar a fila (`maquina_tarefas`), abrir o Chrome (TikTok, Instagram, Flow/Veo, Drive), minerar e baixar takes,
+  planejar, gerar voz/IA e montar o JSON da edição. Não é para render.
+- **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
+  (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
+  só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
