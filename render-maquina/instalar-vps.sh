@@ -27,6 +27,12 @@ echo ">> 4/7 Google Chrome e Chrome Remote Desktop"
 cd /tmp
 wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
 wget -q https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb
+# o Chrome Remote Desktop novo pede libxtst6 >= 1.2.5; o Ubuntu 24.04 tem a 1.2.3. Pega a 1.2.5 do Debian
+# (mesmas dependências, todas presentes no 24.04).
+if ! dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libxtst6 2>/dev/null || echo 0)" ge 2:1.2.5; then
+  wget -q https://deb.debian.org/debian/pool/main/libx/libxtst/libxtst6_1.2.5-1_amd64.deb
+  apt-get install -y ./libxtst6_1.2.5-1_amd64.deb
+fi
 apt-get install -y ./google-chrome-stable_current_amd64.deb ./chrome-remote-desktop_current_amd64.deb
 usermod -aG chrome-remote-desktop "$U"
 
