@@ -1,0 +1,137 @@
+diff --git a/supabase/functions/_shared/esteira-etapas.ts b/supabase/functions/_shared/esteira-etapas.ts
+index 1037f7d..ffaf98c 100644
+--- a/supabase/functions/_shared/esteira-etapas.ts
++++ b/supabase/functions/_shared/esteira-etapas.ts
+@@ -439,6 +439,70 @@ function ehX1(etapas: Record<string, unknown>): boolean {
+  *  simples, o foco é criativo: volume, com qualidade, com variedade de ângulo". */
+ const NICHO_X1 = `Você é o Analista do nicho (análise comparativa) num funil X1: a venda acontece na conversa do WhatsApp, que não dá para ver, então NÃO compare funil, VSL, blocos de copy nem mecanismo por dentro. A comparação é 100% CRIATIVOS. Entre as ofertas do mesmo nicho abaixo, fique com as 3 que vendem para a MESMA cliente com o MESMO tipo de produto (ex.: receitas, cardápio, plano alimentar) e mais escalam, e leia de verdade os anúncios de cada uma (fala transcrita, formato, edição). Compare lado a lado: quais FORMATOS cada uma usa e quanto (vitrine do entregável, UGC, receita sendo feita, antes e depois, depoimento, talking head, carrossel/estático…), quais ÂNGULOS (dor, desejo, medo, curiosidade, prova), os GANCHOS dos primeiros 3 segundos, como mostram o entregável e o preço, o volume e a variedade de criativos no ar, e o que se repete em todas (padrão provado: melhore, não corte). Em pesquisa_por_bloco, os "blocos" são os elementos do criativo, nesta ordem: formato, ângulo, gancho (0–3 s), vitrine do entregável, prova, preço e chamada, edição e ritmo, volume e variedade. Em cada um: o que cada oferta faz, de qual roubar e o que melhorar. No frankenstein, a peça de criativo mais forte de cada uma. Em como_adaptar, o que levar para os NOSSOS criativos (formatos e ângulos a testar, e os que ninguém usa ainda).`;
+ 
++
++type L_ = Record<string, unknown>;
++const cortaTxt = (s: unknown, n: number) => { const x = String(s ?? ""); return x.length > n ? `${x.slice(0, n)}…` : x; };
++
++/** Etapa criativos (Igor, 01/12): os 10 melhores anúncios do Ravi, resumidos (a estrutura em uma linha por anúncio) em vez
++ *  da análise inteira. A modelagem precisa da sequência de funções, do ângulo, do formato e do que levar. */
++export function anunciosTop10(etapas: Record<string, unknown>): string {
++  const r = ((etapas.anuncios as L_ | undefined)?.resultado ?? null) as L_ | null;
++  if (!r) return "";
++  const lista = (Array.isArray(r.anuncios) ? (r.anuncios as L_[]) : []).slice(0, 10).map((a) => ({
++    id: a.id, hook: cortaTxt(a.hook, 160), copy: cortaTxt(a.copy, 220),
++    estrutura: (Array.isArray(a.estrutura_invisivel) ? (a.estrutura_invisivel as L_[]) : []).map((b) => `${b.t ?? ""} ${b.bloco ?? ""} (${cortaTxt(b.funcao, 55)})`).join(" > "),
++    angulo: a.angulo, formato: a.formato, nivel: a.nivel_consciencia, modelar: cortaTxt(a.o_que_modelar, 150),
++  }));
++  return JSON.stringify({
++    resumo: r.resumo, formato_mais_usado: r.formato_mais_usado, angulo_mais_forte: r.angulo_mais_forte, top10: lista,
++    estrutura_padrao: r.estrutura_invisivel_padrao, angulos: r.angulos, formatos: r.formatos, padrao_edicao: r.padrao_edicao,
++  });
++}
++
++/** Etapa criativos: da copy aprovada só o que o roteiro de vídeo usa (headlines, big idea/promessa, mecanismo, oferta, CTA). */
++export function copyEssencia(etapas: Record<string, unknown>): string {
++  const r = ((etapas.copy as L_ | undefined)?.resultado ?? null) as L_ | null;
++  if (!r) return "null";
++  const peca = /headline|promessa|big idea|mecanismo|oferta|cta|chamada|fechamento|close/i;
++  const vsl = (Array.isArray(r.vsl) ? (r.vsl as L_[]) : []).filter((b) => peca.test(`${b.bloco ?? ""} ${b.objetivo ?? ""}`))
++    .map((b) => ({ bloco: b.bloco, objetivo: b.objetivo, texto: cortaTxt(b.texto, 700) }));
++  const quiz = (Array.isArray(r.quiz) ? (r.quiz as L_[]) : []).filter((q) => /diagn|causa|resultado|chamada/i.test(String(q.tipo ?? "")))
++    .map((q) => ({ tipo: q.tipo, pergunta: q.pergunta }));
++  const ess: L_ = { formato_do_funil: r.formato_do_funil, headlines: r.headlines, resultado_quiz: r.resultado_quiz, vsl, quiz };
++  const s = JSON.stringify(ess);
++  // sem blocos reconhecíveis (copy de outro formato): não perde nada, só compacta e limita
++  return vsl.length || r.headlines ? s : cortaTxt(JSON.stringify(r), 12_000);
++}
++
++/** Etapa criativos: dos comentários (Nina) só os ângulos mais curtidos com o gancho, o que exige cuidado e como ela fala. */
++export function vozEssencia(etapas: Record<string, unknown>): string {
++  const r = ((etapas.voz as L_ | undefined)?.resultado ?? null) as L_ | null;
++  if (!r) return "null";
++  const angulos = (Array.isArray(r.temas) ? (r.temas as L_[]) : []).flatMap((tm) =>
++    (Array.isArray(tm.angulos) ? (tm.angulos as L_[]) : []).map((a) => ({
++      tema: tm.tema, nome: a.nome, curtidas: Number(a.curtidas) || 0, dizem: cortaTxt(a.o_que_dizem, 160),
++      frase: cortaTxt(a.frase_real, 130), novo: a.novo, gancho: cortaTxt(a.gancho, 160),
++    })));
++  angulos.sort((x, y) => y.curtidas - x.curtidas);
++  const cuidado = (Array.isArray(r.com_cuidado) ? (r.com_cuidado as L_[]) : []).map((c) => ({ nome: c.nome, como_usar: cortaTxt(c.como_usar, 120) }));
++  return JSON.stringify({
++    resumo: r.resumo, angulos_mais_curtidos: angulos.slice(0, 20), com_cuidado: cuidado,
++    como_falam: cortaTxt(JSON.stringify(r.como_falam ?? ""), 1200), angulos_de_criativo: r.angulos,
++  });
++}
++
++/** Etapa criativos: da análise da original só gancho, promessa, mecanismo, preço e a estrutura em uma linha por bloco. */
++export function analiseEssencia(etapas: Record<string, unknown>): string {
++  const r = ((etapas.analise as L_ | undefined)?.resultado ?? null) as L_ | null;
++  if (!r) return "null";
++  const blocos = (k: string) => (Array.isArray(r[k]) ? (r[k] as L_[]) : []).map((b) => `${b.bloco ?? b.tipo ?? ""} (${cortaTxt(b.funcao ?? b.o_que_faz ?? "", 70)})`).join(" > ");
++  return JSON.stringify({
++    resumo: r.resumo, publico: r.publico, promessa_principal: r.promessa_principal, mecanismo: r.mecanismo, tipo_funil: r.tipo_funil,
++    preco: r.preco, garantia: r.garantia, ganchos_dos_anuncios: r.ganchos_dos_anuncios, estrutura: blocos("estrutura"),
++    vsl: blocos("vsl_blocos"), pontos_fortes: r.pontos_fortes, riscos_de_politica: r.riscos_de_politica,
++  });
++}
++
+ function promptBase(etapa: Etapa, ctx: {
+   ficha: Record<string, unknown>;
+   pagina?: string;
+@@ -452,7 +516,8 @@ function promptBase(etapa: Etapa, ctx: {
+   const ficha = JSON.stringify(ctx.ficha, null, 2);
+   const fase1 = (k: "anuncios" | "mecanismo" | "voz", titulo: string) =>
+     ctx.etapas[k] && (ctx.etapas[k] as { estado?: string }).estado === "pronto" ? `\n\n${titulo}\n${de(k)}` : "";
+-  const de = (k: string) => JSON.stringify((ctx.etapas[k] as { resultado?: unknown } | undefined)?.resultado ?? null, null, 2);
++  // Igor, 01/12 (otimização): JSON compacto (sem indentação) no que é colado nos pedidos; o conteúdo é o mesmo.
++  const de = (k: string) => JSON.stringify((ctx.etapas[k] as { resultado?: unknown } | undefined)?.resultado ?? null);
+   switch (etapa) {
+     case "anuncios":
+       return {
+@@ -526,7 +591,7 @@ function promptBase(etapa: Etapa, ctx: {
+     case "criativos":
+       return {
+         contexto: `${META_ATRIBUTOS}Você é o Produtor de criativos. REGRA DE OURO (Igor, 14/11): nunca escreva anúncio do zero, da cabeça. Todo vídeo é a ESTRUTURA INVISÍVEL de um anúncio que já funcionou (a sequência de funções e o formato), preenchida com a nossa oferta. Escreva o primeiro lote em DOIS conjuntos: A (controle, ~70%) modela os melhores anúncios dele (Ravi) e das concorrentes do nicho, com o ângulo deles; B (exploração, ~30%) traz um ÂNGULO NOVO tirado dos comentários (Nina), que ninguém usou ainda, mas a estrutura e o formato continuam vindo de um anúncio validado (dele, do nicho ou de outro nicho, na lista abaixo). Em estrutura_base, cite SEMPRE o anúncio de onde veio a estrutura (de quem e qual: id ou posição); "novidade" não vale. No B, diga também de que comentário veio o ângulo. Os 3 hooks de um corpo não podem ser só troca de frase: ao menos um troca quem aparece, a cena ou a promessa. O corpo serve para todos os hooks dele. Depoimento encenado com pessoa de IA em primeira pessoa vale (Igor, 15/11), desde que ninguém afirme resultado conquistado (perdi X kg/cm). O LOTE (Igor, 14/11): EXATAMENTE 10 anúncios por oferta (AD001 a AD010), 10 FORMATOS diferentes e 10 ÂNGULOS diferentes, nenhum repetido (ex.: UGC selfie, vitrine do entregável, talking head de especialista, receita/demonstração, antes e depois, podcast, animação, texto na tela, carrossel, notícia/reportagem). Cada formato vem de um anúncio validado e cada ângulo, da pesquisa (Ravi, Nando, Nina). Os hooks extras de um anúncio (H2, H3) não contam como anúncio novo.`,
+-        user: `PROPOSTA\n${JSON.stringify(ctx.propostaEscolhida, null, 2)}${fase1("anuncios", "OS MELHORES ANÚNCIOS DELE (Ravi): estrutura invisível, ângulos, formatos e edição; o conjunto A parte daqui")}${fase1("voz", "OS ÂNGULOS DOS COMENTÁRIOS (Nina): dores e ganchos na voz delas; o conjunto B explora daqui")}${ctx.etapas.nicho ? `\n\nOS ÂNGULOS E FORMATOS DAS 3 DO NICHO (Nando)\n${JSON.stringify(((ctx.etapas.nicho as { resultado?: { ofertas?: unknown[] } } | undefined)?.resultado?.ofertas ?? []).map((o) => ({ nome: (o as Record<string, unknown>).nome, formato: (o as Record<string, unknown>).formato_curto ?? (o as Record<string, unknown>).formato_criativo, angulos: (o as Record<string, unknown>).angulos_principais })), null, 2)}` : ""}${ctx.material ? `\n\nANÚNCIOS VALIDADOS DE OUTROS NICHOS (estrutura medida pelo robô; vale modelar a estrutura e o formato, com a nossa oferta)\n${ctx.material}` : ""}\n\nGANCHOS E ESTRUTURA DA ORIGINAL\n${de("analise")}\n\nCOPY APROVADA\n${de("copy")}\n\nNomeie os vídeos no padrão AD001 H1, AD001 H2 (mesmo corpo, ganchos diferentes).`,
++        user: `PROPOSTA\n${JSON.stringify(ctx.propostaEscolhida)}${ctx.etapas.anuncios && (ctx.etapas.anuncios as { estado?: string }).estado === "pronto" ? `\n\nOS 10 MELHORES ANÚNCIOS DELE (Ravi), resumidos: hook, estrutura em uma linha (tempo bloco (função)), ângulo, formato e o que modelar; o conjunto A parte daqui\n${anunciosTop10(ctx.etapas)}` : ""}${ctx.etapas.voz && (ctx.etapas.voz as { estado?: string }).estado === "pronto" ? `\n\nOS ÂNGULOS DOS COMENTÁRIOS (Nina), os mais curtidos com o gancho, o que pede cuidado e como ela fala; o conjunto B explora daqui\n${vozEssencia(ctx.etapas)}` : ""}${ctx.etapas.nicho ? `\n\nOS ÂNGULOS E FORMATOS DAS 3 DO NICHO (Nando)\n${JSON.stringify(((ctx.etapas.nicho as { resultado?: { ofertas?: unknown[] } } | undefined)?.resultado?.ofertas ?? []).map((o) => ({ nome: (o as Record<string, unknown>).nome, formato: (o as Record<string, unknown>).formato_curto ?? (o as Record<string, unknown>).formato_criativo, angulos: (o as Record<string, unknown>).angulos_principais })), null, 2)}` : ""}${ctx.material ? `\n\nANÚNCIOS VALIDADOS DE OUTROS NICHOS (estrutura medida pelo robô; vale modelar a estrutura e o formato, com a nossa oferta)\n${ctx.material}` : ""}\n\nGANCHOS E ESTRUTURA DA ORIGINAL (resumo: gancho, promessa, mecanismo, preço e a estrutura em uma linha)\n${analiseEssencia(ctx.etapas)}\n\nCOPY APROVADA (só o essencial para o roteiro: headlines, promessa, mecanismo, oferta e CTA)\n${copyEssencia(ctx.etapas)}\n\nNomeie os vídeos no padrão AD001 H1, AD001 H2 (mesmo corpo, ganchos diferentes).`,
+       };
+     case "rastreamento":
+       return {
+diff --git a/supabase/functions/_shared/esteira-producao.ts b/supabase/functions/_shared/esteira-producao.ts
+index 5936bc4..a9f31fd 100644
+--- a/supabase/functions/_shared/esteira-producao.ts
++++ b/supabase/functions/_shared/esteira-producao.ts
+@@ -280,7 +280,8 @@ export const CRITERIOS_DA_PRODUCAO: Record<EtapaDaProducao, string> = {
+   montagem: "Confira se o funil montado segue o plano aprovado (todas as telas do quiz na ordem, ou cada mensagem da conversa X1 num bloco, com toda saída de condição levando a algum lugar), se ficou como rascunho e se as pendências para publicar estão listadas. No QUIZ (Igor, 15/11: o quiz só de texto ficou horroroso perto dos concorrentes): reprove se não houve planejamento antes de montar — plano_visual sem referências de quizzes concorrentes estudados tela a tela, sem o plano de cada tela (componente, imagem, copy) ou sem o plano de imagens; reprove quiz só de texto (perguntas sem opção com foto ou imagem onde a referência tem) e entrega sem a comparação lado a lado com a referência. Decisões do dono registradas valem sobre o plano.",
+ };
+ 
+-const json = (v: unknown, max: number) => JSON.stringify(v ?? null, null, 1).slice(0, max);
++// Igor, 01/12 (otimização): JSON compacto nos pedidos da produção; o conteúdo é o mesmo.
++const json = (v: unknown, max: number) => JSON.stringify(v ?? null).slice(0, max);
+ 
+ export type TakeDoBanco = { take_codigo?: string | null; titulo?: string | null; descricao?: string | null; duracao?: number | null; status?: string | null };
+ 
+diff --git a/supabase/functions/esteira-dissecar/index.ts b/supabase/functions/esteira-dissecar/index.ts
+index 8e449cc..e79b05e 100644
+--- a/supabase/functions/esteira-dissecar/index.ts
++++ b/supabase/functions/esteira-dissecar/index.ts
+@@ -184,10 +184,16 @@ async function guardarDoDia(supabase: Cliente, dono: string): Promise<number> {
+   return n;
+ }
+ 
++/** Igor, 01/12 (otimização): o estudo do dia (15 pedidos por dia na fila de IA) passa a ser SEMANAL: um por cargo, na segunda-feira
++ *  (horário de Brasília). Fora da segunda não se pede estudo e não se cobra a vida do dia anterior. */
++const DIA_DO_ESTUDO_SEMANAL = 1; // 0 = domingo, 1 = segunda
++const ehDiaDeEstudo = (dia: string) => new Date(`${dia}T12:00:00-03:00`).getUTCDay() === DIA_DO_ESTUDO_SEMANAL;
++
+ /** Vidas: quem passou um dia de trabalho sem estudo perde uma (uma vez; quem entrou ontem ou hoje não conta). */
+ async function cobrarEstudo(supabase: Cliente, dono: string, jornada: Jornada): Promise<void> {
+   const ontem = agoraEmBrasilia(Date.now() - 24 * 3600_000).dia;
+   if (!jornada.ligado || !ehDiaDeTrabalho(jornada, ontem)) return; // folga não cobra estudo
++  if (!ehDiaDeEstudo(ontem)) return; // estudo semanal: só se cobra a vida do dia de estudo
+   const { data: ativos } = await supabase.from("ofertas_time_membros").select("chave, contratado_em").eq("user_id", dono).eq("ativo", true);
+   const { data: ev } = await supabase.from("ofertas_time_eventos").select("chave, tipo").eq("user_id", dono).eq("dia", ontem).in("tipo", ["estudo", "sem_estudo"]);
+   const tem = (chave: string) => ((ev ?? []) as Linha[]).some((e) => e.chave === chave);
+@@ -202,6 +208,7 @@ async function cobrarEstudo(supabase: Cliente, dono: string, jornada: Jornada):
+ /** Pede o estudo do dia de quem ainda não estudou (um por chamada; entra no fim da fila, atrás das ofertas). */
+ async function pedirEstudo(supabase: Cliente, dono: string): Promise<string | null> {
+   const hoje = agoraEmBrasilia().dia;
++  if (!ehDiaDeEstudo(hoje)) return null; // estudo semanal (segunda-feira)
+   const { data: naFila } = await supabase.from("esteira_fila_ia").select("alvo").eq("user_id", dono).eq("rodada", `dia-${hoje}`).like("alvo", "estudo_%");
+   const pedidos = new Set(((naFila ?? []) as Linha[]).map((x) => String(x.alvo).slice("estudo_".length)));
+   const { data: feitos } = await supabase.from("ofertas_time_eventos").select("chave").eq("user_id", dono).eq("dia", hoje).eq("tipo", "estudo");
