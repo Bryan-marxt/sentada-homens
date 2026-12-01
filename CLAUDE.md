@@ -98,3 +98,20 @@ foi pro dossiê cria o produto automaticamente no creative lab."
 - Oferta em `lab_ofertas` que chega em dossie/plano_aprovado/producao sem `produto_destino`: herda o `produto_takes` da
   esteira ou abre tarefa `criar_produto` (Sistema → "Novo produto" na Biblioteca de Ângulos, `produtos.py sincronizar`,
   Briefing/Produto/Público preenchidos pelo dossiê). Trigger `lab_oferta_cria_produto`.
+
+## Processo da edição: plano de takes, H1 primeiro, nota de quem não editou (Igor, 01/12)
+Lição da R9 do DanceGo, reprovada: "não fez a conferência frame a frame… não planejou a edição com base na copy… não
+buscou takes… quem era pra falar era a gordinha e falou a magra".
+
+- Tarefa de produção da máquina segue a TG Edição inteira ("Processo obrigatório da edição"); instrução de tarefa
+  nunca passa por cima dos passos da skill.
+- Plano de takes antes de editar: frase por frase, o take literal da fala, QUEM fala (voz do personagem que está na
+  tela) e o que aparece; frase de demonstração mostra a pessoa fazendo. O plano é aprovado antes do render.
+- Banco saturado ou sem take literal: minerar takes novos antes. DanceGo (só DGO): takes de dança novos, virais de
+  TikTok/Instagram, de criadoras de fora do Brasil; nossos só os que o Igor separar.
+- H1 primeiro, conferência quadro a quadro, depois H2/H3. A nota é de quem não editou (Claude revisando ou o Igor);
+  autoavaliação da máquina não conta.
+- 2D por código (Motion Pro/HyperFrames), nunca 2D do Veo nem pixel art; 3D (novela) no Veo; montagem no modelo do
+  Mayk.
+- Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
+  `ofertas_time_eventos` (edicao, takes, criativos).
