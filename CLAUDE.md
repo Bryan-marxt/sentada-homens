@@ -120,5 +120,7 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   recortada ou regerada (as legendas das animações da R9 saíram todas erradas).
 - Expert atual do DGO (a dos avatares): voz da MONIQUE no ElevenLabs (clone "Monique - Zumba Fit (AD001 AD077)"),
   nunca Dani nem voz do Veo. Há outra expert para o DGO que o Igor vai passar.
+- Onde roda (Igor, 01/12): a máquina 24h só toca a fila e planeja/gera/monta; o render final vai para o Remotion Lambda da
+  AWS (São Paulo, concorrência 1.000, `--paralelo` da skill Criativos SDA), nunca render inteiro local na máquina.
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
