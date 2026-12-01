@@ -75,8 +75,10 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   mais novas que o GitHub; já foram levadas, idênticas (md5), para o ramo `claude/focused-carson-k6l8yd` da
   criativos-sda (commit 3f436e4). A skill mãe da máquina é de 16/11 (a do GitHub é a nova). Compradas iguais.
 - 01/12 ~15h15: ramo levado para o main da criativos-sda (3f436e4) com o ok do Igor; bloco do GitHub ligado no
-  render_maquina_script (backup antes: `backup_01_12d:render_maquina_script`). Tarefa `52428f30` confere na máquina
-  (log, .github-versao, tg-edicao com o Processo obrigatório, edicao.md com a Lambda, chaves e estado.json intactos).
+  render_maquina_script (backup antes: `backup_01_12d:render_maquina_script`). Conferido pela tarefa `52428f30` às
+  15h21: log "skills atualizadas do GitHub: 3f436e4" (15h16), tg-edicao com o Processo obrigatório, edicao.md com a
+  Lambda, chaves/aws.txt e ~/.criativos-sda/local.json presentes, DGO próxima remessa 2 / próximo AD 9. Regra 20 da
+  máquina: não editar skill lá, devolver `sugestao_skill`.
 - Depois de conferido: despausar a fila (as tarefas pausadas às 14h53, com o AD002/AD006 sendo refeitos do ponto
   em que estavam em ~/render-jobs).
 
