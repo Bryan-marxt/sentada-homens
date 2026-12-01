@@ -112,6 +112,8 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   tela) e o que aparece; frase de demonstração mostra a pessoa fazendo. O plano é aprovado antes do render.
 - Banco saturado ou sem take literal: minerar takes novos antes. DanceGo (só DGO): takes de dança novos, virais de
   TikTok/Instagram, de criadoras de fora do Brasil; nossos só os que o Igor separar.
+- Take minerado entra em `lab_takes_minerados` como pendente (Creative Lab > Takes > Minerados) e só vai para o banco
+  depois da aprovação do Igor (Igor, 01/12: "os takes deviam estar em minerados… toda hora vc pula processos").
 - H1 primeiro, conferência quadro a quadro, depois H2/H3. A nota é de quem não editou (Claude revisando ou o Igor);
   autoavaliação da máquina não conta.
 - 2D por código (Motion Pro/HyperFrames), nunca 2D do Veo nem pixel art; 3D (novela) no Veo; montagem no modelo do
