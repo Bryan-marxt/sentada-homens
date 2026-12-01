@@ -118,6 +118,10 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   Mayk.
 - Legenda e texto só na montagem: Veo/Nano Banana sempre sem texto, legenda ou nomes na tela; cena com texto da IA é
   recortada ou regerada (as legendas das animações da R9 saíram todas erradas).
+- Legenda em posição fixa o vídeo inteiro (faixa central-baixa do padrão do Mayk), nunca sobe/desce entre trechos; onde
+  cobriria app, antes/depois ou rosto, some naquele trecho (Igor, 01/12: "legendas em cima, embaixo, todas erradas").
+- App no criativo só no CTA, ~3 s no total; 2D só se o briefing pedir e com qualidade profissional (Igor, 01/12, AD001:
+  "o formato todo, app demais e 2D fraco"). Revisão compara lado a lado com o concorrente modelado antes de dar nota.
 - Expert atual do DGO (a dos avatares): voz da MONIQUE no ElevenLabs (clone "Monique - Zumba Fit (AD001 AD077)"),
   nunca Dani nem voz do Veo. Há outra expert para o DGO que o Igor vai passar.
 - Onde roda (Igor, 01/12): a máquina 24h só toca a fila e planeja/gera/monta; o render final vai para o Remotion Lambda da
