@@ -60,6 +60,16 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   engano e o Igor reprovou; não repetir. Abaixo de 8 não vai para o Igor.
 - **Nomes:** "DGO AD00X Hn V2.mp4" (V3 na próxima rodada). Reprovados vão para REPROVADOS.
 
+## GitHub na máquina (01/12, em andamento)
+- O Igor criou um token fine-grained SÓ LEITURA (Contents + Metadata) para Bryan-marxt/criativos-sda e
+  Bryan-marxt/tgtracker; está em ~/.github-token na máquina (testado: lê os dois). Nunca imprimir.
+- Hoje as skills chegam pelo pacote `agentes-globais/skills/skills_tg.json` (storage privado, gerado por
+  tgtracker/scripts/gerar_skills_tg.py, que só existe no ramo `claude/relaxed-rubin-oe6x72` e tem caminhos fixos
+  /home/user/...). A criativos-sda instalada na máquina não é git.
+- Tarefa `8e71b560` (prio 125, só leitura): compara o instalado com o GitHub e sobe os diffs. Com o resultado:
+  levar para o GitHub o que só existe na máquina; depois mudar o script para git pull + sincronizar sem apagar
+  arquivos locais (chaves/, local.json, estado.json, config.json, historico/).
+
 ## Pendências
 1. Continuar a otimização da máquina (o Igor aprovou "otimizar o que der sem perder qualidade"):
    - levar as regras de edição da seção "== RENDER" para a skill TG Edição (a do GitHub tem só 4,7 mil letras e não tem
