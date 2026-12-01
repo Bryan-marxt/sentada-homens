@@ -141,6 +141,9 @@ executar aqui no terminal."
 - A máquina 24h baixa o main a cada ciclo de 2 min (token só de leitura em ~/.github-token; bloco em
   `app_config.render_maquina_script`) e instala sem apagar chaves/, local.json, config.json, estado.json, historico/ e
   apps-script/Codigo.gs. O pacote `skills_tg.json` do Supabase ficou só de reserva.
+- Mão única: a máquina só lê o GitHub (token de leitura). O que mudar numa skill dentro da máquina é sobrescrito em
+  até 2 min; por isso a regra 20 da máquina proíbe editar skill lá e manda devolver `sugestao_skill` no resultado,
+  que este terminal aplica no GitHub.
 - Não rode `scripts/skills_tg/gerar_skills_tg.py` sem conferir: ele reescreve as TG a partir da skill mãe.
 - A máquina 24h e este terminal puxam do GitHub; o PC do Igor é cópia opcional (instalador), nunca o original.
 - O Igor não mexe no terminal da máquina 24h: o que precisar ser feito lá vai como tarefa da fila (`maquina_tarefas`).
