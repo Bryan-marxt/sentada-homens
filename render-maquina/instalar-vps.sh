@@ -34,7 +34,7 @@ if ! dpkg --compare-versions "$(dpkg-query -W -f='${Version}' libxtst6 2>/dev/nu
   apt-get install -y ./libxtst6_1.2.5-1_amd64.deb
 fi
 apt-get install -y ./google-chrome-stable_current_amd64.deb ./chrome-remote-desktop_current_amd64.deb
-usermod -aG chrome-remote-desktop "$U"
+getent group chrome-remote-desktop >/dev/null && usermod -aG chrome-remote-desktop "$U" || true  # versões novas não têm mais o grupo
 
 echo ">> 5/7 Node 22"
 curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
