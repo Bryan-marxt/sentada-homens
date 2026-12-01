@@ -6,7 +6,10 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - **Este terminal (Claude na nuvem):** conversa com o Igor e mexe no Supabase `ahliaembcalfrpmauwpk` (owner
   `26e09d73-5c69-4cc9-84bf-2af95633f073`), no tgtracker e nas skills. Mudança de skill só vale depois de publicada e
   levada para a máquina 24h.
-- **Máquina 24h (VPS AWS t3.medium, 2 vCPU, 3,7 GB):** pega tarefas de `maquina_tarefas` (2 por vez, RENDER_SLOTS=2).
+- **Máquina 24h (VPS AWS; upgrade para m6i.large, 2 vCPU, 8 GB, pedido em 01/12 ~16h):** pega tarefas de `maquina_tarefas`.
+  O script decide pela memória: 7 GB+ = 4 por vez (RENDER_SLOTS_8GB), senão 2 (RENDER_SLOTS); não pega tarefa extra com
+  carga acima de 3x os núcleos (backup antes: `backup_01_12e:render_maquina_script`). Depois do upgrade, conferir tarefas
+  presas em "fazendo" e devolver para a fila.
   - Script em `app_config.render_maquina_script`: se atualiza sozinho e roda `claude --chrome --add-dir ~/entregas ~/trabalho`.
   - Regras em `app_config.render_maquina_prompt` (enxugado em 01/12: 46 mil → 24,5 mil letras). Seções: cabeçalho,
     "== MINERAÇÃO", "== RENDER / EDIÇÃO", "== TAREFA" (um item por tipo), "== ANIMAÇÃO POR CÓDIGO" e "REGRAS DA MÁQUINA"
