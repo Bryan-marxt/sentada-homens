@@ -131,6 +131,15 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
 
+## Skills: um lugar só, o GitHub (Igor, 01/12)
+"Eu só mexo por aqui… deveria ficar centralizado em um único local… não preciso ter essa skill no meu PC pra ela
+executar aqui no terminal."
+
+- O original de toda skill (Criativos SDA, skills TG, compradas) é o GitHub. Mudança de skill se faz lá, por este
+  terminal; nunca só na máquina 24h, só no pacote do Supabase ou só no PC.
+- A máquina 24h e este terminal puxam do GitHub; o PC do Igor é cópia opcional (instalador), nunca o original.
+- O Igor não mexe no terminal da máquina 24h: o que precisar ser feito lá vai como tarefa da fila (`maquina_tarefas`).
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
