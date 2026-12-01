@@ -13,7 +13,7 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   - Script em `app_config.render_maquina_script`: se atualiza sozinho e roda `claude --chrome --add-dir ~/entregas ~/trabalho`.
   - Regras em `app_config.render_maquina_prompt` (enxugado em 01/12: 46 mil → 24,5 mil letras). Seções: cabeçalho,
     "== MINERAÇÃO", "== RENDER / EDIÇÃO", "== TAREFA" (um item por tipo), "== ANIMAÇÃO POR CÓDIGO" e "REGRAS DA MÁQUINA"
-    (1 a 19, valem para toda tarefa; a 19 é economia de tela: ler texto da página em vez de print).
+    (numeração antiga mantida; valem para toda tarefa; a 19 é economia de tela: ler texto da página em vez de print).
   - O script corta o prompt por tarefa: edição/render ~21 mil letras; fila_ia, estudo, dissecação, mineração ~9 mil;
     leves ~8 mil (antes todas recebiam as 46 mil). Para acrescentar regra: geral vai em REGRAS DA MÁQUINA; de um tipo
     de tarefa vai no item dele em "== TAREFA" (linha começando com "- <tipo>"); não escreva "REGRAS DA MÁQUINA" antes do
@@ -89,11 +89,15 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 Regra do Igor (01/12): a esteira de ofertas e o terminal usam AS MESMAS skills; a regra de como fazer mora na skill, não
 no prompt da máquina. Feito hoje: prompt da máquina enxuto e cortado por tarefa; regra 19 (prints); navegador econômico
 na TG Base + lembrete em cada TG (criativos-sda afbe050).
-1. **Passar as regras de edição do prompt da máquina para a skill** (o maior): a seção "== RENDER / EDIÇÃO" e "== ANIMAÇÃO"
-   do `app_config.render_maquina_prompt` vão para skills/tg-edicao/SKILL.md e references/edicao.md da criativos-sda,
-   conferindo regra por regra contra o manual (não perder nenhuma; juntar repetidas). "== TAREFA" vai para as skills de
-   estudo/dissecação/voz. O prompt da máquina fica só com operação (~5 mil letras: REGRAS DA MÁQUINA + "siga a skill").
-   Ajustar o corte por tarefa do render_maquina_script às seções que sobrarem.
+1. ~~Passar as regras de edição do prompt da máquina para a skill~~ **FEITO em 01/12 (noite)**: criativos-sda main `8c929b3`
+   (references/regras-de-edicao.md, references/animacao-por-codigo.md, tg-edicao, tg-takes, tg-copy, tg-modelagem,
+   tg-mineracao). `render_maquina_prompt` agora tem ~10,6 mil letras (só operação + "siga a skill"; backups
+   `backup_01_12h:render_maquina_prompt` 25,3 mil, `backup_01_12c` 46 mil). Corte por tarefa: edição ~7,8 mil, tarefa/
+   mineração ~6 mil, leves ~4,5 mil. O marcador "REGRAS DA MÁQUINA" aparece UMA vez (antes havia ocorrência na seção
+   MINERAÇÃO, que quebrava o corte). Numeração das regras da máquina mantida (1,2,3,4,5,8,11,12,15,16,18,19,20; as
+   outras foram para as skills). Regras dos cargos (`ofertas_time_eventos` pedido_do_dono): 31 linhas viraram "SIGA A
+   SKILL X", original em `dados.texto_original`. Falta conferir na primeira tarefa de cada tipo se a máquina pegou a
+   skill nova (`~/.claude/skills/.github-versao` = 8c929b3) e o corte (claude.log).
 2. **Medir os prints**: no script, depois de cada tarefa, contar no transcript do Claude (~/.claude/projects/*.jsonl da
    tarefa) quantos screenshot / read_page / find / clique e gravar em ~/render-jobs/metricas.jsonl + linha no log.
 3. **Tirar o Chrome do Drive**: upload/mover/pasta por Apps Script (upload_lote) ou rclone autorizado pelo Igor.
