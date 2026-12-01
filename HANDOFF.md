@@ -85,6 +85,22 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - Depois de conferido: despausar a fila (as tarefas pausadas às 14h53, com o AD002/AD006 sendo refeitos do ponto
   em que estavam em ~/render-jobs).
 
+## Máquina nova (Hostinger KVM 8, 01/12 ~17h30): ligada na fila
+- ubuntu@179.199.150.56 (srv2226961), Ubuntu 24.04, 8 vCPU/32 GB, São Paulo. Instalada com render-maquina/instalar-vps.sh.
+  Chrome Remote Desktop "maquina-24h-hostinger"; Claude Ultra logado; extensão do Claude no Chrome = "Browser 4" (Linux)
+  na lista (o outro Linux é a AWS), "by default" ligado. Logada: Google (as 2 contas), TikTok, Instagram, DreamFace,
+  Vmake, Drive. FALTA o Flow (precisa do Julio).
+- ~/.render-fila.env tem MAQUINA_NOME=hostinger, RENDER_SLOTS_8GB=6 e MAQUINA_TIPOS (só tipos sem Veo: minerar_takes,
+  minerar_spy, mapear_spy, revisar_criativo, organizar_remessa, coleta_voz, voz_produto, estudo_formato,
+  dissecar_produto, criar_produto, gerar_remessa). Quando o Flow for logado, apagar a linha MAQUINA_TIPOS.
+- Função render-maquina v13 (filtro tipos/sem_tipos; subir aceita text/plain e JSON): código no tgtracker, ramo
+  claude/focused-carson-k6l8yd (commit e42dea9). NÃO republicar a partir do ramo antigo (perde o filtro).
+- Para mandar tarefa SÓ para a AWS (arquivo local dela, Veo): use um tipo fora de MAQUINA_TIPOS (ex.: preparar_criativo).
+- Flow da conta do Julio bloqueou de novo ("atividade incomum") às ~16h30: AD003 (cenas) parado; decisão do Igor
+  pendente (esperar / conta dele no Flow da Hostinger / Higgsfield com custo).
+- Tarefas em andamento: mineração grande DGO 65448ceb (Hostinger); entrega no Drive + folhas do AD001 V3, AD005 H1 e
+  AD008 V3 (bd60f4c9, só AWS; o upload pelo Chrome da AWS falha, usar upload_lote); AD002 e AD006 V3 rodando na AWS.
+
 ## PRÓXIMA SESSÃO: otimização (o Igor aprovou: "pode aplicar tudo, se não diminuir performance; quero editar mais rápido")
 Regra do Igor (01/12): a esteira de ofertas e o terminal usam AS MESMAS skills; a regra de como fazer mora na skill, não
 no prompt da máquina. Feito hoje: prompt da máquina enxuto e cortado por tarefa; regra 19 (prints); navegador econômico
