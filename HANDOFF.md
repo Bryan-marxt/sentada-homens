@@ -8,9 +8,15 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   levada para a máquina 24h.
 - **Máquina 24h (VPS AWS t3.medium, 2 vCPU, 3,7 GB):** pega tarefas de `maquina_tarefas` (2 por vez, RENDER_SLOTS=2).
   - Script em `app_config.render_maquina_script`: se atualiza sozinho e roda `claude --chrome --add-dir ~/entregas ~/trabalho`.
-  - Regras em `app_config.render_maquina_prompt` (~44 mil letras; bloco "REGRAS DA MÁQUINA" com os pontos 1 a 16).
+  - Regras em `app_config.render_maquina_prompt` (enxugado em 01/12: 46 mil → 24,5 mil letras). Seções: cabeçalho,
+    "== MINERAÇÃO", "== RENDER / EDIÇÃO", "== TAREFA" (um item por tipo), "== ANIMAÇÃO POR CÓDIGO" e "REGRAS DA MÁQUINA"
+    (1 a 19, valem para toda tarefa; a 19 é economia de tela: ler texto da página em vez de print).
+  - O script corta o prompt por tarefa: edição/render ~21 mil letras; fila_ia, estudo, dissecação, mineração ~9 mil;
+    leves ~8 mil (antes todas recebiam as 46 mil). Para acrescentar regra: geral vai em REGRAS DA MÁQUINA; de um tipo
+    de tarefa vai no item dele em "== TAREFA" (linha começando com "- <tipo>"); não escreva "REGRAS DA MÁQUINA" antes do
+    marcador. O texto aparece em Agentes > Prompts (bloco render_maquina_prompt).
   - Tipos leves (minerar, organizar, revisar, preparar_criativo etc.) rodam no Sonnet.
-  - Backups: `backup_01_12:render_maquina_prompt`, `backup_01_12b:render_maquina_script`.
+  - Backups antes do enxugamento: `backup_01_12c:render_maquina_prompt` (46 mil) e `backup_01_12c:render_maquina_script`.
 - **Render:** Remotion Lambda (sa-east-1, `--nuvem` / `--paralelo`). Funciona: o AD001 renderizou em 42 s por US$ 0,01.
   A chave fica em `~/.claude/skills/criativos-sda/chaves/aws.txt` na máquina. A skill instalada não é git (veio do pacote).
 - **Revisão de vídeo:** tarefa `revisar_criativo` gera folhas 4x4 (2 qps), sobe pelo render-maquina (URL pública em
@@ -55,8 +61,11 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - **Nomes:** "DGO AD00X Hn V2.mp4" (V3 na próxima rodada). Reprovados vão para REPROVADOS.
 
 ## Pendências
-1. Enxugar `render_maquina_prompt` (~44 mil para ~12 mil letras), sem tirar regra, só repetição. O Igor aprovou. Fazer
-   backup antes.
+1. Continuar a otimização da máquina (o Igor aprovou "otimizar o que der sem perder qualidade"):
+   - levar as regras de edição da seção "== RENDER" para a skill TG Edição (a do GitHub tem só 4,7 mil letras e não tem
+     quase nada delas), publicar e levar para a máquina; depois o prompt fica só com "siga a TG Edição" + regras do dono;
+   - testar Sonnet em estudo_formato e dissecar_produto;
+   - conferir na primeira tarefa de cada tipo se o corte por tipo funcionou (claude.log da tarefa).
 2. Montar a tela "Esteira de criativos" no tgtracker (Agentes): cartão por anúncio com etapa, skill, modelo, horários e
    bloqueio, usando `maquina_tarefas`. São 7 etapas com portão: copy, plano, takes, geração de IA, montagem H1 + Lambda,
    revisão, H2/H3 + entrega. Proposto; o Igor ainda não confirmou.
