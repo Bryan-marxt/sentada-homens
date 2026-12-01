@@ -155,6 +155,19 @@ executar aqui no terminal."
 - A máquina 24h e este terminal puxam do GitHub; o PC do Igor é cópia opcional (instalador), nunca o original.
 - O Igor não mexe no terminal da máquina 24h: o que precisar ser feito lá vai como tarefa da fila (`maquina_tarefas`).
 
+## O TG é reflexo das skills: espelho do conhecimento por produto (Igor, 01/12)
+- Dissecações, spy, estruturas validadas, estudos de formato, voz do público e ângulos de cada produto também ficam em
+  arquivos na skill: `references/produtos/<CÓDIGO>/` (criativos-sda), com `indice.md` curto e um arquivo por item
+  (convenção em `references/produtos/ESPELHO.md`). Prompts da esteira e da máquina não colam o material inteiro: mandam
+  "leia o índice e só os arquivos X e Y". Toda dissecação ou estudo novo grava no banco (tela) e no arquivo (skill).
+- DGO exportado em 01/12 (commit 6e3304c: 9 spy, 28 validados, 4 dissecações, 8 estudos; sem voz/ângulos no banco).
+- A máquina só lê o GitHub; a escrita do arquivo sai por uma função do Supabase com token de escrita guardado como
+  segredo (`GITHUB_ESPELHO_TOKEN`, só criativos-sda, só Contents), nunca na máquina.
+
+## Drive sem Chrome; gancho antes do render (Igor, 01/12)
+- Vídeo e arquivo vão para o Drive por `scripts/drive_enviar.py` ou `edicao.py entregar` (Apps Script), nunca pelo upload
+  do navegador. Aprovar o gancho (render só dos primeiros ~8 s + folha) antes do H1 inteiro.
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."

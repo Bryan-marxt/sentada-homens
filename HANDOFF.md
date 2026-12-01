@@ -98,6 +98,12 @@ na TG Base + lembrete em cada TG (criativos-sda afbe050).
    outras foram para as skills). Regras dos cargos (`ofertas_time_eventos` pedido_do_dono): 31 linhas viraram "SIGA A
    SKILL X", original em `dados.texto_original`. Falta conferir na primeira tarefa de cada tipo se a máquina pegou a
    skill nova (`~/.claude/skills/.github-versao` = 8c929b3) e o corte (claude.log).
+**Andamento (01/12 noite):** 1 medição de prints no script (metricas.jsonl) FEITO, falta ver rodar; 2 Drive sem Chrome
+FEITO (drive_enviar.py, regra 12), falta testar envio real; 3 tarefa de mineração grande DGO na fila (1383ec39, prio 125);
+4 esteira: patch pronto em fontes-temp/esteira-otimizada-01-12/ (criativos 171,6→69,4 mil), NÃO implantado (precisa publicar
+o ramo relaxed-rubin com testes); 5 Sonnet em estudo_formato/dissecar_produto FEITO e gancho aprovado antes do H1 na skill.
+Espelho: DGO exportado; falta a função espelho-skill (espera o Igor criar GITHUB_ESPELHO_TOKEN nos segredos do Supabase).
+Trocar o x-fleet-secret (aparece em texto puro em cron.job 71 e 72).
 2. **Medir os prints**: no script, depois de cada tarefa, contar no transcript do Claude (~/.claude/projects/*.jsonl da
    tarefa) quantos screenshot / read_page / find / clique e gravar em ~/render-jobs/metricas.jsonl + linha no log.
 3. **Tirar o Chrome do Drive**: upload/mover/pasta por Apps Script (upload_lote) ou rclone autorizado pelo Igor.
