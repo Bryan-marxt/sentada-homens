@@ -67,8 +67,10 @@ que ser coisa real… a copy também não ficou boa… a gente tá usando a inte
   remessa + linhas em Criativos IA / Remessas IA), feita pela máquina 24h (tarefa `gerar_remessa`). Rascunho no chat
   ou em doc à parte é só para revisão, nunca a entrega.
 - DanceGo (DGO): usar "Zumba" nos criativos ("Desafio de Zumba de 28 Dias do DanceGo").
-- O produto se chama DanceGo (Igor, 01/12: "o nome do app é DanceGo, zumba é só mecanismo"), nunca "Zumba Fit", no
-  Creative Lab e nos criativos. Remessas novas do DGO vão em Meu Drive/BLACK/Produtos/DANCE GO/0- ESTRATEGIAS NOVAS
+- Nome nos criativos (Igor, 01/12 15h45, troca a regra da manhã: "é pra usar o nome zumbafit nos criativos sim.. o app
+  é dancego.. mas vamos usar zumbafit"): fala, legenda, texto na tela e CTA dizem ZUMBA FIT ("Desafio de 28 Dias de Zumba
+  Fit", igual ao quiz); onde a copy disser "DanceGo" como nome do produto, vira "Zumba Fit". No Creative Lab e no Drive o
+  produto continua DGO/DanceGo. Remessas novas do DGO vão em Meu Drive/BLACK/Produtos/DANCE GO/0- ESTRATEGIAS NOVAS
   DEZ 25/Anuncios Editados/R<n> e as estratégias novas recomeçam em R1/AD001 (a R9/AD871-878 virou R1/AD001-008).
 - Briefing padrão da remessa (Igor, 30/11: "deixa somente ângulo, formato, avatar, cenário, instruções gerais e a copy"):
   o TEMPLATE BRIEFING ANÚNCIOS (Drive, id 1Z4o1ApzG3DvYx2gSrBq52hHnOTfV5sCBjWwMWd-4MBk) não tem mais Cluster, Fatia de
@@ -128,16 +130,38 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   nunca Dani nem voz do Veo. Há outra expert para o DGO que o Igor vai passar.
 - Onde roda (Igor, 01/12): a máquina 24h só toca a fila e planeja/gera/monta; o render final vai para o Remotion Lambda da
   AWS (São Paulo, concorrência 1.000, `--paralelo` da skill Criativos SDA), nunca render inteiro local na máquina.
-- Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
+- Gravado em skills/tg-edicao e tg-takes (repositório criativos-sda), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
+
+## Skills: um lugar só, o GitHub (Igor, 01/12)
+"Eu só mexo por aqui… deveria ficar centralizado em um único local… não preciso ter essa skill no meu PC pra ela
+executar aqui no terminal."
+
+- O original de toda skill é o repositório **Bryan-marxt/criativos-sda**, ramo main: a skill mãe na raiz, as skills TG
+  em `skills/tg-*` e as compradas em `skills/compradas/*`. Mudança de skill se faz lá, por este terminal; nunca só na
+  máquina 24h, só no pacote do Supabase ou só no PC. O ramo `claude/relaxed-rubin-oe6x72` do tgtracker é antigo.
+- A máquina 24h baixa o main a cada ciclo de 2 min (token só de leitura em ~/.github-token; bloco em
+  `app_config.render_maquina_script`) e instala sem apagar chaves/, local.json, config.json, estado.json, historico/ e
+  apps-script/Codigo.gs. O pacote `skills_tg.json` do Supabase ficou só de reserva.
+- Mão única: a máquina só lê o GitHub (token de leitura). O que mudar numa skill dentro da máquina é sobrescrito em
+  até 2 min; por isso a regra 20 da máquina proíbe editar skill lá e manda devolver `sugestao_skill` no resultado,
+  que este terminal aplica no GitHub.
+- Skill autocontida (Igor, 01/12: "se eu compactar a skill e mandar para alguém, tem que estar tudo lá"): toda regra
+  de COMO FAZER (edição, copy, takes, mineração) mora na skill. O prompt da máquina (`app_config.render_maquina_prompt`)
+  e as regras dos cargos (`ofertas_time_eventos`) guardam só operação do sistema e dizem "siga a skill"; regra nova do
+  Igor vai para a skill primeiro. Chaves e integrações do TG (Creative Lab, fila, Supabase, pastas do Drive) ficam fora,
+  e a skill funciona sem elas (ex.: sem o TG, take minerado vai para uma pasta de aprovação).
+- Não rode `scripts/skills_tg/gerar_skills_tg.py` sem conferir: ele reescreve as TG a partir da skill mãe.
+- A máquina 24h e este terminal puxam do GitHub; o PC do Igor é cópia opcional (instalador), nunca o original.
+- O Igor não mexe no terminal da máquina 24h: o que precisar ser feito lá vai como tarefa da fila (`maquina_tarefas`).
 
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
 
 - **Este terminal (Claude Code na nuvem, ligado ao GitHub e ao sistema do TG):** é onde o Igor conversa. Daqui se mexe no
-  tgtracker/Supabase e nas skills. Mudança de skill feita aqui só vale quando é publicada no GitHub da skill e chega na
-  máquina 24h (git pull / pacote skills_tg.json); não basta mudar aqui.
+  tgtracker/Supabase e nas skills. Mudança de skill vale quando vai para o main da criativos-sda (a máquina 24h puxa em
+  até 2 min).
 - **Máquina 24h (VPS da AWS, t3.medium, 2 vCPU, Claude instalado):** substitui o PC do Igor para o que precisa de máquina
   ligada: tocar a fila (`maquina_tarefas`), abrir o Chrome (TikTok, Instagram, Flow/Veo, Drive), minerar e baixar takes,
   planejar, gerar voz/IA e montar o JSON da edição. Não é para render.

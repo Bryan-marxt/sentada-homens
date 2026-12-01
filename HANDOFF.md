@@ -6,11 +6,20 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - **Este terminal (Claude na nuvem):** conversa com o Igor e mexe no Supabase `ahliaembcalfrpmauwpk` (owner
   `26e09d73-5c69-4cc9-84bf-2af95633f073`), no tgtracker e nas skills. Mudança de skill só vale depois de publicada e
   levada para a máquina 24h.
-- **Máquina 24h (VPS AWS t3.medium, 2 vCPU, 3,7 GB):** pega tarefas de `maquina_tarefas` (2 por vez, RENDER_SLOTS=2).
+- **Máquina 24h (VPS AWS; upgrade para m6i.large, 2 vCPU, 8 GB, pedido em 01/12 ~16h):** pega tarefas de `maquina_tarefas`.
+  O script decide pela memória: 7 GB+ = 4 por vez (RENDER_SLOTS_8GB), senão 2 (RENDER_SLOTS); não pega tarefa extra com
+  carga acima de 3x os núcleos (backup antes: `backup_01_12e:render_maquina_script`). Depois do upgrade, conferir tarefas
+  presas em "fazendo" e devolver para a fila.
   - Script em `app_config.render_maquina_script`: se atualiza sozinho e roda `claude --chrome --add-dir ~/entregas ~/trabalho`.
-  - Regras em `app_config.render_maquina_prompt` (~44 mil letras; bloco "REGRAS DA MÁQUINA" com os pontos 1 a 16).
+  - Regras em `app_config.render_maquina_prompt` (enxugado em 01/12: 46 mil → 24,5 mil letras). Seções: cabeçalho,
+    "== MINERAÇÃO", "== RENDER / EDIÇÃO", "== TAREFA" (um item por tipo), "== ANIMAÇÃO POR CÓDIGO" e "REGRAS DA MÁQUINA"
+    (1 a 19, valem para toda tarefa; a 19 é economia de tela: ler texto da página em vez de print).
+  - O script corta o prompt por tarefa: edição/render ~21 mil letras; fila_ia, estudo, dissecação, mineração ~9 mil;
+    leves ~8 mil (antes todas recebiam as 46 mil). Para acrescentar regra: geral vai em REGRAS DA MÁQUINA; de um tipo
+    de tarefa vai no item dele em "== TAREFA" (linha começando com "- <tipo>"); não escreva "REGRAS DA MÁQUINA" antes do
+    marcador. O texto aparece em Agentes > Prompts (bloco render_maquina_prompt).
   - Tipos leves (minerar, organizar, revisar, preparar_criativo etc.) rodam no Sonnet.
-  - Backups: `backup_01_12:render_maquina_prompt`, `backup_01_12b:render_maquina_script`.
+  - Backups antes do enxugamento: `backup_01_12c:render_maquina_prompt` (46 mil) e `backup_01_12c:render_maquina_script`.
 - **Render:** Remotion Lambda (sa-east-1, `--nuvem` / `--paralelo`). Funciona: o AD001 renderizou em 42 s por US$ 0,01.
   A chave fica em `~/.claude/skills/criativos-sda/chaves/aws.txt` na máquina. A skill instalada não é git (veio do pacote).
 - **Revisão de vídeo:** tarefa `revisar_criativo` gera folhas 4x4 (2 qps), sobe pelo render-maquina (URL pública em
@@ -54,11 +63,55 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   engano e o Igor reprovou; não repetir. Abaixo de 8 não vai para o Igor.
 - **Nomes:** "DGO AD00X Hn V2.mp4" (V3 na próxima rodada). Reprovados vão para REPROVADOS.
 
+## GitHub na máquina (01/12, em andamento)
+- O Igor criou um token fine-grained SÓ LEITURA (Contents + Metadata) para Bryan-marxt/criativos-sda e
+  Bryan-marxt/tgtracker; está em ~/.github-token na máquina (testado: lê os dois). Nunca imprimir.
+- Hoje as skills chegam pelo pacote `agentes-globais/skills/skills_tg.json` (storage privado, gerado por
+  tgtracker/scripts/gerar_skills_tg.py, que só existe no ramo `claude/relaxed-rubin-oe6x72` e tem caminhos fixos
+  /home/user/...). A criativos-sda instalada na máquina não é git.
+- 01/12 ~15h: tudo da fila foi PAUSADO (pedido do Igor: "corrija isso primeiro"); só a comparação está liberada
+  (e a tarefa "Reiniciar o Chrome e abrir só o TikTok", criada por outra sessão para o captcha).
+- Junção pronta no ramo `claude/focused-carson-k6l8yd` da criativos-sda: `skills/` (tg-* e compradas) e
+  `scripts/skills_tg/` (gerador e empacotador com caminhos relativos). O pacote gerado do GitHub tem 4.590.629 bytes; o
+  do storage, 4.594.877: ~4 KB existem só no pacote da máquina (provável "Processo obrigatório da edição").
+- Comparação feita (tarefas `8e71b560` e `714e1ef5`): na máquina, tg-copy, tg-edicao, tg-mineracao e tg-takes eram
+  mais novas que o GitHub; já foram levadas, idênticas (md5), para o ramo `claude/focused-carson-k6l8yd` da
+  criativos-sda (commit 3f436e4). A skill mãe da máquina é de 16/11 (a do GitHub é a nova). Compradas iguais.
+- 01/12 ~15h15: ramo levado para o main da criativos-sda (3f436e4) com o ok do Igor; bloco do GitHub ligado no
+  render_maquina_script (backup antes: `backup_01_12d:render_maquina_script`). Conferido pela tarefa `52428f30` às
+  15h21: log "skills atualizadas do GitHub: 3f436e4" (15h16), tg-edicao com o Processo obrigatório, edicao.md com a
+  Lambda, chaves/aws.txt e ~/.criativos-sda/local.json presentes, DGO próxima remessa 2 / próximo AD 9. Regra 20 da
+  máquina: não editar skill lá, devolver `sugestao_skill`.
+- Depois de conferido: despausar a fila (as tarefas pausadas às 14h53, com o AD002/AD006 sendo refeitos do ponto
+  em que estavam em ~/render-jobs).
+
+## PRÓXIMA SESSÃO: otimização (o Igor aprovou: "pode aplicar tudo, se não diminuir performance; quero editar mais rápido")
+Regra do Igor (01/12): a esteira de ofertas e o terminal usam AS MESMAS skills; a regra de como fazer mora na skill, não
+no prompt da máquina. Feito hoje: prompt da máquina enxuto e cortado por tarefa; regra 19 (prints); navegador econômico
+na TG Base + lembrete em cada TG (criativos-sda afbe050).
+1. **Passar as regras de edição do prompt da máquina para a skill** (o maior): a seção "== RENDER / EDIÇÃO" e "== ANIMAÇÃO"
+   do `app_config.render_maquina_prompt` vão para skills/tg-edicao/SKILL.md e references/edicao.md da criativos-sda,
+   conferindo regra por regra contra o manual (não perder nenhuma; juntar repetidas). "== TAREFA" vai para as skills de
+   estudo/dissecação/voz. O prompt da máquina fica só com operação (~5 mil letras: REGRAS DA MÁQUINA + "siga a skill").
+   Ajustar o corte por tarefa do render_maquina_script às seções que sobrarem.
+2. **Medir os prints**: no script, depois de cada tarefa, contar no transcript do Claude (~/.claude/projects/*.jsonl da
+   tarefa) quantos screenshot / read_page / find / clique e gravar em ~/render-jobs/metricas.jsonl + linha no log.
+3. **Tirar o Chrome do Drive**: upload/mover/pasta por Apps Script (upload_lote) ou rclone autorizado pelo Igor.
+4. **Mineração grande uma vez** (na Hostinger, logada no TikTok/Instagram): banco DGO de barriga, pneuzinho, culote,
+   jeans, espelho, casal, dança gringa viral → lab_takes_minerados → Igor aprova → edições só escolhem do banco.
+5. **Esteira (antes de religar a fila de IA)**: as funções esteira-ofertas/esteira-producao no ar são de 15/11 (o código
+   no GitHub tgtracker é de 30/11, nunca publicado). Cortar o que não é da etapa: edição sem regras de copy/dissecação;
+   criativos 228 mil → ~60 mil (top 10 resumido em vez dos 82 mil do Ravi, copy só big idea/mecanismo/oferta/CTA);
+   revisões só a parte conferida; estudos de 15/dia para semanal; fila_ia só com as regras da máquina que importam.
+6. Sonnet em estudo/dissecação/revisão de folhas; aprovar gancho (folha) antes do render inteiro para cortar retrabalho.
+
 ## Pendências
-1. Enxugar `render_maquina_prompt`: já está em ~25,3 mil letras (era 46 mil; backups `backup_01_12c` = original e
-   `backup_01_12g` = estado de 25,4 mil). Só repetição já saiu; o que sobra é regra. Chegar a ~12 mil exige tirar
-   blocos (esquemas da parte TAREFA, animação por código, passo a passo de render) e movê-los para as skills tg-edicao,
-   tg-takes e criativos-sda, que a máquina lê do GitHub. Decisão do Igor antes de seguir.
+1. Continuar a otimização da máquina (o Igor aprovou "otimizar o que der sem perder qualidade"):
+   - levar as regras de edição da seção "== RENDER" para a skill TG Edição (a do GitHub tem só 4,7 mil letras e não tem
+     quase nada delas), publicar e levar para a máquina; depois o prompt fica só com "siga a TG Edição" + regras do dono;
+   - testar Sonnet em estudo_formato e dissecar_produto;
+   - conferir na primeira tarefa de cada tipo se o corte por tipo funcionou (claude.log da tarefa).
+   - estado em 01/12 noite: prompt em ~25,3 mil letras; backups `backup_01_12c` (46 mil) e `backup_01_12g` (25,4 mil).
 2. Montar a tela "Esteira de criativos" no tgtracker (Agentes): cartão por anúncio com etapa, skill, modelo, horários e
    bloqueio, usando `maquina_tarefas`. São 7 etapas com portão: copy, plano, takes, geração de IA, montagem H1 + Lambda,
    revisão, H2/H3 + entrega. Proposto; o Igor ainda não confirmou.
