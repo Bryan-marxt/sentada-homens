@@ -118,8 +118,9 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   depois da aprovação do Igor (Igor, 01/12: "os takes deviam estar em minerados… toda hora vc pula processos").
 - H1 primeiro, conferência quadro a quadro, depois H2/H3. A nota é de quem não editou (Claude revisando ou o Igor);
   autoavaliação da máquina não conta.
-- 2D por código (Motion Pro/HyperFrames), nunca 2D do Veo nem pixel art; 3D (novela) no Veo; montagem no modelo do
-  Mayk.
+- 2D de PERSONAGEM no Veo 3 a partir de poses do Nano Banana Pro no estilo da referência (Igor, 01/12 noite: "essa skill de animação
+  2D tá ruim, melhor fazer no Veo 3"); código só para título, legenda, transição e montagem; pixel art nunca; 3D (novela) no Veo;
+  montagem no modelo do Mayk.
 - Legenda e texto só na montagem: Veo/Nano Banana sempre sem texto, legenda ou nomes na tela; cena com texto da IA é
   recortada ou regerada (as legendas das animações da R9 saíram todas erradas).
 - Legenda em posição fixa o vídeo inteiro (faixa central-baixa do padrão do Mayk), nunca sobe/desce entre trechos; onde
