@@ -141,3 +141,16 @@ Trocar o x-fleet-secret (aparece em texto puro em cron.job 71 e 72).
 - Sessões curtas por assunto, partindo deste arquivo.
 - Trabalho braçal em assistentes no Sonnet.
 - Checagem da máquina só quando a tarefa termina.
+
+## Estado dos criativos DGO R1 (02/12, madrugada) — leia antes de editar
+- Raiz da R1 (Drive 12Q6PYdLblhr4wmu6s8U9QqZQOaJIEfkW): AD001 H1 V5, AD005 H1 V4, AD006 H1 V4, AD008 H1 V4 (+ AD008 V3 e AD001 V4/AD005 V3/AD006 V3 antigos até o Igor decidir REPROVADOS). Folhas de revisão em ATIVOS.
+- Regra-mãe nova (Igor, 01/12 noite): VER a referência quadro a quadro antes de modelar (`scripts/ver_video.py` na skill, grátis); padrão
+  de edição da casa para expert = AD008 (`references/produtos/DGO/padroes/ad008-expert-aluna-takes/`), com cenários brasileiros variados e aluna que varia;
+  2D de personagem no Veo 3 (não por código). Tudo gravado em references/regras-de-edicao.md §16 (itens 10 a 15) e no CLAUDE.md.
+- AD001 V5: boneca via Veo, ilustrações rosa tracejadas iguais à referência; falta boneca maior/horizontal, cumbia sem girar 360°, takes 40+ variados (banco tem uma senhora só), logo.
+- AD005 V4 (47 s): padrão AD008 ok (expert + aluna nova na sala, ceia de vestido vermelho, app em tela cheia, CTA); falhas: texto queimado dos takes minerados borrado (manchas), 1 fala da expert virou TTS (Flow travou em 99%), sem cartões de aluna real.
+- AD006 V4 (177 s): padrão AD008 ok (academia/sala, expert+Marta, takes literais, cartões da Mariane, app, CTA); atenção: cartão "10 KG EM 30 DIAS" na Mariane (confirmar se é dado real), 177 s (copy literal falada mais rápido), takes de terceiros/stock, Marta antes/depois como foto com zoom.
+- Pendente do Igor: aprovar takes TK 214-248 em Minerados (usados provisoriamente); decidir versões antigas para REPROVADOS; Flow da conta do Julio barrou 1x ('atividade incomum') quando 3 tarefas geravam juntas: espaçar gerações.
+- Migração AWS->Hostinger CONCLUÍDA: Hostinger (srv2226961, 8 vCPU/31 GB) pega todos os tipos com 8 slots; AWS só tarefa leve (MAQUINA_TIPOS) e fica ligada de reserva; chave SSH temporária removida.
+- Esteira nova (funções esteira-dissecar/producao/ofertas) publicada pelo workflow deploy-esteira no tgtracker (pedido de criativos 171,6 mil -> 69,4 mil letras); fila de IA continua PAUSADA.
+- Espelho: função espelho-skill no ar (arquivos de dissecação/estudo/voz vão para a skill sozinhos); exportação inicial feita para DGO e outros produtos.
