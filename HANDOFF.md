@@ -154,3 +154,11 @@ Trocar o x-fleet-secret (aparece em texto puro em cron.job 71 e 72).
 - Migração AWS->Hostinger CONCLUÍDA: Hostinger (srv2226961, 8 vCPU/31 GB) pega todos os tipos com 8 slots; AWS só tarefa leve (MAQUINA_TIPOS) e fica ligada de reserva; chave SSH temporária removida.
 - Esteira nova (funções esteira-dissecar/producao/ofertas) publicada pelo workflow deploy-esteira no tgtracker (pedido de criativos 171,6 mil -> 69,4 mil letras); fila de IA continua PAUSADA.
 - Espelho: função espelho-skill no ar (arquivos de dissecação/estudo/voz vão para a skill sozinhos); exportação inicial feita para DGO e outros produtos.
+
+## Dissecagem em padrão único e processo de edição (02/12)
+- Skill (criativos-sda main): references/dissecagem.md (17 campos), references/processo-edicao.md, scripts/ver_video.py (cortes + esqueleto),
+  scripts/dissecagem.py (envia para o TG), scripts/cronometro.py; editável na subpasta "CAPCUT e PREMIERE".
+- TG: tabela dissecagens, função dissecagem (x-lab-token), espelho-skill v3 trata dissecagens; tela: aba Spy (modal) e Biblioteca
+  (aba "Dissecagens de criativo" + comparativo). Deploy da tela pela Vercel MCP (o VERCEL_TOKEN do Actions está inválido).
+- Primeira dissecagem: DGO Spy 1 PilatesJoy (id 3d818d96…), doc https://claude.ai/artifact/D4JepiJ8tVuJMBkpemLUmJ.
+  Comparativo antes/agora: https://claude.ai/artifact/K9LGtpWVBDNLgp5Ntp4uAq. Aguardando aprovação do Igor para refazer as outras.
