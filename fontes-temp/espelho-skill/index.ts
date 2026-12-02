@@ -10,7 +10,7 @@ const BRANCH = "main";
 const SB = Deno.env.get("SUPABASE_URL")!;
 const KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const GH = Deno.env.get("GITHUB_ESPELHO_TOKEN") ?? "";
-const PASTAS = new Set(["spy", "validados", "dissecacoes", "estudos-formato", "voz"]);
+const PASTAS = new Set(["spy", "validados", "dissecacoes", "estudos-formato", "voz", "dissecagens"]);
 
 const J = (o: unknown, s = 200) =>
   new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json" } });
@@ -219,7 +219,7 @@ async function gravar(path: string, txt: string, msg: string, sha?: string) {
 }
 
 async function espelhar(codigo: string, it: { pasta: string; nome: string; md: string; titulo: string; formato: string; gancho: string }) {
-  if (!/^[A-Z0-9_-]{2,10}$/.test(codigo) || !PASTAS.has(it.pasta) || !/^[a-z0-9-]+\.md$/.test(it.nome)) throw new Error("caminho recusado");
+  if (!/^[A-Z0-9_-]{2,10}$/.test(codigo) || !PASTAS.has(it.pasta) || !/^[a-z0-9-]+(\/dissecagem)?\.md$/.test(it.nome)) throw new Error("caminho recusado");
   const base = `references/produtos/${codigo}`;
   const path = `${base}/${it.pasta}/${it.nome}`;
   const atual = await lerArquivo(path);
@@ -264,6 +264,15 @@ async function processar(f: any) {
     if (!x || x.estado !== "pronto") throw new Error("voz ainda não pronta");
     item = rVoz(x, hoje);
     codigo = codigo || String(x.produto || "").toUpperCase().slice(0, 10);
+  } else if (f.tabela === "dissecagens") {
+    // Igor, 02/12: dissecagem de criativo no padrão único; o md já vem pronto (17 seções), grava como está
+    const x = (await sb(`dissecagens?id=eq.${f.registro_id}&select=*`))[0];
+    if (!x) throw new Error("registro sumiu");
+    if (String(x.md || "").startsWith("(o documento completo")) throw new Error("md ainda não chegou");
+    const pasta = x.arquivo ? String(x.arquivo).split("/").slice(-2, -1)[0] : `${String(x.id).slice(0, 8)}-${slug(x.titulo, 3)}`;
+    item = { pasta: "dissecagens", nome: `${pasta}/dissecagem.md`, md: String(x.md), titulo: x.titulo || "Dissecagem",
+      formato: x.formato || "", gancho: "" };
+    codigo = codigo || String(x.produto || "_GERAL").toUpperCase().slice(0, 10);
   } else throw new Error("tabela desconhecida");
   if (codigo === "_GERAL") codigo = "_GERAL";
   return await espelhar(codigo!.replace(/^_/, "_"), item);
