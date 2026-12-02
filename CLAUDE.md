@@ -131,6 +131,20 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
 
+## O que depende do ok do Igor aparece no Creative Lab, com aviso (Igor, 02/12)
+"Ninguém me avisou que precisava do meu ok e não apareceu em lugar nenhum… se depender de mim a aprovação, coloque lá no
+creative lab, H1 pendente de aprovação, com o criativo pra eu ver e um botão de aprovar, pra ele continuar a edição."
+
+- Toda fase da máquina que para esperando o Igor vai para Creative Lab › Edições › coluna "Conferir (aprovar)", com o
+  vídeo, as folhas, o plano de edição (botão "Plano de edição", folha branca no padrão das dissecações) e o que falta,
+  mais um aviso no sino do TG. Nunca fica só em "editando" nem só no resultado da tarefa.
+- Hoje isso é automático para `produzir_criativo` com `pedido.fase` = `plano` (plano + gancho) e `h1`: gatilho
+  `maquina_tarefa_espelha_edicao` (status `conferir` + `lab_edicoes.previa`) e `task_notifications` tipo `lab_aprovar`.
+- Aprovar no card põe a fase seguinte na fila da máquina, no mesmo card (plano → h1 → h2h3); pedir ajuste refaz a fase
+  com a nota; "Desfazer" cancela a tarefa que ainda não foi pega. Gatilho `lab_edicao_decisao_maquina`.
+- Tarefa nova que precise do ok do Igor usa essas fases (ou ganha o mesmo caminho) em vez de parar em silêncio. Ao
+  responder o Igor sobre algo parado, diga onde está o botão de aprovar.
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
