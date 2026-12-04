@@ -1,5 +1,7 @@
 # SDA AD050: as copies da leva 1
 
+Remessa R59 / AD316 (Doc no Drive). H1 a H3 com os ajustes que o Igor fez no Doc em 04/12; V7b = H8.
+
 Cada variação = **hook novo** + **body validado** (igual para todas, palavra por palavra, a partir de "Essa aqui é pra
 você, tá?"). Na edição, o hook entra no lugar dos primeiros 9 s do vídeo validado.
 
@@ -10,19 +12,19 @@ você, tá?"). Na edição, o hook entra no lugar dos primeiros 9 s do vídeo va
 "Garota de programa" virou "menina do job" em V2, V4, V6 e V7. Fica "garota de programa" em V1 (fala original),
 V3 (é a história real da Vanessa) e V5. Assim a leva testa as duas palavras; se "job" ganhar, troca nos outros.
 
-**V1 · só visual (fala original, cenas novas)**
-> As três posições mais usadas por garotas de programa que deixam os homens completamente maluco por elas.
+**V1 · só visual (fala original com "job", cenas novas)**
+> As três posições mais usadas pelas meninas do job que deixam os homens completamente maluco por elas.
 
 *Na tela:* Vanessa no travesseiro (camisola branca) → na cadeira (body preto) → na beira da cama (vestido vermelho).
 
 **V2 · comparação**
-> Mulher na rotina senta assim. Menina do job senta assim. E são três posições.
+> Mulher na rotina senta assim. Menina do job senta assim. E essas são as três posições mais usadas por elas.
 
 *Na tela:* no 1º "assim", ela sentando dura, rápida, com cara de tédio → no 2º "assim", o mesmo quadro, lento e com
 intenção → de costas, pijama vinho, vira e pisca → na cadeira.
 
 **V3 · segredo**
-> Agora eu posso contar: as três posições que eu usava quando era garota de programa e que deixavam qualquer homem gemendo o meu nome.
+> As três posições que eu usava quando era garota de programa e que deixavam qualquer homem gemendo o meu nome.
 
 *Na tela:* na penteadeira, olhando o espelho → travesseiro → de costas, pisca → beira da cama → close de baixo, morde
 o lábio em "gemendo o meu nome".
