@@ -5,63 +5,73 @@ fazer isso, faça isso! E veja o seu homem abandonando o futebol com os amigos s
 mede o fim do hook em **7,77 s**, onde começa "Então, amiga, se você quer…" em tela cheia: o hook novo emenda ali e daí
 em diante entra o vídeo validado inteiro.
 
-Base: hooks da Copy Sênior (H1 a H3 e B2 do plano) e da CopyOS (P11 a P13), cruzados; tirei o que já rodou na R55
-(AD279 a AD286 trocaram formato com o hook original) e acrescentei "menina do job".
+Os 7 hooks da primeira versão (todos com "futebol") foram reprovados pelo Igor em 04/12 ("fraco, repetiu em todos a
+parada de futebol"). Os 8 abaixo mantêm o ângulo do anúncio (fazer o comum x fazer isso, e uma consequência concreta
+dele mudando por causa dela), variando o erro do começo e o resultado do fim. Aprovados pelo Igor em 04/12 ("todos
+ficaram bons").
 
 Visual: o validado é tela dividida, Vanessa em cima e vídeo +18 de banco embaixo. Nos hooks novos as duas metades viram
 cenas de IA da Vanessa (sozinha, vestida), errado em cima e certo embaixo, com a voz clonada em off (sem leitura labial).
-O H1 mantém o áudio e a metade de cima originais e troca só a metade de baixo. Cenas: banco C01 a C13 do
-`ad050-plano-final.md` + C14 nova abaixo.
+Cenas: banco C01 a C13 do `ad050-plano-final.md` + C14 a C16 abaixo.
 
-- **Ângulo:** ele larga o futebol
+- **Ângulo:** ao invés disso, faça isso
 - **Formato:** tela dividida
 
 ## Hooks
 
-**H1 · só visual (fala original)**
-> Ao invés de fazer isso, faça isso! E veja o seu homem abandonando o futebol com os amigos só pra ficar com você.
+**H1 · ele que implora**
+> Ao invés de esperar ele te procurar, faça isso! E veja quem passa a implorar na cama é ele.
 
-*Na tela:* em cima, a Vanessa do validado (0 a 7,77 s, áudio original) → embaixo, no lugar do +18: sentando dura e
-entediada (C13) em "isso" → em "faça isso", mesmo quadro do jeito certo (C01), depois cadeira (C03).
+*Na tela:* em cima, sentando dura e entediada (C13) → embaixo, em "faça isso", beira da cama (C02) → close de baixo,
+morde o lábio (C10) em "implorar".
 
-**H2 · sentada que cansa**
-> Ao invés de sentar assim e cansar em dois minutos, senta assim! E veja o seu homem largando o futebol com os amigos só pra ficar com você.
+**H2 · rezar pra acabar logo**
+> Ao invés de rezar pra acabar logo, faça isso! E veja ele te pedindo pelo amor de Deus pra você não parar.
 
-*Na tela:* em cima, sentando rápido e cansando (C13) → embaixo, em "senta assim", lenta, quadril vai e volta (C01) →
-beira da cama (C02) em "futebol".
+*Na tela:* em cima, entediada, olhando pro lado (C13) → embaixo, beira da cama (C02) → close de baixo (C10) em "não parar".
 
-**H3 · papai e mamãe já é lucro**
-> Se depois de anos de casada um papai e mamãe já é lucro, faça isso! E veja o seu homem largando o futebol com os amigos só pra ficar com você.
+**H3 · esposa x menina do job**
+> Ao invés de sentar igual esposa, senta igual menina do job! E veja ele saindo mais cedo do trabalho todo dia só pra ficar com você.
 
-*Na tela:* em cima, sentando dura e entediada (C13) → embaixo, em "faça isso", de costas, vira e pisca (C06) → cadeira
-(C03) em "futebol".
+*Na tela:* em cima, em "igual esposa", C13 → embaixo, em "menina do job", travesseiro devagar (C01) → cozinha, rindo
+(C11) em "mais cedo do trabalho".
 
-**H4 · ele dorme no filme**
-> Ao invés de fazer isso, faça isso! E veja aquele homem que dorme no meio do filme ficar acordado a noite inteira.
+**H4 · o bicho**
+> Ao invés de fazer do jeito que toda esposa faz, faça isso! E veja aquele homem morno virar um bicho que você nem reconhece.
 
-*Na tela:* em cima C13 → embaixo C01 → close de baixo, morde o lábio (C10) em "a noite inteira".
+*Na tela:* em cima C13 → embaixo cadeira (C03) → close de baixo (C10) em "um bicho". Planta o fim do body ("Que bicho é
+esse que saiu de dentro dele?").
 
-**H5 · onde você aprendeu isso**
-> Ao invés de fazer isso, faça isso! E aguenta ele te perguntando, desconfiado: "onde foi que você aprendeu isso?"
+**H5 · outra mulher**
+> Ao invés de morrer de medo de outra mulher, faça isso! E veja ele esquecer que existe outra mulher no mundo.
 
-*Na tela:* em cima C13 → embaixo cadeira (C03) → penteadeira, olha o espelho e sorri (C07) na pergunta.
+*Na tela:* em cima C13 → embaixo, de costas, vira e pisca (C06) → close de baixo (C10) em "outra mulher no mundo".
 
-**H6 · esposa x menina do job**
-> Ao invés de sentar igual esposa, senta igual menina do job! E veja o seu homem largando o futebol com os amigos só pra ficar com você.
+**H6 · disputar com o celular**
+> Ao invés de disputar ele com o celular, faça isso! E veja ele largar o celular no sofá e te puxar pro quarto antes da novela acabar.
 
-*Na tela:* em cima, em "igual esposa", C13 → embaixo, em "menina do job", C01 → de costas, pisca (C06) em "futebol".
+*Na tela:* em cima, no sofá, olhando de lado com tédio (C15) → embaixo, cadeira (C03) → de costas, pisca (C06) em "te
+puxar pro quarto".
 
-**H7 · fingir que tá dormindo**
-> Ao invés de fingir que tá dormindo quando ele te procura, faça isso! E veja ele largar o futebol com os amigos pra correr pra casa.
+**H7 · mensagem do trabalho**
+> Ao invés de ficar mandando mensagem pra ele, faça isso! E veja ele te mandando mensagem do trabalho perguntando o que você vai fazer com ele hoje à noite.
 
-*Na tela:* em cima, deitada de lado fingindo dormir (C14) → embaixo, em "faça isso", beira da cama (C02) → cozinha,
-rindo (C11) em "correr pra casa".
+*Na tela:* em cima, cozinha, mexendo no celular com cara de nada (C16) → embaixo, cadeira (C03) → penteadeira, olha o
+espelho e sorri (C07) em "hoje à noite".
 
-## Cena nova
+**H8 · fingir que tá dormindo (virada)**
+> Ao invés de fingir que tá dormindo quando ele te procura, faça isso! E veja ele que vai ter que fingir que tá dormindo pra conseguir descansar.
+
+*Na tela:* em cima, deitada fingindo dormir, abre um olho (C14) → embaixo, beira da cama (C02) → cozinha, rindo (C11)
+em "pra conseguir descansar".
+
+## Cenas novas
 
 | # | Cenário e roupa | Movimento | Imagem (Nano Banana Pro) | Movimento (Veo) |
 |---|---|---|---|---|
 | C14 | Cama, abajur aceso; pijama de cetim vinho | deitada de lado, olhos fechados fingindo dormir, abre um olho e sorri de canto | *Lying on her side in bed under a light sheet, burgundy satin pajamas, eyes closed, pretending to sleep, bedside lamp on.* | *She keeps her eyes shut, then opens one eye toward the camera and gives a small sly smile, static camera.* |
+| C15 | Sofá da sala, luz de TV; moletom cinza + short | sentada de lado no sofá, olha para o lado (para alguém fora do quadro) com tédio, suspira | *Sitting sideways on a living room sofa at night, grey sweatshirt and shorts, bored expression, glancing to the side, bluish TV light on her face.* | *She glances to the side with a bored face, sighs and looks away, static camera.* |
+| C16 | Cozinha; camiseta larga cinza + short (roupa do C11) | encostada na pia, digita no celular com cara de nada, olha a tela esperando resposta | *Leaning against a simple Brazilian kitchen counter, oversized grey t-shirt and shorts, holding a phone, neutral bored expression.* | *She types on the phone, stops, stares at the screen waiting, slight disappointed shrug, static camera. The phone screen is not visible.* |
 
 Prefixo e final de prompt iguais aos do banco do AD050 (mesma mulher da foto, vestida, sozinha; sem texto na tela).
 
