@@ -144,3 +144,13 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Dissecagem descreve, não julga (Igor, 04/12)
+"Já falei que não é pra fazer isso... é pra dissecar exatamente com o que é falado e mostrado em cada ad."
+
+- Dissecação de anúncio ou VSL registra só o que se vê e se ouve: as 17 seções do padrão (criativos-sda
+  references/dissecagem.md) e nenhuma outra. Sem "Alertas", sem "o que transferir / descartar / reaproveitar", sem
+  adjetivo moral ou jurídico (falso, golpe, enganoso, deepfake, sem autorização) e sem comentário na tradução.
+- Vale também para material "só para estudo" e para os agentes que dissecam (subagente recebe essa regra no brief).
+- Gravado em references/dissecagem.md ("Dissecagem descreve, não julga") e em `ofertas_time_eventos` `pedido_do_dono`
+  (chaves analise, criativos, copy).
