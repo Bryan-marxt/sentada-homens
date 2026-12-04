@@ -144,3 +144,9 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Imagem da Vanessa com IA (Igor, 04/12: "sim")
+- A Vanessa (expert da SDA) autorizou o uso da imagem e do rosto dela em cenas de IA (Nano Banana Pro / Veo) para os
+  criativos da SDA: ela sozinha, vestida, demonstrando o movimento (travesseiro, beira da cama, cadeira, sofá, chão).
+- Fora desse escopo (nudez, ato explícito, cena com outra pessoa usando o rosto dela): perguntar ao Igor antes.
+- Gravado em `app_config.render_maquina_prompt`, regra 21 (backup em `backup_04_12:render_maquina_prompt`).
