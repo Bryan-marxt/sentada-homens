@@ -48,8 +48,10 @@ o lábio em "gemendo o meu nome".
 *Na tela:* beira da cama → cadeira em "menina do job" → travesseiro e de costas em "três posições" → cozinha, de
 camiseta, em "em casa".
 
-*V7b (só se você aceitar o risco na Meta, em conjunto separado):*
+**V7b · paga caro (aprovado pelo Igor em 04/12; sobe em conjunto separado)**
 > Sabe por que o homem paga caro por uma hora com uma menina do job? Por causa de três posições que quase nenhuma mulher faz em casa.
+
+*Na tela:* igual ao V7. Na remessa R59 ele é o H8.
 
 ---
 
