@@ -7,13 +7,16 @@ você, tá?"). Na edição, o hook entra no lugar dos primeiros 9 s do vídeo va
 
 ## Os 7 hooks
 
+"Garota de programa" virou "menina do job" em V2, V4, V6 e V7. Fica "garota de programa" em V1 (fala original),
+V3 (é a história real da Vanessa) e V5. Assim a leva testa as duas palavras; se "job" ganhar, troca nos outros.
+
 **V1 · só visual (fala original, cenas novas)**
 > As três posições mais usadas por garotas de programa que deixam os homens completamente maluco por elas.
 
 *Na tela:* Vanessa no travesseiro (camisola branca) → na cadeira (body preto) → na beira da cama (vestido vermelho).
 
 **V2 · comparação**
-> Mulher na rotina senta assim. Garota de programa senta assim. E são três posições.
+> Mulher na rotina senta assim. Menina do job senta assim. E são três posições.
 
 *Na tela:* no 1º "assim", ela sentando dura, rápida, com cara de tédio → no 2º "assim", o mesmo quadro, lento e com
 intenção → de costas, pijama vinho, vira e pisca → na cadeira.
@@ -25,7 +28,7 @@ intenção → de costas, pijama vinho, vira e pisca → na cadeira.
 o lábio em "gemendo o meu nome".
 
 **V4 · desafio**
-> Faz uma dessas três posições de garota de programa hoje à noite, e amanhã me conta se ele ainda conseguiu dormir virado pro lado.
+> Faz uma dessas três posições de menina do job hoje à noite, e amanhã me conta se ele ainda conseguiu dormir virado pro lado.
 
 *Na tela:* beira da cama → travesseiro → cadeira → na cozinha, de camiseta, rindo em "amanhã me conta".
 
@@ -35,18 +38,18 @@ o lábio em "gemendo o meu nome".
 *Na tela:* de costas, pijama vinho, vira e pisca → cadeira → travesseiro → close de baixo, olhar.
 
 **V6 · pergunta**
-> Sabe o que garota de programa faz por cima que você ainda não faz? Três posições.
+> Sabe o que a menina do job faz por cima que você ainda não faz? Três posições.
 
 *Na tela:* ela sentando dura e entediada → o mesmo quadro, do jeito certo → beira da cama.
 
 **V7 · pergunta que fere o ego**
-> Sabe por que o homem procura uma garota de programa? Por causa de três posições que quase nenhuma mulher faz em casa.
+> Sabe por que o homem procura uma menina do job? Por causa de três posições que quase nenhuma mulher faz em casa.
 
-*Na tela:* beira da cama → cadeira em "garota de programa" → travesseiro e de costas em "três posições" → cozinha, de
+*Na tela:* beira da cama → cadeira em "menina do job" → travesseiro e de costas em "três posições" → cozinha, de
 camiseta, em "em casa".
 
 *V7b (só se você aceitar o risco na Meta, em conjunto separado):*
-> Sabe por que o homem paga caro por uma hora com uma garota de programa? Por causa de três posições que quase nenhuma mulher faz em casa.
+> Sabe por que o homem paga caro por uma hora com uma menina do job? Por causa de três posições que quase nenhuma mulher faz em casa.
 
 ---
 
