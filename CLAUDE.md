@@ -142,6 +142,9 @@ Lição do SDA AD317 V1 (R59): "pegou o criativo original e só colocou lá… d
   roteiro, duração, sem_lipsync), onde o Igor troca take, música e legenda. Prévia só em ffmpeg não serve; passar direto
   sem aprovar é só para formato simples (ex.: DanceGo POV na TV).
 - Depois da aprovação: áudio final, DreamFace/lip sync, takes finais e render no Lambda.
+  A prévia é "só uma prévia da prévia" (Igor, 07/12): o roteiro do editor é a BASE aprovada, nunca o vídeo final. No H1
+  a TG Edição entra inteira em cima dele (takes finais melhores, ritmo/efeitos do Mayk, quadro a quadro, lado a lado com
+  a referência) mantendo as escolhas do Igor. Só renderizar a prévia é exceção marcada (`reaproveitar_previa`, DGO POV na TV).
 - Antes de baixar ou transcrever, procurar o que já existe (Igor, 07/12: "tu estava fazendo um retrabalho"): a copy está
   no briefing da remessa e na dissecação do validado (`dissecagens`, Creative Lab › <produto> › Validados), com tempos e
   cortes; avatar em `lab_avatares`. Do validado só se baixa o arquivo para extrair o áudio. O pedido para a máquina leva
