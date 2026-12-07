@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica de criativos: quem gasta</title>
+<meta name="claude:search" content="Mapa ilustrado de uma fábrica de criativos com IA: mostra quem pede, quem executa e quais ajudantes cada tipo de tarefa chama. Tem um cartão por tarefa com custo estimado, tamanho do contexto e se ela pode passar do Claude para o Gemini, além de um plano de economia. Parece uma planta de fábrica com bilhetes numa esteira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, explicado para criança: frases curtas, um desenho por ideia
+   IDEA a planta de uma fábrica: chefe, cérebro, esteira de bilhetes, oficina, operário de mochila, ajudantes
+   PICTURE a fábrica desenhada inteira, com setas "pede", "escreve bilhete", "chama"
+   COLOUR fundo branco, Claude em barro #d4622a, Gemini em azul #2f6fe0, script em grafite, amarelo #f6c445 para dinheiro
+   TYPE Nunito 900 nos títulos + Nunito Sans no texto
+   LAYOUT título por cima, fábrica em largura total; depois mochila, gasto da semana, cartões, sim/não, plano */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14110f);--ink:light-dark(#1d1a17,#f3eee8);--mut:light-dark(#6b625a,#b3a99f);--line:light-dark(#e6dfd7,#3a332d);--card:light-dark(#faf7f3,#1e1a17);--cl:light-dark(#d4622a,#ec8350);--cl2:light-dark(#fbe6da,#3b2418);--ge:light-dark(#2f6fe0,#6b9bff);--ge2:light-dark(#e1ebfd,#17264a);--sc:light-dark(#3b3f45,#c9ced6);--sc2:light-dark(#e9eaec,#2a2d31);--yl:#f6c445;--yl2:light-dark(#fff4cf,#3a3014)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+h3{font-size:20px}
+p{margin:.4em 0;max-width:70ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mut);margin-top:12px}
+.lead b{color:var(--ink)}
+.scroll{overflow-x:auto}
+.nav{display:flex;gap:8px;flex-wrap:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.nav a:hover{border-color:var(--ink)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.fab{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;margin-top:22px}
+.fab svg{display:block;width:100%;min-width:760px;height:auto}
+.fab text{font-family:Nunito,system-ui,sans-serif}
+.cap{font-size:14px;color:var(--mut);margin-top:8px}
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.box{border-radius:16px;padding:16px 18px;border:1px solid var(--line);background:var(--card)}
+.box.ge{background:var(--ge2);border-color:transparent}
+.box.cl{background:var(--cl2);border-color:transparent}
+.box.yl{background:var(--yl2);border-color:transparent}
+.box h3{margin-bottom:6px}
+.big{font:900 clamp(30px,4vw,44px)/1 Nunito,sans-serif;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.mochila{display:grid;gap:8px;margin-top:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:15px}
+.mbar{height:22px;border-radius:6px;background:var(--line);overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:6px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.passos{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:14px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.passos i{flex:1;background:var(--cl);border-radius:3px 3px 0 0;opacity:.85}
+.passos i.m{background:var(--yl);opacity:1}
+.leg{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+.sem{display:grid;gap:7px;margin-top:14px}
+.srow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.srow .mbar{height:26px}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.filt button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filt button:focus-visible{outline:3px solid var(--ge);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card .cod{font-size:13px;color:var(--mut);font-family:ui-monospace,monospace}
+.tag{flex:none;font:800 13px Nunito,sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.t-ge{background:var(--ge);color:#fff}
+.t-cl{background:var(--cl);color:#fff}
+.t-sc{background:var(--sc);color:var(--bg)}
+.t-ja{background:var(--ge2);color:var(--ge);border:1.5px solid var(--ge)}
+.t-tv{background:var(--yl2);color:var(--ink);border:1.5px solid var(--yl)}
+.card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px;margin:0;font-size:14.5px}
+.card dt{color:var(--mut)}
+.card dd{margin:0}
+.cost{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cost .big{font-size:30px}
+.cost span{color:var(--mut);font-size:14px}
+.ctx{display:flex;align-items:center;gap:8px;font-size:14px}
+.ctx .mbar{flex:1;height:12px;position:relative}
+.ctx .mbar b{position:absolute;inset:0 auto 0 0;background:var(--cl);border-radius:6px}
+.ctx .mbar i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--cl) 35%,transparent);border-radius:6px}
+.why{font-size:14.5px;border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
+.sn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.sn{grid-template-columns:minmax(0,1fr)}}
+.sn ul{margin:8px 0 0;padding-left:1.1em}
+.sn li{margin:6px 0}
+.plano{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;counter-reset:p}
+.plano li{counter-increment:p;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,15em);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.plano li::before{content:counter(p);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:900 20px Nunito,sans-serif;background:var(--yl);color:#1d1a17}
+.plano p{margin:4px 0 0;font-size:15px}
+.eco{font-size:14px}
+.eco .mbar{height:14px;margin-top:4px}
+.eco .mbar i{background:var(--yl)}
+@media(max-width:640px){.plano li{grid-template-columns:40px minmax(0,1fr)}.plano .eco{grid-column:2}.mrow{grid-template-columns:minmax(0,1fr) max-content}.mrow .mbar{grid-column:1/-1;grid-row:2}.srow{grid-template-columns:minmax(0,1fr) 5em}.srow .mbar{grid-column:1/-1;grid-row:2}}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.tk{animation:anda 6s linear infinite}@keyframes anda{from{transform:translateX(0)}to{transform:translateX(60px)}}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:10px">
+<div class="wrap">
+<h1>A fábrica de criativos: quem faz o quê e quem gasta o Claude</h1>
+<p class="lead"><b>Sim, a dissecação de anúncio já é feita pelo Gemini.</b> Quem come o Claude é a <b>edição de criativo</b> (44% do gasto da semana) e o <b>estudo de formato</b> (27%), que parece dissecação mas ainda roda no Claude: foram 88 estudos no Claude e só 7 no Gemini.</p>
+</div>
+</header>
+<nav class="nav scroll" aria-label="Seções">
+<a href="#fabrica">A fábrica</a><a href="#dissecacao">A dissecação</a><a href="#mochila">A mochila</a><a href="#semana">Gasto da semana</a><a href="#tarefas">As 13 tarefas</a><a href="#gemini">Gemini: sim e não</a><a href="#plano">O plano</a><a href="#obsidian">E o Obsidian?</a>
+</nav>
+
+<section class="band" id="fabrica" style="padding-top:18px">
+<div class="wrap">
+<div class="fab scroll">
+<svg viewBox="0 0 1100 500" role="img" aria-label="Fluxo da fábrica: Igor pede ao cérebro no terminal, que escreve bilhetes na fila; o operário Claude da máquina 24h pega cada bilhete, carrega uma mochila de contexto e chama os ajudantes Gemini, Chrome, ElevenLabs e o forno de render">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<g id="tkt"><rect width="34" height="24" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><path d="M7 8h20M7 14h14" stroke="var(--mut)" stroke-width="2"/></g>
+</defs>
+<g style="color:var(--ink)" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)">
+<path d="M118 150H178"/><path d="M372 150H420"/><path d="M640 150H690"/>
+<path d="M800 300L170 400" stroke-dasharray="0"/><path d="M815 305L410 400"/><path d="M840 305L650 400"/><path d="M870 305L890 400"/>
+</g>
+<g font-size="14" font-weight="800" fill="var(--mut)" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:6px">
+<text x="148" y="138">pede</text><text x="396" y="138">cria</text><text x="665" y="138">pega</text><text x="560" y="352">chama</text>
+</g>
+<!-- Igor -->
+<ellipse cx="68" cy="232" rx="44" ry="7" fill="var(--line)"/>
+<circle cx="68" cy="112" r="24" fill="var(--yl)"/><path d="M30 228c0-40 16-78 38-78s38 38 38 78z" fill="var(--sc)"/>
+<text x="68" y="262" text-anchor="middle" font-size="18" font-weight="900" fill="var(--ink)">Igor</text>
+<text x="68" y="282" text-anchor="middle" font-size="13" fill="var(--mut)">o chefe</text>
+<!-- cérebro -->
+<rect x="184" y="62" width="186" height="176" rx="18" fill="var(--cl2)" stroke="var(--cl)" stroke-width="2"/>
+<path d="M247 132c-16 0-22-22-6-30 2-16 24-18 30-8 8-12 30-6 30 8 16 6 12 30-4 30z" fill="var(--cl)"/>
+<text x="277" y="168" text-anchor="middle" font-size="18" font-weight="900" fill="var(--ink)">O cérebro</text>
+<text x="277" y="188" text-anchor="middle" font-size="13" fill="var(--ink)">este terminal</text>
+<text x="277" y="205" text-anchor="middle" font-size="13" fill="var(--ink)">Claude Opus: pensa,</text>
+<text x="277" y="222" text-anchor="middle" font-size="13" fill="var(--ink)">conversa e cria tarefas</text>
+<!-- esteira -->
+<rect x="424" y="164" width="212" height="22" rx="11" fill="var(--sc)"/>
+<g fill="var(--bg)"><circle cx="440" cy="175" r="6"/><circle cx="480" cy="175" r="6"/><circle cx="520" cy="175" r="6"/><circle cx="560" cy="175" r="6"/><circle cx="600" cy="175" r="6"/><circle cx="620" cy="175" r="6"/></g>
+<g class="tk"><use href="#tkt" x="432" y="136"/><use href="#tkt" x="482" y="136"/><use href="#tkt" x="532" y="136"/></g>
+<text x="530" y="218" text-anchor="middle" font-size="18" font-weight="900" fill="var(--ink)">A esteira de bilhetes</text>
+<text x="530" y="238" text-anchor="middle" font-size="13" fill="var(--mut)">fila maquina_tarefas · 13 tipos</text>
+<text x="530" y="256" text-anchor="middle" font-size="13" fill="var(--mut)">também nasce bilhete pelos botões do sistema</text>
+<!-- oficina -->
+<path d="M694 300V92l70-40v40l70-40v40l70-40v40l70-40v40H1080V300z" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+<!-- operário -->
+<ellipse cx="800" cy="292" rx="46" ry="6" fill="var(--line)"/>
+<rect x="830" y="188" width="58" height="64" rx="12" fill="var(--yl)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="862" y="225" text-anchor="middle" font-size="12" font-weight="900" fill="#1d1a17">35-48k</text>
+<circle cx="800" cy="164" r="22" fill="var(--cl)"/><path d="M766 288c0-60 14-96 34-96s34 36 34 96z" fill="var(--cl)"/>
+<rect x="780" y="148" width="40" height="10" rx="5" fill="var(--yl)"/>
+<text x="985" y="160" text-anchor="middle" font-size="18" font-weight="900" fill="var(--ink)">O operário</text>
+<text x="985" y="180" text-anchor="middle" font-size="13" fill="var(--ink)">Claude na máquina 24h</text>
+<text x="985" y="198" text-anchor="middle" font-size="13" fill="var(--ink)">Sonnet nas tarefas leves,</text>
+<text x="985" y="215" text-anchor="middle" font-size="13" fill="var(--ink)">Opus na edição e remessa</text>
+<text x="985" y="246" text-anchor="middle" font-size="13" font-weight="800" fill="var(--cl)">a mochila amarela é o</text>
+<text x="985" y="263" text-anchor="middle" font-size="13" font-weight="800" fill="var(--cl)">contexto que ele relê</text>
+<text x="985" y="280" text-anchor="middle" font-size="13" font-weight="800" fill="var(--cl)">a cada passo</text>
+<!-- ajudantes -->
+<g font-size="13" text-anchor="middle">
+<rect x="70" y="404" width="200" height="84" rx="16" fill="var(--ge2)" stroke="var(--ge)" stroke-width="2"/>
+<text x="170" y="430" font-size="17" font-weight="900" fill="var(--ge)">Gemini (agy)</text>
+<text x="170" y="450" fill="var(--ink)">lê, disseca e estuda</text>
+<text x="170" y="468" fill="var(--ink)">sem gastar Claude</text>
+<rect x="310" y="404" width="200" height="84" rx="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+<text x="410" y="430" font-size="17" font-weight="900" fill="var(--ink)">Chrome</text>
+<text x="410" y="450" fill="var(--ink)">Veo, Nano Banana,</text>
+<text x="410" y="468" fill="var(--ink)">TikTok, Drive, Spy</text>
+<rect x="550" y="404" width="200" height="84" rx="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+<text x="650" y="430" font-size="17" font-weight="900" fill="var(--ink)">ElevenLabs</text>
+<text x="650" y="450" fill="var(--ink)">faz a voz</text>
+<text x="650" y="468" fill="var(--ink)">(Monique no DGO)</text>
+<rect x="790" y="404" width="200" height="84" rx="16" fill="var(--yl2)" stroke="var(--yl)" stroke-width="2"/>
+<text x="890" y="430" font-size="17" font-weight="900" fill="var(--ink)">Forno (Lambda)</text>
+<text x="890" y="450" fill="var(--ink)">renderiza o vídeo</text>
+<text x="890" y="468" fill="var(--ink)">na AWS, 1.000 de uma vez</text>
+</g>
+</svg>
+</div>
+<p class="cap">Só o cérebro e o operário gastam Claude. Os ajudantes de baixo não gastam nada do plano do Claude. Hoje o Gemini só é chamado na dissecação do Spy e foi chamado em 7 estudos de formato no dia 02/12.</p>
+</div>
+</section>
+
+<section class="band" id="dissecacao" style="padding-top:0">
+<div class="wrap">
+<h2>A conferência da dissecação</h2>
+<div class="check">
+<div class="box ge"><h3>Dissecação do Spy: Gemini ✓</h3><p>Quem lê o anúncio e escreve a dissecação é o Gemini do Antigravity. O Claude só abre a tela, entrega o vídeo e grava o resultado: sai de <b>US$ 0,04 a 0,19</b> por dissecação.</p></div>
+<div class="box yl"><h3>Escapou: 11 de 30</h3><p>11 das 30 dissecações do Spy saíram sem Gemini, feitas pelo próprio Claude: as 10 do CHR e mais 1. A regra existe, mas não é obrigatória. Falta travar.</p></div>
+<div class="box cl"><h3>Estudo de formato: Claude ✗</h3><p>Parece dissecação, mas não é a mesma tarefa. Nos registros: <b>88 estudos no Claude</b>, só 7 no Gemini. É o 2º maior gasto da máquina: <b>US$ 153</b> medidos.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="mochila" style="background:var(--card);border-block:1px solid var(--line)">
+<div class="wrap two">
+<div>
+<h2>A mochila: por que uma edição gasta tanto</h2>
+<p>O Claude não lembra de nada entre um passo e outro. A cada passo (ler um arquivo, rodar um comando, olhar um quadro) ele <b>relê a mochila inteira</b> e só então decide o próximo passo.</p>
+<p>A mochila já sai de casa com 35 a 48 mil tokens de instruções, antes de ele fazer qualquer coisa. E vai enchendo: tudo o que ele lê entra nela.</p>
+<div class="mochila" id="moc"></div>
+<p class="cap">O que vai na mochila ao sair: medido no total (34,6 mil), dividido por estimativa.</p>
+</div>
+<div>
+<h3>Uma edição de criativo, passo a passo</h3>
+<p style="font-size:15px;color:var(--mut)">Média de 59 passos. Cada barra é o tamanho da mochila naquele passo: começa em 37 mil e chega a 181 mil.</p>
+<div class="passos" id="pas" aria-label="Mochila crescendo de 37 mil para 181 mil tokens ao longo de 59 passos"></div>
+<div class="leg"><span>passo 1 · 37 mil</span><span>passo 59 · 181 mil</span></div>
+<div class="box yl" style="margin-top:16px"><p style="margin:0">Somando a mochila relida em todos os passos: <b>uns 6 milhões de tokens lidos numa edição só.</b> Por isso esvaziar a mochila (fases separadas, ler só o pedaço do arquivo) economiza sem tirar nenhuma conferência.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="semana">
+<div class="wrap two">
+<div>
+<h2>Para onde vai o Claude da máquina numa semana</h2>
+<p>Bilhetes dos últimos 7 dias multiplicados pelo custo médio de cada tipo. Total de uns <b id="tot"></b> por semana, em custo equivalente de API.</p>
+<p class="cap">As conversas deste terminal não entram aqui: elas não são medidas, e são uma fatia grande do limite semanal.</p>
+</div>
+<div class="sem" id="sem"></div>
+</div>
+</section>
+
+<section class="band" id="tarefas" style="background:var(--card);border-block:1px solid var(--line)">
+<div class="wrap">
+<h2>Os 13 tipos de bilhete</h2>
+<p>Cada cartão diz para que serve, quem faz, quem ele chama, quanto custa e se pode ir para o Gemini.</p>
+<div class="filt" role="group" aria-label="Filtrar cartões">
+<button type="button" data-f="todos" aria-pressed="true">Todos</button>
+<button type="button" data-f="ge">Pode ir pro Gemini</button>
+<button type="button" data-f="sc">Vira script, sem IA</button>
+<button type="button" data-f="cl">Fica no Claude</button>
+</div>
+<div class="cards" id="cards"></div>
+<p class="cap">Custo médio = média das tarefas medidas pelo raio-x (claude_raiox), em custo equivalente de API: o plano não cobra por tarefa, mas é isso que consome o limite semanal. Contexto = mochila no início → no maior momento.</p>
+</div>
+</section>
+
+<section class="band" id="gemini">
+<div class="wrap">
+<h2>O que o Gemini faz bem e o que não faz</h2>
+<p>Regra simples: o Gemini é ótimo para <b>ler muito e resumir</b>. O Claude continua onde é preciso <b>seguir as regras do dono em vários passos</b>, mexer em arquivos e no Chrome logado, e dar a nota final.</p>
+<div class="sn" style="margin-top:14px">
+<div class="box ge"><h3>Pode passar para o Gemini</h3><ul>
+<li>Dissecar anúncio, VSL e produto (já faz bem no Spy)</li>
+<li>Estudo de formato e os estudos da fila de IA (montagem, edição, takes, criativos)</li>
+<li>Voz do público: ler comentários e tirar ângulos</li>
+<li>Classificar achados do Spy (infoproduto, físico, advertorial, App)</li>
+<li>Gerar imagem no Nano Banana direto, sem abrir Chrome</li>
+<li>Segunda opinião no criativo pronto: ele assiste vídeo inteiro, e é alguém que não editou</li>
+</ul></div>
+<div class="box cl"><h3>Fica no Claude, por enquanto</h3><ul>
+<li>Editar criativo: plano de takes, montagem e conferência quadro a quadro. São mais de 20 regras do dono; a R9 foi reprovada até com o Claude</li>
+<li>Escrever a copy da remessa (gerar_remessa)</li>
+<li>Navegar no Chrome logado: minerar takes e Spy, Flow/Veo</li>
+<li>A nota final da revisão (8 ou mais para produção)</li>
+<li>Pensar a estratégia aqui no terminal</li>
+</ul><p style="font-size:14px;margin-top:10px">Edição no Gemini só depois de testar com a VSL, lado a lado, com nota de quem não editou.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="plano" style="background:var(--card);border-block:1px solid var(--line)">
+<div class="wrap">
+<h2>O plano para gastar menos sem perder qualidade</h2>
+<p>Em ordem de quanto economiza. Valores por semana, estimados pelos números de hoje.</p>
+<ol class="plano" id="plano-l"></ol>
+</div>
+</section>
+
+<section class="band" id="obsidian">
+<div class="wrap two">
+<div>
+<h2>E o Obsidian?</h2>
+<p>O Obsidian é um caderno de notas em arquivos de texto. <b>Sozinho ele não economiza nada</b>: se o Claude ler o caderno inteiro, a mochila fica até mais pesada.</p>
+<p>O que economiza é a ideia por trás dele: <b>uma ficha curta e mastigada por produto</b> (voz, ângulos que escalaram, regras, takes bons, expert e voz), com 1 a 2 páginas. O operário lê a ficha em vez de reler o manual de 79 mil letras e o dossiê inteiro.</p>
+</div>
+<div class="box yl">
+<h3>Recomendação</h3>
+<p>Guardar as fichas no Supabase ou no GitHub da skill, que a máquina já lê. O Obsidian pode ser só a janela para você ler e editar as mesmas fichas, se quiser. Não precisa de conector novo.</p>
+<p>Quem escreve e atualiza as fichas: o Gemini, lendo o material todo de graça. O Claude só lê a ficha pronta.</p>
+</div>
+</div>
+</section>
+
+<footer class="band foot"><div class="wrap">Dados de 07/12/2026: claude_raiox (504 tarefas medidas), maquina_tarefas (últimos 7 e 30 dias) e ia_uso (chamadas ao Gemini). Economias são estimativas.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const moc=[["Instruções do Claude Code e ferramentas",14,"var(--sc)"],["Ferramentas do Chrome",9,"var(--ge)"],["Lista das 19 skills",5,"var(--cl)"],["Prompt da máquina (22 regras)",4.5,"var(--yl)"],["Bilhete e arquivos iniciais",2,"var(--mut)"]];
+$("#moc").innerHTML=moc.map(([n,k,c])=>`<div class="mrow"><span>${esc(n)}</span><div class="mbar"><i style="width:${k/14*100}%;background:${c}"></i></div><span class="num">~${String(k).replace(".",",")} mil</span></div>`).join("");
+let ps="";for(let i=0;i<59;i++){const v=37+(181-37)*Math.pow(i/58,1.15);ps+=`<i style="height:${v/181*100}%"${i===58?' class="m"':''}></i>`}
+$("#pas").innerHTML=ps;
+const T=[
+{c:"produzir_criativo",n:"Editar o criativo",s:"Monta o vídeo: plano de takes, voz, IA, legenda, render no forno e conferência.",q:"Opus (DGO)",a:"Chrome (Veo, Nano Banana), ElevenLabs, Forno",m:3.81,mx:18.21,ci:37,cm:181,w:65,v:"cl",vt:"Fica no Claude",y:"É onde mora a qualidade. Economia aqui é mochila menor e fases separadas, não trocar de IA."},
+{c:"estudo_formato",n:"Estudar o formato",s:"Assiste os anúncios que escalam e escreve a ficha do formato.",q:"Sonnet",a:"(Gemini só em 7 vezes)",m:1.47,mx:7.86,ci:38,cm:145,w:105,v:"ge",vt:"Gemini",y:"É ler e resumir, igual à dissecação. Maior economia rápida do plano."},
+{c:"gerar_remessa",n:"Escrever a remessa",s:"Escreve copy e briefing e gera o Doc da remessa no Creative Lab.",q:"Opus",a:"Drive, Docs",m:4.58,mx:8.85,ci:38,cm:216,w:7,v:"cl",vt:"Fica no Claude",y:"Copy é qualidade pura. Dá para o Gemini só juntar o material de referência antes."},
+{c:"preparar_criativo",n:"Preparar o criativo",s:"Junta voz, imagens de IA e takes antes da edição.",q:"Sonnet",a:"ElevenLabs, Nano Banana, Chrome",m:1.62,mx:3.92,ci:42,cm:157,w:22,v:"tv",vt:"Parte Gemini",y:"Imagem pode sair do Nano Banana pelo Gemini, sem abrir Chrome. A escolha dos takes fica no Claude."},
+{c:"organizar_remessa",n:"Organizar a remessa",s:"Põe arquivos nas pastas certas do Drive e atualiza as planilhas.",q:"Sonnet",a:"Drive",m:0.58,mx:2.26,ci:40,cm:100,w:44,v:"sc",vt:"Script",y:"É braçal e sempre igual: um script faz sem gastar IA nenhuma."},
+{c:"minerar_takes",n:"Minerar takes",s:"Procura vídeos novos no TikTok e Instagram e manda para Minerados.",q:"Sonnet",a:"Chrome logado",m:1.53,mx:3.44,ci:40,cm:145,w:12,v:"cl",vt:"Fica no Claude",y:"Precisa navegar no Chrome logado, e o Gemini da máquina não tem isso."},
+{c:"fila_ia",n:"Fila de IA",s:"Estudos curtos de texto: montagem, edição, takes, criativos. Hoje pausada.",q:"Sonnet",a:"nenhum",m:0.44,mx:1.86,ci:48,cm:103,w:30,v:"ge",vt:"Gemini",y:"Só 6 passos, mas a mochila sai com 48 mil: o custo é quase todo mochila. Gemini direto, sem Claude."},
+{c:"mapear_spy",n:"Dissecar no Spy",s:"Disseca os anúncios do Spy e grava a dissecação.",q:"Sonnet (só conduz)",a:"Gemini (dissecação), Chrome",m:1.31,mx:2.5,ci:49,cm:152,w:9,v:"ja",vt:"Já é Gemini",y:"Já funciona. Falta travar para não sair sem Gemini (as 11 do CHR)."},
+{c:"minerar_spy",n:"Minerar o Spy",s:"Garimpa anúncios novos na biblioteca e classifica por nicho e tipo.",q:"Sonnet",a:"Chrome",m:1.2,mx:1.62,ci:41,cm:133,w:8,v:"tv",vt:"Parte Gemini",y:"Navegar fica no Claude; classificar (infoproduto, físico, App) vai para o Gemini."},
+{c:"revisar_criativo",n:"Revisar o criativo",s:"Confere o vídeo pronto e dá a nota.",q:"Sonnet",a:"quadros do vídeo",m:0.93,mx:1.42,ci:44,cm:128,w:6,v:"tv",vt:"Parte Gemini",y:"O Gemini dá a 1ª leitura do vídeo inteiro; a nota final continua do Claude ou sua."},
+{c:"dissecar_produto",n:"Dissecar o produto",s:"Disseca a oferta inteira: funil, VSL, checkout, entregável.",q:"Sonnet",a:"Chrome",m:4.42,mx:4.42,ci:35,cm:323,w:1,v:"ge",vt:"Gemini",y:"Chegou a 323 mil de mochila e 107 passos numa vez só. Leitura pesada: é do Gemini."},
+{c:"criar_produto",n:"Criar o produto",s:"Cria o produto novo no Creative Lab: abas, pasta e linhas.",q:"Sonnet",a:"Drive, Supabase",m:0.76,mx:1.18,ci:34,cm:111,w:3,v:"sc",vt:"Script",y:"Sempre os mesmos passos: script (produtos.py) já faz quase tudo."},
+{c:"voz_produto · coleta_voz",n:"Voz do público",s:"Junta comentários e tira as dores, desejos e ângulos.",q:"Sonnet",a:"Chrome",m:null,mx:null,ci:null,cm:null,w:0,v:"tv",vt:"Parte Gemini",y:"Coletar comentários no Chrome fica no Claude; ler e tirar ângulos é do Gemini."}
+];
+const usd=x=>x==null?"sem medição":"US$ "+x.toFixed(2).replace(".",",");
+const card=t=>`<article class="card" data-v="${t.v}"><div class="top"><div><h3>${esc(t.n)}</h3><div class="cod">${esc(t.c)}</div></div><span class="tag t-${t.v}">${esc(t.vt)}</span></div>
+<p style="margin:0;font-size:15px">${esc(t.s)}</p>
+<div class="cost"><span class="big">${usd(t.m)}</span><span>${t.m!=null?"por tarefa · máx "+usd(t.mx).replace("US$ ",""):""}</span></div>
+${t.ci?`<div class="ctx"><span class="num">${t.ci} mil</span><div class="mbar"><i style="width:${t.cm/323*100}%"></i><b style="width:${t.ci/323*100}%"></b></div><span class="num">${t.cm} mil</span></div>`:""}
+<dl><dt>Quem faz</dt><dd>${esc(t.q)}</dd><dt>Chama</dt><dd>${esc(t.a)}</dd><dt>Últimos 7 dias</dt><dd>${t.w} bilhete${t.w===1?"":"s"}</dd></dl>
+<p class="why">${esc(t.y)}</p></article>`;
+const draw=f=>{$("#cards").innerHTML=T.filter(t=>f==="todos"||(f==="ge"?["ge","ja","tv"].includes(t.v):t.v===f)).map(card).join("")};
+draw("todos");
+document.querySelectorAll(".filt button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filt button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw(b.dataset.f)}));
+const sem=T.filter(t=>t.m!=null).map(t=>({n:t.n,v:t.v,u:t.m*t.w})).sort((a,b)=>b.u-a.u);
+const tot=sem.reduce((s,x)=>s+x.u,0),mx=sem[0].u;
+$("#tot").textContent="US$ "+Math.round(tot);
+const col={cl:"var(--cl)",ge:"var(--ge)",ja:"var(--ge)",tv:"var(--yl)",sc:"var(--sc)"};
+$("#sem").innerHTML=sem.map(x=>`<div class="srow"><span>${esc(x.n)}</span><div class="mbar"><i style="width:${x.u/mx*100}%;background:${col[x.v]}"></i></div><span class="num">US$ ${Math.round(x.u)}</span></div>`).join("")+`<p class="cap" style="margin-top:6px">Cor da barra = destino proposto: barro fica no Claude, azul vai para o Gemini, amarelo vai em parte, grafite vira script.</p>`;
+const P=[
+["Estudo de formato e fila de IA direto no Gemini","O script ia_externa.py já existe e já tem o Claude como reserva se o Gemini falhar. Passa a ser o padrão, com o Claude só conferindo o resultado.",140],
+["Mochila mais leve e edição em fases","Chrome só nas tarefas que usam Chrome, lista de skills curta, só as regras do tipo da tarefa no prompt. Edição sempre em fases separadas (plano, H1, H2/H3): a mochila não passa de 180 mil. Toda conferência continua.",75],
+["Organizar remessa e criar produto por script","Passos sempre iguais viram script. A IA só entra se o script der erro.",20],
+["Fichas mastigadas por produto","Uma página por produto, escrita pelo Gemini. O operário lê a ficha em vez do manual inteiro e do dossiê.",20],
+["Travar a dissecação no Gemini","Dissecação do Spy e do produto sem Gemini não grava. Acaba o vazamento das 11 do CHR.",10],
+["Medir e encurtar as conversas deste terminal","Sessões curtas por assunto, partindo do HANDOFF; trabalho braçal num ajudante Sonnet. Hoje isso não é medido e come uma fatia grande do limite.",null],
+["Testar edição no Sonnet e no Gemini, lado a lado","Primeiro a VSL. Só troca se a nota de quem não editou der 8 ou mais.",null]
+];
+const pm=140;
+$("#plano-l").innerHTML=P.map(([h,p,e])=>`<li><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div><div class="eco">${e?`<b>~US$ ${e}/semana</b><div class="mbar"><i style="width:${e/pm*100}%"></i></div>`:`<b>a medir</b>`}</div></li>`).join("");
+}
+</script>
+</body>
+</html>
