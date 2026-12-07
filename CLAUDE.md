@@ -167,5 +167,5 @@ servidor de 1000 de processamento."
   continuam lidos INTEIROS (Igor: "não pode perder qualidade senão ele edita errado"). Mudou: geração no Chrome
   (Flow/Veo, Nano Banana, DreamFace) por ajudante (Agent, model sonnet) e conferência por folha de contato (item 4 do
   RENDER no prompt da máquina, item 11 da tg-edicao); `pedido.modelo` (sonnet|opus) escolhe o modelo da tarefa, para o
-  teste lado a lado; `pedido.ferramentas_enxutas` corta as ferramentas internas que a máquina não usa (ligar para todas
-  depois do teste). Veo segue pelo Chrome. Backup: `backup_07_12b:render_maquina_*`.
+  teste lado a lado; as ferramentas internas que a máquina não usa saem da mochila em toda tarefa (testado 07/12: 35 mil ->
+  29,5 mil; `pedido.ferramentas_enxutas = false` desliga numa tarefa). Veo segue pelo Chrome. Backup: `backup_07_12b:render_maquina_*`.
