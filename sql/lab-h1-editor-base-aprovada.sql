@@ -11,3 +11,15 @@ begin
   if position(v_old in d) = 0 then raise exception 'trecho antigo não encontrado'; end if;
   execute replace(d, v_old, v_new);
 end $mig$;
+
+-- Segunda parte (migration lab_h1_editor_nivel_do_h1_de_antes), Igor 07/12: "essa prévia tá horrível... não tem
+-- transição, não tem efeito... tu vai usar a inteligência de como era antes".
+do $mig$
+declare d text;
+  v_old text := $o$Mantenha as escolhas do Igor; o que mudar, diga no resultado. '$o$;
+  v_new text := $n$Mantenha as escolhas do Igor (avatar e takes aprovados); o que mudar, diga no resultado. A PRÉVIA É CRUA DE PROPÓSITO (sem transição, sem efeito, sem acabamento): o H1 tem que sair no nível dos H1 que a máquina entregava ANTES da tela de prévia, editado com toda a inteligência da TG Edição e do modelo do Mayk: transições, film burn/flash na virada, whoosh e SFX, punch-in e zoom, ritmo de cortes da referência, música mixada, legenda fixa. É PROIBIDO entregar o H1 igual à prévia ou só renderizar o roteiro da prévia. '$n$;
+begin
+  d := pg_get_functiondef('public.lab_edicao_decisao_maquina'::regproc);
+  if position(v_old in d) = 0 then raise exception 'trecho não encontrado'; end if;
+  execute replace(d, v_old, v_new);
+end $mig$;
