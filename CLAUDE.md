@@ -161,3 +161,11 @@ servidor de 1000 de processamento."
 - Edição de criativo do DGO (`produzir_criativo`) roda no Opus; trocar para Sonnet só depois de teste lado a lado
   com nota de quem não editou (8 ou mais). A VSL já roda no Sonnet e foi aprovada assim.
 - Este terminal: sessões curtas por assunto, partindo do HANDOFF.md; trabalho braçal em assistente Sonnet.
+- Edição (Igor, 07/12 tarde: "otimiza tudo, sem perder qualidade"): as fases plano/h1/h2h3 já são sessões separadas; a
+  mais cara é o plano (US$ 7, mochila 244 mil). Medido por fase: ~40% era mochila fixa (conectores, cópia do pedido,
+  ferramentas), ~13% Chrome gerando no Flow, ~9% imagens; os manuais são só ~5%. Por isso os manuais da TG Edição
+  continuam lidos INTEIROS (Igor: "não pode perder qualidade senão ele edita errado"). Mudou: geração no Chrome
+  (Flow/Veo, Nano Banana, DreamFace) por ajudante (Agent, model sonnet) e conferência por folha de contato (item 4 do
+  RENDER no prompt da máquina, item 11 da tg-edicao); `pedido.modelo` (sonnet|opus) escolhe o modelo da tarefa, para o
+  teste lado a lado; `pedido.ferramentas_enxutas` corta as ferramentas internas que a máquina não usa (ligar para todas
+  depois do teste). Veo segue pelo Chrome. Backup: `backup_07_12b:render_maquina_*`.
