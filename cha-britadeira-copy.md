@@ -62,3 +62,17 @@ E não vem me falar de celulite, de barriguinha. Homem não lembra da sua barrig
 CTA
 Eu ensino tudo numa aula gratuita, na prática, sem enrolação. Clica no botão aqui embaixo antes que tirem do ar.
 Hoje à noite você aposenta a britadeira. Clica no botão.
+
+## Hooks extras: "parece que já nasceu sabendo"
+1. Tem mulher que parece que veio de fábrica com manual de instrução. E tem mulher que senta igual quem tá montando em cavalo de pau.
+2. Tem mulher que senta uma vez e o homem pede ela em casamento. E tem mulher que senta e o homem pede pra apagar a luz e acabar logo.
+3. Tem mulher que nasceu sabendo onde encaixar. E tem mulher que até hoje tá procurando.
+4. Tem mulher que o cara sai do quarto sem saber nem o próprio nome. E tem mulher que o cara sai do quarto e vai ver o jogo.
+5. Tem mulher que senta e o homem vê estrela. E tem mulher que senta e o homem vê o boleto que tem que pagar amanhã.
+6. Tem mulher que parece que fez faculdade disso. E tem mulher que senta igual pula-pula de festa infantil.
+7. Tem mulher que o homem conta pros amigos. E tem mulher que o homem conta os minutos.
+8. Tem mulher que já nasceu com o quadril no ritmo. E tem mulher que senta igual quem tá socando pilão.
+9. Tem mulher que faz o homem tremer as pernas. E tem mulher que só faz a cama ranger.
+10. Tem mulher que o homem nunca esquece. E tem mulher que o homem esquece no meio, olhando pro teto.
+11. Tem mulher que senta e o homem fica bobo apaixonado. E tem mulher que senta e ele fica com dor nas costas.
+12. Tem mulher que parece que nasceu sabendo. Spoiler: ela não nasceu. Ela aprendeu. E a britadeira ainda não.
