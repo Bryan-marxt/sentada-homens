@@ -123,7 +123,7 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
 - Legenda em posição fixa o vídeo inteiro (faixa central-baixa do padrão do Mayk), nunca sobe/desce entre trechos; onde
   cobriria app, antes/depois ou rosto, some naquele trecho (Igor, 01/12: "legendas em cima, embaixo, todas erradas").
 - Caixa amarela de POV/gancho nunca colada no topo (Igor, 07/12, DGO R3 AD022: "esse texto amarelo tem que ficar mais pra
-  baixo… colado lá em cima não rola"): topo da caixa a ~20% da altura (y ≈ 380 px em 1080x1920), centralizada, fora da
+  baixo… colado lá em cima não rola"): topo da caixa a ~15% da altura (y ≈ 290 px em 1080x1920; era 20%, Igor 07/12 vendo a R3: "mais pra cima um pouco"), centralizada, fora da
   interface do Reels/Stories, fixa o vídeo inteiro, sem cobrir rosto. Gravado em `app_config.render_maquina_prompt`
   (regra 23) e `ofertas_time_eventos` (edicao, criativos).
 - App no criativo só no CTA, ~3 s no total; 2D só se o briefing pedir e com qualidade profissional (Igor, 01/12, AD001:
