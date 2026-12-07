@@ -145,7 +145,7 @@ Lição do SDA AD317 V1 (R59): "pegou o criativo original e só colocou lá… d
 - Antes de baixar ou transcrever, procurar o que já existe (Igor, 07/12: "tu estava fazendo um retrabalho"): a copy está
   no briefing da remessa e na dissecação do validado (`dissecagens`, Creative Lab › <produto> › Validados), com tempos e
   cortes; avatar em `lab_avatares`. Do validado só se baixa o arquivo para extrair o áudio. O pedido para a máquina leva
-  o id da dissecação. Só disseca o que ainda não tem, e grava para não refazer.
+  o id da dissecação, se tiver. Não tem dissecação: aí sim baixa, transcreve e disseca, e grava para não refazer.
 - No pedido para a máquina, escrever o que o briefing pede de verdade (formato, avatar, o que vem do validado), nunca um
   resumo que deixe a máquina reaproveitar a imagem do validado.
 
