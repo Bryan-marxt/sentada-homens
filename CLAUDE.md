@@ -168,4 +168,5 @@ servidor de 1000 de processamento."
   (Flow/Veo, Nano Banana, DreamFace) por ajudante (Agent, model sonnet) e conferência por folha de contato (item 4 do
   RENDER no prompt da máquina, item 11 da tg-edicao); `pedido.modelo` (sonnet|opus) escolhe o modelo da tarefa, para o
   teste lado a lado; as ferramentas internas que a máquina não usa saem da mochila em toda tarefa (testado 07/12: 35 mil ->
-  29,5 mil; `pedido.ferramentas_enxutas = false` desliga numa tarefa). Veo segue pelo Chrome. Backup: `backup_07_12b:render_maquina_*`.
+  29,5 mil; `pedido.ferramentas_enxutas = false` desliga numa tarefa). Primeiro comando da edição: `scripts/resumo_trabalho.py <PEDIDO>` (copy, plano
+  aprovado, takes, revisão e arquivos numa chamada; copy, instruções e revisão literais), no lugar de ~20 passos de busca. Veo segue pelo Chrome. Backup: `backup_07_12b:render_maquina_*`.
