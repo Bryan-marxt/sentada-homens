@@ -146,6 +146,9 @@ Lição do SDA AD317 V1 (R59): "pegou o criativo original e só colocou lá… d
   a TG Edição entra inteira em cima dele (takes finais melhores, ritmo/efeitos do Mayk, quadro a quadro, lado a lado com
   a referência) mantendo as escolhas do Igor. A prévia é crua de propósito; o H1 sai no nível dos H1 de antes da tela de prévia
   (transições, film burn/flash, whoosh/SFX, punch-in/zoom, ritmo da referência, música mixada). Proibido H1 igual à prévia. Só renderizar a prévia é exceção marcada (`reaproveitar_previa`, DGO POV na TV).
+- Avatar se troca no editor (Igor, 07/12): faixa "avatar" entre takes e legenda e aba Avatar (banco `lab_avatares` do
+  produto ou vídeo enviado do computador → `creative-lab/avatares-envio/`). Na prévia entram 20 s do avatar em loop, sem
+  lip sync; o roteiro guarda `avatar` e, no H1, a base inteira desse avatar é cortada antes do DreamFace.
 - Antes de baixar ou transcrever, procurar o que já existe (Igor, 07/12: "tu estava fazendo um retrabalho"): a copy está
   no briefing da remessa e na dissecação do validado (`dissecagens`, Creative Lab › <produto> › Validados), com tempos e
   cortes; avatar em `lab_avatares`. Do validado só se baixa o arquivo para extrair o áudio. O pedido para a máquina leva
