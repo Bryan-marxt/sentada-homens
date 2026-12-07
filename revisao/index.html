@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revisão de imagens IA</title>
-<meta name="claude:search" content="Quadro de revisão de imagens geradas por IA, como uma folha de contato de fotógrafo. Cada imagem tem botões Aprovar e Reprovar, com campo para dizer o que mudar, e no fim um botão Enviar que registra a revisão. Grade de cartões com filtros, contagem e visualização ampliada.">
+<meta name="claude:search" content="Quadro de revisão de imagens e vídeos gerados por IA, como uma folha de contato de fotógrafo. Cada item tem botões Aprovar e Reprovar, com campo para dizer o que mudar, e no fim um botão Enviar que registra a revisão. Grade de cartões com filtros, contagem e visualização ampliada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +30,12 @@ button:focus-visible,textarea:focus-visible{outline:3px solid light-dark(#2b59c3
 .c{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
 .c.ok{border-color:var(--ok)}.c.no{border-color:var(--no)}
 .foto{position:relative;background:var(--film);aspect-ratio:9/16;border:0;border-radius:0;padding:0;width:100%;display:block}
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.foto img,.foto video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--film)}
+div.foto{cursor:default}
+.drive{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 16px;border-radius:10px;background:var(--ok);color:#fff;font-weight:600;text-decoration:none}
+.drive:empty{display:none}
+.prog{margin-top:6px;font-size:14px;color:var(--mute)}.prog:empty{display:none}
+.nd{color:var(--ok)!important;font-weight:600}
 .selo{position:absolute;top:8px;left:8px;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;color:#fff;display:none}
 .c.ok .selo{display:block;background:var(--ok)}.c.no .selo{display:block;background:var(--no)}
 .info{padding:10px 12px 0}.info b{display:block;font-weight:600}.info span{color:var(--mute);font-size:14px}
@@ -63,6 +68,8 @@ textarea{display:none;margin:0 12px 12px;font:16px/1.4 Inter,sans-serif;padding:
 <header>
   <h1 id="tit">Revisão de imagens</h1>
   <p id="inst">Carregando as imagens…</p>
+  <p class="prog" id="prog"></p>
+  <a class="drive" id="drive"></a>
   <div class="aviso" id="aviso"></div>
 </header>
 <div class="filtros" role="group" aria-label="Filtro">
@@ -93,12 +100,12 @@ const visiveis=()=>M.itens.filter(it=>{const s=V[it.id]?.v;return filtro==='toda
 
 function card(it){
   const s=V[it.id]||{};
-  const link=/^https:\/\//.test(it.link||'')?`<a href="${esc(it.link)}">original</a>`:'';
+  const link=(/^https:\/\//.test(it.link||'')?`<a href="${esc(it.link)}">original</a>`:'')+(/^https:\/\//.test(it.driveUrl||'')?` · <a class="nd" href="${esc(it.driveUrl)}">no Drive</a>`:'');
   return `<article class="c ${s.v||''}" data-id="${esc(it.id)}">
-  <button class="foto" data-z="${esc(it.id)}" aria-label="Ampliar ${esc(it.titulo)}"><img loading="lazy" src="${esc(it.img)}" alt=""><span class="selo">${s.v==='ok'?'Aprovada':'Reprovar'}</span></button>
+  ${it.video?`<div class="foto"><video controls playsinline loop preload="none" poster="${esc(it.img)}" src="${esc(it.video)}"></video><span class="selo">${s.v==='ok'?'Aprovada':'Reprovar'}</span></div>`:`<button class="foto" data-z="${esc(it.id)}" aria-label="Ampliar ${esc(it.titulo)}"><img loading="lazy" src="${esc(it.img)}" alt=""><span class="selo">${s.v==='ok'?'Aprovada':'Reprovar'}</span></button>`}
   <div class="info"><b>${esc(it.titulo)}</b><span>${esc(it.sub)}</span> ${link}</div>
   <div class="acoes"><button class="bok" data-a="ok">Aprovar</button><button class="bno" data-a="no">Reprovar</button></div>
-  <textarea placeholder="O que mudar? (cenário, roupa, rosto, pose…)" aria-label="O que mudar em ${esc(it.titulo)}">${esc(s.nota||'')}</textarea>
+  <textarea placeholder="O que mudar? (movimento, rosto, mãos, cenário…)" aria-label="O que mudar em ${esc(it.titulo)}">${esc(s.nota||'')}</textarea>
 </article>`;
 }
 function render(){
@@ -188,8 +195,10 @@ async function ultimo(){
     if(!Object.keys(V).length){for(const id of u.aprovadas||[])V[id]={v:'ok',nota:''};for(const r of u.reprovadas||[])V[r.id]={v:'no',nota:r.nota||''};render()}
   }catch(e){}
 }
-fetch('items.json').then(r=>r.json()).then(m=>{
+fetch('items.json',{cache:'no-store'}).then(r=>r.json()).then(m=>{
   M=m;$('#tit').textContent=m.titulo||'Revisão de imagens';$('#inst').textContent=m.instrucao||'';
+  $('#prog').textContent=m.progresso||'';
+  if(m.drive&&/^https:\/\//.test(m.drive.url||'')){$('#drive').href=m.drive.url;$('#drive').textContent=m.drive.rotulo||'Abrir pasta no Drive'}
   document.title=m.titulo||document.title;
   try{V=JSON.parse(localStorage.getItem(chave())||'{}')||{}}catch(e){V={}}
   render();ultimo();

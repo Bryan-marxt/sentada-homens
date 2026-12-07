@@ -159,6 +159,8 @@ algo na IA open source"
   reprovadas com nota, pendentes).
 - Só seguir depois que o Igor apertar Enviar (ler com db_list/db_query `revisoes`, `lote` = o do items.json). Reprovadas
   são refeitas com a nota e voltam num lote novo (`<lote>-v2`) no mesmo quadro; aprovadas seguem para o vídeo.
-- O mesmo vale para os vídeos prontos se o Igor pedir: lote novo no quadro, com o quadro do meio do vídeo ou o mp4.
+- Vídeos (Igor, 07/12): conforme saem, entram num quadro de vídeos (item com `video` = prévia mp4 720p e `img` = pôster),
+  atualizado aos poucos (`progresso` no items.json); o Igor pode apertar Enviar várias vezes. Os aprovados sobem para uma
+  pasta no Drive, e o link da pasta vai no topo do quadro (`drive: {url, rotulo}`) e em cada item aprovado (`driveUrl`).
 - Pendente: gravar este passo também no GitHub da skill (tg-edicao/tg-takes) para chegar à máquina 24h; daqui só alcanço
   este repo e o Supabase.
