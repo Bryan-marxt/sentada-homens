@@ -1,0 +1,5 @@
+-- 07/12: render_maquina_script (app_config) só marca .github-versao depois que a cópia da skill deu certo.
+-- Antes: tar | tar sem checagem gravava a versão mesmo com a cópia falhando, e a skill ficava velha para sempre
+-- (o editor do AD316 rodou com código antigo por isso). Agora: tar --unlink-first, erro no render-fila.log e
+-- diff -rq de scripts/, edicao/src e edicao/painel contra o clone; diferente = não marca e tenta no próximo ciclo.
+-- Backup do script anterior: app_config 'backup_07_12c:render_maquina_script'.
