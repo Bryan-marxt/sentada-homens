@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão de imagens IA</title>
+<meta name="claude:search" content="Quadro de revisão de imagens geradas por IA, como uma folha de contato de fotógrafo. Cada imagem tem botões Aprovar e Reprovar, com campo para dizer o que mudar, e no fim um botão Enviar que registra a revisão. Grade de cartões com filtros, contagem e visualização ampliada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, de mesa de produção; quem revisa decide rápido.
+   IDEA: folha de contato do fotógrafo, marcada com lápis verde (fica) e vermelho (refaz).
+   PICTURE: a própria grade de imagens, logo abaixo de um título curto.
+   COLOUR and TYPE: papel claro, tinta quase preta, verde aprovado, vermelho reprovado; Archivo nos títulos, Inter no texto.
+   LAYOUT: cabeçalho enxuto, filtros, grade fluida, barra fixa embaixo com contagem e Enviar. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15140f);--card:light-dark(#fff,#211f19);--ink:light-dark(#1b1a17,#efece4);--mute:light-dark(#6b675d,#a19c90);--line:light-dark(#dcd6c9,#38352c);--ok:#1f8a4c;--no:#d2452f;--film:light-dark(#2a2822,#0b0a08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1{font:800 clamp(28px,4.4vw,44px)/1.05 Archivo,Inter,sans-serif;margin:0 0 8px;text-wrap:balance}
+header{padding:clamp(22px,4vw,48px) max(4vw,16px) 12px;max-width:1400px;margin:auto}
+header p{margin:0;color:var(--mute);max-width:65ch}
+.aviso{margin-top:12px;padding:10px 14px;border-radius:10px;background:light-dark(#fff6d6,#3a3215);font-size:15px}
+.aviso:empty{display:none}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;padding:8px max(4vw,16px) 16px;max-width:1400px;margin:auto}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid light-dark(#2b59c3,#8fb0ff);outline-offset:2px}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px;padding:0 max(4vw,16px);max-width:1400px;margin:auto}
+.c{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
+.c.ok{border-color:var(--ok)}.c.no{border-color:var(--no)}
+.foto{position:relative;background:var(--film);aspect-ratio:9/16;border:0;border-radius:0;padding:0;width:100%;display:block}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.selo{position:absolute;top:8px;left:8px;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;color:#fff;display:none}
+.c.ok .selo{display:block;background:var(--ok)}.c.no .selo{display:block;background:var(--no)}
+.info{padding:10px 12px 0}.info b{display:block;font-weight:600}.info span{color:var(--mute);font-size:14px}
+.info a{color:var(--mute);font-size:13px}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 12px}
+.acoes button{font-weight:600}
+.c.ok .bok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.c.no .bno{background:var(--no);color:#fff;border-color:var(--no)}
+textarea{display:none;margin:0 12px 12px;font:16px/1.4 Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;min-height:64px}
+.c.no textarea{display:block}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;z-index:5}
+.conta{display:flex;gap:14px;flex-wrap:wrap;font-weight:600}
+.conta .k1{color:var(--ok)}.conta .k2{color:var(--no)}.conta .k3{color:var(--mute)}
+.barra .bts{display:flex;gap:8px;flex-wrap:wrap}
+#enviar{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;padding:0 26px}
+#enviar:disabled{opacity:.5;cursor:default}
+.msg{flex-basis:100%;font-size:15px;margin:0}.msg:empty{display:none}
+.lb{position:fixed;inset:0;background:rgba(10,9,7,.93);display:none;z-index:9;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:8px}
+.lb .t{color:#efece4;text-align:center}
+.lb .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lb .row button{background:#2a2822;color:#efece4;border-color:#45413a}
+.lb .row .bok{background:var(--ok);border-color:var(--ok)}.lb .row .bno{background:var(--no);border-color:var(--no)}
+.vazio{padding:40px;color:var(--mute);grid-column:1/-1;text-align:center}
+@media (prefers-reduced-motion:reduce){.c{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="tit">Revisão de imagens</h1>
+  <p id="inst">Carregando as imagens…</p>
+  <div class="aviso" id="aviso"></div>
+</header>
+<div class="filtros" role="group" aria-label="Filtro">
+  <button data-f="todas" aria-pressed="true">Todas</button>
+  <button data-f="pend" aria-pressed="false">Pendentes</button>
+  <button data-f="ok" aria-pressed="false">Aprovadas</button>
+  <button data-f="no" aria-pressed="false">Reprovadas</button>
+</div>
+<main class="grade" id="grade"></main>
+<div class="barra">
+  <div class="conta"><span class="k1" id="nOk">0 aprovadas</span><span class="k2" id="nNo">0 reprovadas</span><span class="k3" id="nP">0 pendentes</span></div>
+  <div class="bts"><button id="todasOk">Aprovar pendentes</button><button id="enviar">Enviar</button></div>
+  <p class="msg" id="msg"></p>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <img id="lbImg" alt="">
+  <div class="t" id="lbT"></div>
+  <div class="row"><button id="lbP">‹ Anterior</button><button class="bok" id="lbOk">Aprovar (A)</button><button class="bno" id="lbNo">Reprovar (R)</button><button id="lbN">Próxima ›</button><button id="lbX">Fechar</button></div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let M={lote:'',itens:[]},V={},filtro='todas',aberto=-1,enviando=false;
+const chave=()=>'revisao:'+M.lote;
+const salva=()=>{try{localStorage.setItem(chave(),JSON.stringify(V))}catch(e){}};
+const visiveis=()=>M.itens.filter(it=>{const s=V[it.id]?.v;return filtro==='todas'||(filtro==='pend'?!s:s===filtro)});
+
+function card(it){
+  const s=V[it.id]||{};
+  const link=/^https:\/\//.test(it.link||'')?`<a href="${esc(it.link)}">original</a>`:'';
+  return `<article class="c ${s.v||''}" data-id="${esc(it.id)}">
+  <button class="foto" data-z="${esc(it.id)}" aria-label="Ampliar ${esc(it.titulo)}"><img loading="lazy" src="${esc(it.img)}" alt=""><span class="selo">${s.v==='ok'?'Aprovada':'Reprovar'}</span></button>
+  <div class="info"><b>${esc(it.titulo)}</b><span>${esc(it.sub)}</span> ${link}</div>
+  <div class="acoes"><button class="bok" data-a="ok">Aprovar</button><button class="bno" data-a="no">Reprovar</button></div>
+  <textarea placeholder="O que mudar? (cenário, roupa, rosto, pose…)" aria-label="O que mudar em ${esc(it.titulo)}">${esc(s.nota||'')}</textarea>
+</article>`;
+}
+function render(){
+  const l=visiveis();
+  $('#grade').innerHTML=l.length?l.map(card).join(''):'<p class="vazio">Nada neste filtro.</p>';
+  conta();
+}
+function conta(){
+  let ok=0,no=0;for(const it of M.itens){const v=V[it.id]?.v;if(v==='ok')ok++;else if(v==='no')no++}
+  const p=M.itens.length-ok-no;
+  $('#nOk').textContent=ok+(ok===1?' aprovada':' aprovadas');
+  $('#nNo').textContent=no+(no===1?' reprovada':' reprovadas');
+  $('#nP').textContent=p+(p===1?' pendente':' pendentes');
+  $('#todasOk').hidden=!p;
+}
+function marca(id,a){
+  const cur=V[id]?.v;
+  if(cur===a)delete V[id];else V[id]={v:a,nota:V[id]?.nota||''};
+  salva();
+  const el=document.querySelector(`.c[data-id="${CSS.escape(id)}"]`);
+  if(el&&filtro==='todas'){el.className='c '+(V[id]?.v||'');el.querySelector('.selo').textContent=V[id]?.v==='ok'?'Aprovada':'Reprovar';if(V[id]?.v==='no')el.querySelector('textarea').focus();conta()}
+  else render();
+  $('#msg').textContent='';
+}
+$('#grade').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=b.closest('.c').dataset.id;
+  if(b.dataset.a)marca(id,b.dataset.a);
+  else if(b.dataset.z)abre(M.itens.findIndex(i=>i.id===id));
+});
+let tN;
+$('#grade').addEventListener('input',e=>{
+  if(e.target.tagName!=='TEXTAREA')return;
+  const id=e.target.closest('.c').dataset.id;
+  V[id]={v:'no',nota:e.target.value};clearTimeout(tN);tN=setTimeout(salva,400);
+});
+document.querySelectorAll('.filtros button').forEach(b=>b.addEventListener('click',()=>{
+  filtro=b.dataset.f;document.querySelectorAll('.filtros button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
+}));
+$('#todasOk').addEventListener('click',()=>{for(const it of M.itens)if(!V[it.id])V[it.id]={v:'ok',nota:''};salva();render()});
+
+function abre(i){if(i<0)return;aberto=i;const it=M.itens[i];$('#lbImg').src=it.img;
+  const s=V[it.id]?.v;$('#lbT').textContent=`${it.titulo} · ${it.sub}${s?' · '+(s==='ok'?'aprovada':'reprovada'):''}  (${i+1}/${M.itens.length})`;
+  $('#lb').classList.add('on');$('#lbOk').focus()}
+const fecha=()=>{$('#lb').classList.remove('on');aberto=-1};
+const passo=d=>abre((aberto+d+M.itens.length)%M.itens.length);
+$('#lbP').addEventListener('click',()=>passo(-1));$('#lbN').addEventListener('click',()=>passo(1));$('#lbX').addEventListener('click',fecha);
+$('#lbOk').addEventListener('click',()=>{marca(M.itens[aberto].id,'ok');passo(1)});
+$('#lbNo').addEventListener('click',()=>{const id=M.itens[aberto].id;fecha();if(V[id]?.v!=='no')marca(id,'no')});
+document.addEventListener('keydown',e=>{if(aberto<0)return;
+  if(e.key==='Escape')fecha();else if(e.key==='ArrowRight')passo(1);else if(e.key==='ArrowLeft')passo(-1);
+  else if(e.key==='a'||e.key==='A')$('#lbOk').click();else if(e.key==='r'||e.key==='R')$('#lbNo').click()});
+
+function agora(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
+async function enviar(){
+  if(enviando)return;
+  const pend=M.itens.filter(it=>!V[it.id]);
+  const semNota=M.itens.filter(it=>V[it.id]?.v==='no'&&!V[it.id].nota.trim());
+  if(pend.length&&$('#enviar').dataset.conf!=='1'){
+    $('#msg').textContent=`Faltam ${pend.length} sem decisão. Toque em Enviar de novo para mandar assim mesmo.`;$('#enviar').dataset.conf='1';return}
+  if(semNota.length&&$('#enviar').dataset.conf2!=='1'){
+    $('#msg').textContent=`${semNota.length} reprovada(s) sem dizer o que mudar. Toque em Enviar de novo para mandar assim mesmo.`;$('#enviar').dataset.conf2='1';return}
+  const corpo={lote:M.lote,enviadoEm:agora(),
+    aprovadas:M.itens.filter(it=>V[it.id]?.v==='ok').map(it=>it.id),
+    reprovadas:M.itens.filter(it=>V[it.id]?.v==='no').map(it=>({id:it.id,nota:V[it.id].nota||''})),
+    pendentes:pend.map(it=>it.id)};
+  enviando=true;$('#enviar').disabled=true;$('#msg').textContent='Enviando…';
+  try{
+    const db=await claude.use('db');
+    if(!db)throw new Error('sem acesso');
+    await db.collection('revisoes').doc(M.lote+'-'+Date.now()).set(corpo);
+    $('#msg').textContent=`Enviado: ${corpo.aprovadas.length} aprovadas, ${corpo.reprovadas.length} reprovadas. Pode avisar no chat que terminou.`;
+    $('#aviso').textContent=`Revisão enviada em ${corpo.enviadoEm}. Se mudar algo, é só enviar de novo.`;
+  }catch(e){
+    $('#msg').textContent='Não consegui registrar. Copie o resumo abaixo e cole no chat.';
+    $('#aviso').textContent=JSON.stringify(corpo);
+  }finally{enviando=false;$('#enviar').disabled=false;delete $('#enviar').dataset.conf;delete $('#enviar').dataset.conf2}
+}
+$('#enviar').addEventListener('click',enviar);
+
+async function ultimo(){
+  try{const db=await claude.use('db');if(!db)return;
+    const q=await db.collection('revisoes').where('lote','==',M.lote).get();
+    const ds=q.docs.map(d=>d.data()).filter(Boolean).sort((a,b)=>String(b.enviadoEm).localeCompare(String(a.enviadoEm)));
+    if(!ds.length)return;const u=ds[0];
+    $('#aviso').textContent=`Já enviada em ${u.enviadoEm}. Se mudar algo, envie de novo.`;
+    if(!Object.keys(V).length){for(const id of u.aprovadas||[])V[id]={v:'ok',nota:''};for(const r of u.reprovadas||[])V[r.id]={v:'no',nota:r.nota||''};render()}
+  }catch(e){}
+}
+fetch('items.json').then(r=>r.json()).then(m=>{
+  M=m;$('#tit').textContent=m.titulo||'Revisão de imagens';$('#inst').textContent=m.instrucao||'';
+  document.title=m.titulo||document.title;
+  try{V=JSON.parse(localStorage.getItem(chave())||'{}')||{}}catch(e){V={}}
+  render();ultimo();
+}).catch(()=>{$('#inst').textContent='Não consegui carregar a lista de imagens.'});
+}
+</script>
+</body>
+</html>

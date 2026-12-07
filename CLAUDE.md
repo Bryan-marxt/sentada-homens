@@ -144,3 +144,21 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Geração em IA open source passa por quadro de revisão antes de animar (Igor, 07/12)
+"Quando terminar, vc monta um quadro aqui pra mim, tipo uma página, com as imagens com um botão de aprovar e reprovar..
+e no final um 'enviar' pra vc entender q terminamos de revisar... pode por isso como processo na skill quando a gente gera
+algo na IA open source"
+
+- Vale para toda geração em modelo aberto (WanGP na Vast: MiniMax H3 Image/Control/Omni, Wan, etc.): as imagens
+  iniciais saem primeiro em lote e NADA vira vídeo (motion control, i2v) antes da revisão.
+- A revisão é uma página (artifact do claude.ai, só do dono): grade com cada imagem, Aprovar/Reprovar, campo "o que
+  mudar" na reprovada, filtros, tela ampliada (teclas A/R) e botão "Enviar" no fim. Modelo pronto: `revisao/` deste repo
+  (index.html + items.json com `lote`, `titulo`, `instrucao`, `itens[{id,img,titulo,sub,link}]` + img/<id>.jpg em ~540 px).
+  Publicar com publish_files e declarar `{db:{},user:{}}`; o Enviar grava em `revisoes/<lote>-<ts>` (aprovadas,
+  reprovadas com nota, pendentes).
+- Só seguir depois que o Igor apertar Enviar (ler com db_list/db_query `revisoes`, `lote` = o do items.json). Reprovadas
+  são refeitas com a nota e voltam num lote novo (`<lote>-v2`) no mesmo quadro; aprovadas seguem para o vídeo.
+- O mesmo vale para os vídeos prontos se o Igor pedir: lote novo no quadro, com o quadro do meio do vídeo ou o mp4.
+- Pendente: gravar este passo também no GitHub da skill (tg-edicao/tg-takes) para chegar à máquina 24h; daqui só alcanço
+  este repo e o Supabase.
