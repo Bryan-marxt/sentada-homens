@@ -1,0 +1,3 @@
+-- Igor 07/12: "já aprovei os takes, não tem pra que escolher um melhor": no H1 os takes e o avatar da prévia ficam iguais
+-- (aplicado como migration lab_h1_takes_aprovados_nao_trocar: troca "takes finais na melhor versão (trocar take fraco…)"
+-- por "os MESMOS takes que o Igor aprovou… só acabamento" no lab_edicao_decisao_maquina)

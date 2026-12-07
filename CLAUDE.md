@@ -143,7 +143,7 @@ Lição do SDA AD317 V1 (R59): "pegou o criativo original e só colocou lá… d
   sem aprovar é só para formato simples (ex.: DanceGo POV na TV).
 - Depois da aprovação: áudio final, DreamFace/lip sync, takes finais e render no Lambda.
   A prévia é "só uma prévia da prévia" (Igor, 07/12): o roteiro do editor é a BASE aprovada, nunca o vídeo final. No H1
-  a TG Edição entra inteira em cima dele (takes finais melhores, ritmo/efeitos do Mayk, quadro a quadro, lado a lado com
+  a TG Edição entra inteira em cima dele (os MESMOS takes e avatar aprovados, sem trocar nenhum; só acabamento: ritmo/efeitos do Mayk, quadro a quadro, lado a lado com
   a referência) mantendo as escolhas do Igor. A prévia é crua de propósito; o H1 sai no nível dos H1 de antes da tela de prévia
   (transições, film burn/flash, whoosh/SFX, punch-in/zoom, ritmo da referência, música mixada). Proibido H1 igual à prévia. Só renderizar a prévia é exceção marcada (`reaproveitar_previa`, DGO POV na TV).
 - Sem prévia, quando o Igor pedir (07/12: "posso pedir pra editar sem o preview, já gerando o H1"): a tarefa nasce com
