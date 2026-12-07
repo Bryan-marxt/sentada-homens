@@ -146,8 +146,9 @@ Lição do SDA AD317 V1 (R59): "pegou o criativo original e só colocou lá… d
   no briefing da remessa e na dissecação do validado (`dissecagens`, Creative Lab › <produto> › Validados), com tempos e
   cortes; avatar em `lab_avatares`. Do validado só se baixa o arquivo para extrair o áudio. O pedido para a máquina leva
   o id da dissecação, se tiver. Não tem dissecação: aí sim baixa, transcreve e disseca, e grava para não refazer.
-- Palavra quente com asterisco na legenda (s***, g***, expl***ta) leva o PIII no áudio no mesmo tempo, na prévia do
-  editor e no H1/H2/H3 (Igor, 07/12: "pq não ta fazendo mais o piii no audio… ta saindo os ** na legenda").
+- PIII no áudio só se o BRIEFING pedir (Igor, 07/12: "o piii é só se tiver no briefing… sempre ver no briefing").
+  Quando pede, toda palavra quente com asterisco na legenda (s***, g***, expl***ta) leva o piii no mesmo tempo, na
+  prévia do editor e no H1/H2/H3; asterisco sem piii está errado. Briefing não pede: nem piii nem asterisco.
 - No pedido para a máquina, escrever o que o briefing pede de verdade (formato, avatar, o que vem do validado), nunca um
   resumo que deixe a máquina reaproveitar a imagem do validado.
 
