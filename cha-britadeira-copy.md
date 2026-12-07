@@ -41,3 +41,24 @@ Hoje à noite você deixa de ser a britadeira e vira a mulher que ele não esque
 - Tem mulher que senta e o homem vê Deus. E tem mulher que senta e o homem vê o teto.
 - Tem mulher que o homem sai de casa contando as horas pra voltar. E tem mulher que ele inventa hora extra.
 - Tem mulher que senta uma vez e vira lenda. E tem mulher que senta igual quem tá pulando corda.
+
+## V2 (mais black e mais curta, aprovada a ideia pelo Igor)
+
+HOOK: Tem mulher que dá um chá tão bem dado que o cara fica desnorteado. Parece que ela já nasceu pra isso. Agora, tem
+mulher que, coitada… parece uma britadeira.
+
+BODY
+E sabe qual é a diferença entre as duas, amiga? Uma aprendeu. A outra continua se jogando em cima do homem igual quem
+tá sovando massa de pão.
+A britadeira sobe e desce rápido, sem ritmo. Em dois minutos tá com a coxa pegando fogo, e ele olhando pro teto,
+rezando pra acabar.
+Agora, a que deixa ele desnorteado vai devagar, encaixa o quadril, vai e volta e olha no olho dele. Ela não cansa. E
+ele não aguenta.
+Isso é a Sequência da Afrodite. O movimento certo, na ordem certa, que faz o homem gemer alto, revirar os olhos e
+ficar tremendo com a perninha igual vara verde.
+Faz isso uma vez e ele fica escravocetado na sua. Qualquer outra mulher vira britadeira perto de você.
+E não vem me falar de celulite, de barriguinha. Homem não lembra da sua barriga. Lembra de como você sentou.
+
+CTA
+Eu ensino tudo numa aula gratuita, na prática, sem enrolação. Clica no botão aqui embaixo antes que tirem do ar.
+Hoje à noite você aposenta a britadeira. Clica no botão.
