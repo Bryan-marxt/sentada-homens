@@ -1,0 +1,43 @@
+# SDA: "chá bem dado x britadeira" (hook do Igor + body novo)
+
+Ângulo: nasceu pra isso x britadeira. Formato: talking head + inserts (erro x certo).
+Base: estrutura do AD070/AD075 (erro comum x jeito certo) e argumentos validados do AD004 (perninha igual vara verde,
+"não é sobre corpo") e do AD050/AD060 (aula gratuita na prática).
+
+## HOOK (Igor)
+Tem mulher que dá um chá tão bem dado que o cara fica desnorteado. Parece que ela já nasceu pra isso. Agora, tem
+mulher que, coitada… parece uma britadeira.
+
+Visual: Vanessa de frente falando; no "nasceu pra isso", insert dela no travesseiro devagar; no "britadeira", insert dela
+pulando rápido e desajeitada no travesseiro (tom de comédia). Vestida, plano médio, rosto à vista.
+
+## BODY
+E sabe qual é a diferença entre essas duas, amiga? Não é corpo, não é idade, não é ser mais bonita. É que uma aprendeu
+e a outra não.
+Porque ninguém nasce sabendo sentar, tá? Aquela que parece que nasceu pra isso, um dia ela também foi britadeira. Só
+que alguém ensinou pra ela.
+A britadeira faz assim: sobe e desce rápido, sem ritmo, se jogando em cima dele. Em dois minutos tá com a coxa
+queimando, sem fôlego, e ele lá olhando pro teto esperando acabar.
+Agora, a que deixa o homem desnorteado faz diferente. Ela vai devagar, encaixa o quadril, vai e volta, muda o ritmo na
+hora certa e olha no olho dele. Ela não cansa, e ele não aguenta.
+Isso, minha linda, é a Sequência da Afrodite. São movimentos de sentada, na ordem certa, na intensidade certa, que
+fazem esse homem perder o chão. O cara fica tremendo com a perninha igual vara verde.
+E quando você faz isso uma vez, acabou. Ele não esquece mais. Vai pensar em você no meio do trabalho, vai chegar em
+casa mais cedo, e qualquer outra mulher vira britadeira perto de você.
+E se você tá pensando: "ah, Vanessa, mas o meu corpo não é aquele corpo"… esquece. Não é sobre corpo, é sobre
+técnica. Celulite, barriguinha, nada disso importa quando você sabe o que tá fazendo em cima dele.
+
+## CTA
+Eu ensino essa sequência inteira numa aula gratuita, na prática, passo a passo, pra você não ter dúvida na hora de
+fazer. Clica no botão aqui embaixo e assiste enquanto ela tá no ar.
+Hoje à noite você deixa de ser a britadeira e vira a mulher que ele não esquece. Clica no botão.
+
+## Edição (resumo)
+- Inserts presos à fala: "sobe e desce rápido" = Vanessa rápida no travesseiro; "vai devagar, encaixa o quadril" =
+  Vanessa lenta no travesseiro; "perninha igual vara verde" = take de reação (homem tremendo, banco SDA).
+- Sem casal, sem borrão, sem lingerie, nunca de costas. Primeiro segundo = rosto da Vanessa.
+
+## Hooks extras na mesma pegada
+- Tem mulher que senta e o homem vê Deus. E tem mulher que senta e o homem vê o teto.
+- Tem mulher que o homem sai de casa contando as horas pra voltar. E tem mulher que ele inventa hora extra.
+- Tem mulher que senta uma vez e vira lenda. E tem mulher que senta igual quem tá pulando corda.
