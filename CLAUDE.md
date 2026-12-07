@@ -144,3 +144,20 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Economia do Claude (Igor, 07/12)
+"Estamos gastando muito… isso a gente tem que otimizar, independente de qual IA formos usar."
+
+- Consumo medido no Supabase: `claude_raiox` (uma linha por tarefa da máquina, com processos e contexto),
+  `claude_eventos` (cada chamada; `evento='plano_uso'` = % do plano a cada 30 min) e as visões `claude_consumo_*`.
+  Relatório de 07/12: Docs "Consumo do Claude: onde gastamos e como otimizar". As sessões deste terminal não são medidas.
+- Máquina 24h (script, desde 07/12): conectores do claude.ai desligados (`ENABLE_CLAUDEAI_MCP_SERVERS=false`; o
+  Higgsfield só volta quando o pedido cita o Higgsfield); `pedido.json` sem o prompt da máquina (já vai no comando); saída
+  de comando acima de 10 mil letras vai para arquivo (`bashOutputMaxChars`). Regra 22 do `render_maquina_prompt`:
+  economizar no que se relê, nunca no que se confere. Backup: `backup_07_12:render_maquina_*`.
+- Ao criar tarefa: edição em fases separadas (`pedido.fase` plano / h1 / h2h3), nunca tudo numa sessão; mudança
+  mecânica (escala, tempo, texto, arquivo) descrita como parâmetro + script, sem pedir replanejamento; não colar no pedido
+  material que já está em arquivo. VSL vai com o tipo `estudo_formato` só porque roda no Sonnet: falta um tipo próprio.
+- Edição de criativo do DGO (`produzir_criativo`) roda no Opus; trocar para Sonnet só depois de teste lado a lado
+  com nota de quem não editou (8 ou mais). A VSL já roda no Sonnet e foi aprovada assim.
+- Este terminal: sessões curtas por assunto, partindo do HANDOFF.md; trabalho braçal em assistente Sonnet.

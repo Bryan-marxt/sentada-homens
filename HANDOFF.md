@@ -1,4 +1,4 @@
-# Ponto de partida para a próxima sessão (atualizado 01/12, ~14h de Brasília)
+# Ponto de partida para a próxima sessão (atualizado 07/12; o resto do estado é de 01/12)
 
 Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estado do trabalho.
 
@@ -53,6 +53,16 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - **Revisão:** feita por mim, comparando lado a lado com o concorrente e os validados. O H1 V2 do AD001 levou nota 8 por
   engano e o Igor reprovou; não repetir. Abaixo de 8 não vai para o Igor.
 - **Nomes:** "DGO AD00X Hn V2.mp4" (V3 na próxima rodada). Reprovados vão para REPROVADOS.
+
+## Economia do Claude (07/12)
+- Medição: `claude_raiox`, `claude_eventos` (`plano_uso`), visões `claude_consumo_*`. O limite semanal bateu 100% em
+  07/12 à 01h (máquina parada até as 9h); em 07/12 às 14h já estava em 14,3%.
+- Feito em 07/12 (script e prompt da máquina, backup `backup_07_12:*`): conectores do claude.ai desligados, pedido sem
+  o prompt duplicado, corte de saída longa, regra 22 de economia de contexto. Tarefa de teste:
+  `56b68251-b3e1-45d0-b03b-edac7b08a740`.
+- Medir: comparar o raio-x das próximas tarefas (custo por tarefa, contexto inicial, sumiço da linha "lista de
+  ferramentas dos conectores") com 07/12 (VSL v2/v3: US$ 0,60 a 1,50 por tarefa, contexto inicial de 34,6 mil).
+- Próxima conversa com o Igor: Claude só para pensar e o Gemini (Antigravity) para executar, inclusive a edição.
 
 ## Pendências
 1. Enxugar `render_maquina_prompt` (~44 mil para ~12 mil letras), sem tirar regra, só repetição. O Igor aprovou. Fazer
