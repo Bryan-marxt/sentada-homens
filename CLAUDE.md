@@ -131,6 +131,20 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
 
+## Prévia de criativo grande: avatar cru no editor, sem lip sync (Igor, 07/12)
+Lição do SDA AD317 V1 (R59): "pegou o criativo original e só colocou lá… deu uma macacada".
+
+- Reedição com "usar o áudio original": do validado sai SÓ o áudio extraído; a imagem é nova (avatar do briefing; se o
+  briefing não disser, o avatar do banco que encaixa no formato). Nunca a imagem do próprio validado.
+- Prévia = plano de edição + avatar com o áudio por cima, SEM sincronização labial nem DreamFace, com os inserts/takes,
+  legenda e música. Rápida de montar. Criativo sem áudio: gera a voz no ElevenLabs já para a prévia (ainda sem lip sync).
+- Criativo grande abre no editor do Creative Lab ("Ajustar os takes": projeto.py, `resultado.previa_editor` com plano,
+  roteiro, duração, sem_lipsync), onde o Igor troca take, música e legenda. Prévia só em ffmpeg não serve; passar direto
+  sem aprovar é só para formato simples (ex.: DanceGo POV na TV).
+- Depois da aprovação: áudio final, DreamFace/lip sync, takes finais e render no Lambda.
+- No pedido para a máquina, escrever o que o briefing pede de verdade (formato, avatar, o que vem do validado), nunca um
+  resumo que deixe a máquina reaproveitar a imagem do validado.
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
