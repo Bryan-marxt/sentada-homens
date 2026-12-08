@@ -1,0 +1,11 @@
+[Unit]
+Description=Cortador de Takes (127.0.0.1:8765)
+After=network-online.target
+
+[Service]
+ExecStart=%h/cortador-takes/abrir-cortador.sh --no-browser
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

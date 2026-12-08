@@ -1,0 +1,7 @@
+CORTADOR DE TAKES na máquina 24h (versão Linux do instalador do Mac, 08/12)
+- Roda sempre como serviço: systemctl --user status cortador-takes
+- Abrir: Chrome da máquina em http://127.0.0.1:8765/ (só a própria máquina acessa).
+- Cortes saem em ~/Movies/Cortes de Takes (troque colando o caminho no botão da pasta).
+- Atualizar o yt-dlp quando um site parar de baixar: ~/cortador-takes/venv/bin/pip install -U yt-dlp
+- Mudanças em relação ao Mac: ffmpeg do sistema, yt-dlp no venv, dados em ~/.local/share/cortador-takes,
+  escolher pasta/arquivo pelo zenity (ou colar o caminho), "mostrar na pasta" pelo xdg-open.
