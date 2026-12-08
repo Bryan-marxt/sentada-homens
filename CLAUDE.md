@@ -163,3 +163,7 @@ ultrarrápida".
   (aprovada pelo Vitor).
 - CTA do SDA (faixa "Aperte aqui embaixo no botão Saiba Mais e aprende a Sequência da Afrodite"): no MEIO da tela,
   centralizado, como no AD316; nunca lá embaixo (Igor, 08/12, AD317 cancelado por isso).
+- Todo take que aparece no vídeo entra no roteiro como take próprio e vira overlay "insert" no plano.json, para aparecer
+  na trilha TAKES do editor; nunca queimado no vídeo-base do hook/corpo (Igor, 08/12, AD317: "o hook tá sem os takes,
+  mas eles aparecem no vídeo"). Modelo certo: SDA AD316 `plano_20261208004838.json`. Conferir o plano.json antes de
+  mandar a prévia para o Igor.
