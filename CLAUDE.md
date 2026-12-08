@@ -153,3 +153,14 @@ servidor de 1000 de processamento."
   Drive é só cópia para assistir; prévia fora do editor não conta como feita.
 - Ao abrir tarefa de edição na máquina, pôr `pedido.previa_onde` com essa regra. Já gravada na máquina
   (`app_config.render_maquina_prompt`, regra 30).
+
+## "Só H1" é só do DanceGo POV; o resto segue para H2/H3 (Igor, 08/12)
+"A regra do dancego é só pro formato POV... não deve valer para Sequência da Afrodite nem outro produto... após aprovar a
+prévia do H1, segue o processo normal e faz os outros hooks com a inteligência do editor."
+
+- Fluxo: prévia do H1 (no Creative Lab) → aprovação → H1 completo → aprovação → H2/H3 (e os demais hooks do briefing),
+  pela TG Edição, trocando só o gancho e mantendo body/CTA do H1 aprovado.
+- "Remessa só H1" (aprovar o H1 fecha o card) vale SÓ para DGO formato "POV dançando na TV".
+- Ao abrir tarefa de edição, `pedido.hooks` lista TODOS os hooks do briefing ("H1 H2 H3…"); "prévia só do H1" vai em
+  `pedido.previa_so_h1`, nunca em `hooks = "H1"` (foi isso que fechou o SDA AD325 sem H2/H3 em 08/12).
+- Correção das funções `lab_edicao_decisao_maquina` e `maquina_tarefa_espelha_edicao`: `corrigir-so-h1-dancego-pov.sql`.
