@@ -151,3 +151,6 @@ servidor de 1000 de processamento."
 - Pedido de reedição sai SÓ com o H1 (`hooks: "H1"` na tarefa). H2/H3 só depois de o Igor aprovar o H1.
 - "Use apenas o áudio do ad original" = nada no ElevenLabs: hook que não existe no áudio original não é gerado; fica
   para quando o Igor pedir.
+- Prévia é SEMPRE no editor do Creative Lab (Igor, 08/12: "gere o preview sempre dentro do creative labs… deveria abrir o
+  editor"): tarefa de prévia/ajuste vai com `fase: "plano"` (nunca "h1" antes da aprovação e do lip sync) e com
+  `lab_chave` do card que já existe, para não abrir card duplicado; o card fica em Conferir com o painel_lab atendendo.
