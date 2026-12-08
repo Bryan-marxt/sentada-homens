@@ -131,6 +131,19 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
 
+## Geração de IA sempre em tela cheia 9:16 (Igor, 08/12)
+"As imagens pra esse criativo tão sendo geradas sem ser tela cheia… vai dar pau e vai voltar… não pode mandar sem ser
+tela cheia" (AD319: fichas e cenas saíram em 2048x1152 com faixa branca, clipes em 1280x704 e 1024x1024).
+
+- Toda imagem, ficha de personagem e clipe de IA (Vast/WanGP/MiniMax, Veo, Nano Banana, Higgsfield) sai vertical 9:16
+  de tela cheia: imagem 1088x1920 (ou 1152x2048 / 720x1280), vídeo 720x1280 / 1080x1920 (704x1280 serve). Nunca 16:9,
+  quadrado nem 9:16 com faixa (pillarbox). Na Vast, passar a resolução vertical explícita no settings.
+- Conferir resolução real (ffprobe/PIL) e faixa nas bordas antes de animar e antes de montar; o que não passar é
+  regerado (não recortar nem esticar). Imagem fora de 9:16 não vira vídeo; prévia com cena fora de tela cheia não vai
+  para o Igor.
+- Gravado em `app_config.render_maquina_prompt` ("TELA CHEIA 9:16 SEMPRE"; backup
+  `backup_08_12_telacheia:render_maquina_prompt`).
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
