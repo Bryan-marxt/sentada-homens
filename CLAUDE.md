@@ -139,6 +139,19 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   e aprova. O MP4 da prévia é só cópia para assistir; MP4 solto no Drive, ffmpeg ou link no chat não contam como prévia.
 - Prévia começa só com o H1 (Igor, 08/12: "é pra fazer o preview com o H1"); H2/H3/H4 só depois que o H1 for aprovado.
 - Gravado na regra 30 de `app_config.render_maquina_prompt`.
+- Ajuste em criativo que já tem render final (DreamFace/lip sync) mexe só no que foi pedido e volta para a prévia no
+  Creative Lab reaproveitando tudo do final; nada de refazer lip sync, voz ou prévia do zero (Igor, 08/12, AD324).
+
+## CTA do meio: legenda continua e faixa fora da boca (Igor, 08/12)
+"A legenda sumiu depois que apareceu o CTA no meio da tela.. o cta tbm cobriu a boca da vanessa... tinha que ficar um
+pouco mais pra baixo.. só um pouco.. a skill devia registrar isso."
+
+- A faixa longa do CTA ("Aperte aqui embaixo no botão Saiba Mais…") não é lettering: a legenda continua durante ela.
+  "Sem legenda durante lettering" vale só para título/headline/cartela/lista curtos e cartão final.
+- Com o avatar em tela cheia, a faixa desce só o necessário para sair da boca (`"faixa": {..., "base": <px>}` no roteiro,
+  criativos-sda), nunca para o rodapé e sem zoom/blur. Legenda e faixa nunca se sobrepõem.
+- Gravado na regra 32 de `app_config.render_maquina_prompt`, em `ofertas_time_eventos` (edicao, criativos) e em
+  references/regras-de-edicao.md da criativos-sda.
 
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
