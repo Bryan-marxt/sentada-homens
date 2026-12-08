@@ -161,3 +161,5 @@ ultrarrápida".
 - Gancho visual "3 vídeos rápidos da Vanessa": são 3 takes de ~0,7–1 s cada, sem repetir (correção do Igor já feita em
   07/12). Nunca 14 cortes de meio segundo nem acelerar a 1,5–2x; velocidade dos clipes de troca de avatar: 1,10x
   (aprovada pelo Vitor).
+- CTA do SDA (faixa "Aperte aqui embaixo no botão Saiba Mais e aprende a Sequência da Afrodite"): no MEIO da tela,
+  centralizado, como no AD316; nunca lá embaixo (Igor, 08/12, AD317 cancelado por isso).
