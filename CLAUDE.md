@@ -131,6 +131,15 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
 
+## Prévia sempre dentro do Creative Lab (Igor, 08/12)
+"Gere o preview sempre dentro do creative labs."
+
+- Toda prévia (fase plano, ajuste de prévia, teste de hook) é entregue no editor do Creative Lab (`projeto.py
+  previa-maquina` → `resultado.previa_editor`, card em "Ajustar os takes"), onde o Igor revisa, troca take/legenda/música
+  e aprova. O MP4 da prévia é só cópia para assistir; MP4 solto no Drive, ffmpeg ou link no chat não contam como prévia.
+- Prévia começa só com o H1 (Igor, 08/12: "é pra fazer o preview com o H1"); H2/H3/H4 só depois que o H1 for aprovado.
+- Gravado na regra 30 de `app_config.render_maquina_prompt`.
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
