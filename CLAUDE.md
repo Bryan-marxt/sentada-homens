@@ -150,8 +150,12 @@ servidor de 1000 de processamento."
 pra aprovar, com o render final… nada sai da etapa editando." / gancho do SDA AD316 virou "uma salada de frutas
 ultrarrápida".
 
-- O card fica em "Editando" do começo até o render final (edição completa da TG Edição + lip sync + Lambda). Só o vídeo
-  FINAL renderizado vai para "Editados (aprovar)". Prévia crua nunca aparece em Editados nem volta para Conferir.
+- Fluxo do criativo com prévia (Igor, 08/12): pedido → fila → máquina monta a PRÉVIA → Igor aprova (card em "Editando",
+  "esperando seu ok") → H1 com a edição completa seguindo o avatar e os takes aprovados (lip sync, acabamento, render no
+  Lambda) → continua em "Editando" para o Igor aprovar o H1 editado → aprovou: edita todos os hooks → só então vai para
+  "Editados (aprovar)", a aprovação final. Prévia crua ou H1 nunca aparecem em Editados.
+- No sistema isso já é assim: fase `plano` e fase `h1` terminam com status `conferir`, que o quadro mostra em "Editando"
+  (`colunaDaEdicao`); só a fase `h2h3` termina em `editado` (Editados). Não criar tarefa fora desse caminho.
 - Ao criar tarefa de teste/prévia, não marcar `fase: h1` com `hooks: H1` sozinho: no trigger `lab_edicao_decisao_maquina`
   isso é "remessa só H1" e o Aprovar fecha a prévia como final, sem edição.
 - Gancho visual "3 vídeos rápidos da Vanessa": são 3 takes de ~0,7–1 s cada, sem repetir (correção do Igor já feita em
