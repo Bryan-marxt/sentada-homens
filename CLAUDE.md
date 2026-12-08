@@ -102,7 +102,7 @@ foi pro dossiê cria o produto automaticamente no creative lab."
   esteira ou abre tarefa `criar_produto` (Sistema → "Novo produto" na Biblioteca de Ângulos, `produtos.py sincronizar`,
   Briefing/Produto/Público preenchidos pelo dossiê). Trigger `lab_oferta_cria_produto`.
 
-## Processo da edição: plano de takes, H1 primeiro, nota de quem não editou (Igor, 01/12)
+## Processo da edição: plano de takes, prévia de todos os hooks, nota de quem não editou (Igor, 01/12 e 08/12)
 Lição da R9 do DanceGo, reprovada: "não fez a conferência frame a frame… não planejou a edição com base na copy… não
 buscou takes… quem era pra falar era a gordinha e falou a magra".
 
@@ -114,7 +114,9 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   TikTok/Instagram, de criadoras de fora do Brasil; nossos só os que o Igor separar.
 - Take minerado entra em `lab_takes_minerados` como pendente (Creative Lab > Takes > Minerados) e só vai para o banco
   depois da aprovação do Igor (Igor, 01/12: "os takes deviam estar em minerados… toda hora vc pula processos").
-- H1 primeiro, conferência quadro a quadro, depois H2/H3. A nota é de quem não editou (Claude revisando ou o Igor);
+- Prévia com TODOS os hooks de uma vez, para todo formato, inclusive historinha/animação/100% IA/avatar de IA (Igor, 08/12:
+  acabou o "H1 primeiro, depois H2/H3"; processo em references/processo-terminal.md da Criativos SDA), conferência quadro
+  a quadro. A nota é de quem não editou (Claude revisando ou o Igor);
   autoavaliação da máquina não conta.
 - 2D por código (Motion Pro/HyperFrames), nunca 2D do Veo nem pixel art; 3D (novela) no Veo; montagem no modelo do
   Mayk.
