@@ -144,3 +144,12 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Prévia sempre dentro do Creative Lab (Igor, 08/12)
+"Gere o preview sempre dentro do creative labs."
+
+- Toda prévia de criativo (fase plano, ajuste, teste de hook) é entregue no editor do Creative Lab (projeto.py
+  previa-maquina → `resultado.previa_editor`, aberta em "Ajustar os takes"), onde o Igor revisa, troca e aprova. MP4 no
+  Drive é só cópia para assistir; prévia fora do editor não conta como feita.
+- Ao abrir tarefa de edição na máquina, pôr `pedido.previa_onde` com essa regra. Já gravada na máquina
+  (`app_config.render_maquina_prompt`, regra 30).
