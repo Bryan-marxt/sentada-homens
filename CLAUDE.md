@@ -144,3 +144,15 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Prévia de todos os hooks, com áudio original onde já existe (Igor, 08/12)
+"Eu já quero que ela me entregue a prévia de todos os hooks… se já tem o áudio, usa o áudio original… o que não tiver o
+áudio, ela já pode gerar o áudio… sem o DreamFace nem nada."
+
+- Vale para todo produto (animação continua sem prévia). A prévia no editor do Creative Lab sai com TODOS os hooks da
+  copy (H1…H7, o que tiver) + body + CTA, nunca só o H1.
+- Áudio hook por hook, lendo a copy e o briefing: o que já tem áudio (reedição, áudio original do validado) usa o
+  original; o que não tem ganha voz gerada no ElevenLabs (copy literal). Anúncio sem fala fica só com a headline.
+- Prévia sem DreamFace/lip sync; cena de IA necessária é gerada já (Flow) para a prévia.
+- Gravado em criativos-sda (skills/tg-edicao passo 3b, references/edicao.md fase plano 1b) e na regra 32 de
+  `app_config.render_maquina_prompt` (backup `backup_08_12e:render_maquina_prompt`).
