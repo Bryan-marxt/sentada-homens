@@ -131,6 +131,17 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
 
+## Prévia sempre dentro do Creative Lab; anúncio com áudio original = prévia só do H1 (Igor, 08/12)
+"Gere o preview sempre dentro do creative labs." / AD320: "esse tem áudio original… é pra gerar a prévia só do h1… vc
+tá pulando processos."
+
+- Toda prévia (fase plano, ajuste, teste de hook) é entregue no editor do Creative Lab (`projeto.py previa-maquina` →
+  `resultado.previa_editor`, "Ajustar os takes"). MP4 no Drive ou link no chat é só cópia, nunca a entrega; se o editor
+  falhar, conserta ou para e avisa, não troca por MP4. Gravado em `app_config.render_maquina_prompt` (regra 30).
+- Ordem: prévia do H1 → aprovação do Igor → H1 final → H2/H3. Briefing com áudio original: a prévia é só do H1 com esse
+  áudio; não gerar H2/H3 (nem no ElevenLabs) antes da aprovação do H1.
+- Ajuste pedido pelo Igor no chat vira tarefa "ajuste pedido pelo Igor" em cima do mesmo roteiro do editor.
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
