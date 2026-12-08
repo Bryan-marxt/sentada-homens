@@ -167,3 +167,6 @@ ultrarrápida".
   na trilha TAKES do editor; nunca queimado no vídeo-base do hook/corpo (Igor, 08/12, AD317: "o hook tá sem os takes,
   mas eles aparecem no vídeo"). Modelo certo: SDA AD316 `plano_20261208004838.json`. Conferir o plano.json antes de
   mandar a prévia para o Igor.
+- Nunca montar nem renderizar criativo sem lip sync (Igor, 08/12, AD316: "nunca montar o criativo sem lipsync… não pode!").
+  DreamFace pelo site primeiro, API para o trecho barrado; sem saldo ou barrado = parar e avisar, nunca "montar base sem
+  lip sync". Regra 28 do `app_config.render_maquina_prompt`.
