@@ -153,6 +153,9 @@ q virar regra".
 - Antes de entregar prévia com fundo verde: conferir o quadro 0 e os quadros antes/durante/depois de cada transição.
 - Mudança em Anuncio.tsx ou no painel só chega ao editor do Creative Lab depois de `projeto.py montar-previa` + commit
   dos pacotes em public/creative-lab-* do tgtracker e deploy; mudar só a skill não basta.
+- Ao publicar pacote novo, trocar o `?v=` do `<script>` nos dois index.html (creative-lab-painel e -previa): com o mesmo
+  `?v=` o navegador segue no pacote velho em cache (AD320, 08/12). Depois do deploy, conferir o `?v=` novo no ar. Se o
+  push na branch de produção não disparar a Vercel, criar o deploy pela Vercel (gitSource da branch).
 - Gravado em `app_config.render_maquina_prompt` (regra 31).
 
 ## Onde cada coisa roda (Igor, 01/12)
