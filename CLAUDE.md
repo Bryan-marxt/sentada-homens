@@ -142,6 +142,19 @@ tá pulando processos."
   áudio; não gerar H2/H3 (nem no ElevenLabs) antes da aprovação do H1.
 - Ajuste pedido pelo Igor no chat vira tarefa "ajuste pedido pelo Igor" em cima do mesmo roteiro do editor.
 
+## Recorte no fundo verde nunca some nas transições (Igor, 08/12)
+AD320: "a vanessa ainda some junto com as transições, quando ela ta recortada no fundo verde.. isso n pode acontecer, tem
+q virar regra".
+
+- A pessoa recortada no fundo verde (expert no canto) é uma camada contínua por cima de tudo: transições (luz, flash,
+  film burn, zoom), b-roll e efeitos. Aparece recortada desde o quadro 0 do hook, não pisca entre takes, não some em
+  transição, e a emenda hook→body nunca tem tela preta.
+- Código: `edicao/src/Anuncio.tsx` (gruposRecorte/CamadaRecorte) e `scripts/edicao.py` plano() na skill criativos-sda.
+- Antes de entregar prévia com fundo verde: conferir o quadro 0 e os quadros antes/durante/depois de cada transição.
+- Mudança em Anuncio.tsx ou no painel só chega ao editor do Creative Lab depois de `projeto.py montar-previa` + commit
+  dos pacotes em public/creative-lab-* do tgtracker e deploy; mudar só a skill não basta.
+- Gravado em `app_config.render_maquina_prompt` (regra 31).
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
