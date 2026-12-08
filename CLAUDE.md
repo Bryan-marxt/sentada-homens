@@ -122,6 +122,10 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   recortada ou regerada (as legendas das animações da R9 saíram todas erradas).
 - Legenda em posição fixa o vídeo inteiro (faixa central-baixa do padrão do Mayk), nunca sobe/desce entre trechos; onde
   cobriria app, antes/depois ou rosto, some naquele trecho (Igor, 01/12: "legendas em cima, embaixo, todas erradas").
+- Nunca um texto em cima do outro (Igor, 08/12, AD321: legenda por cima do lettering "a mais Bonita"; "não pode
+  acontecer mais"): take com lettering/texto na tela leva `"sem_legenda": true` no insert do roteiro e a legenda some
+  enquanto ele aparece, em todos os hooks (edicao.py + Anuncio.tsx da Criativos SDA; regra 6 das regras fixas de
+  qualidade em references/edicao.md). Conferência quadro a quadro checa cada lettering em cada hook.
 - App no criativo só no CTA, ~3 s no total; 2D só se o briefing pedir e com qualidade profissional (Igor, 01/12, AD001:
   "o formato todo, app demais e 2D fraco"). Revisão compara lado a lado com o concorrente modelado antes de dar nota.
 - Expert atual do DGO (a dos avatares): voz da MONIQUE no ElevenLabs (clone "Monique - Zumba Fit (AD001 AD077)"),
