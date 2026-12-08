@@ -128,6 +128,9 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   acontecer mais"): take com lettering/texto na tela leva `"sem_legenda": true` no insert do roteiro e a legenda some
   enquanto ele aparece, em todos os hooks (edicao.py + Anuncio.tsx da Criativos SDA; regra 6 das regras fixas de
   qualidade em references/edicao.md). Conferência quadro a quadro checa cada lettering em cada hook.
+- Ajuste por take (Igor, 08/12): no editor do Lab (talking head e historinha), botão direito no take/cena/avatar abre a
+  caixinha de ajuste; acumula e "Enviar ajustes" manda todos. A máquina mexe SÓ naqueles takes/trechos, sem replanejar
+  nem refazer o resto (references/processo-terminal.md da Criativos SDA).
 - App no criativo só no CTA, ~3 s no total; 2D só se o briefing pedir e com qualidade profissional (Igor, 01/12, AD001:
   "o formato todo, app demais e 2D fraco"). Revisão compara lado a lado com o concorrente modelado antes de dar nota.
 - Expert atual do DGO (a dos avatares): voz da MONIQUE no ElevenLabs (clone "Monique - Zumba Fit (AD001 AD077)"),
