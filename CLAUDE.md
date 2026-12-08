@@ -138,9 +138,13 @@ servidor de 1000 de processamento."
 - **Este terminal (Claude Code na nuvem, ligado ao GitHub e ao sistema do TG):** é onde o Igor conversa. Daqui se mexe no
   tgtracker/Supabase e nas skills. Mudança de skill feita aqui só vale quando é publicada no GitHub da skill e chega na
   máquina 24h (git pull / pacote skills_tg.json); não basta mudar aqui.
-- **Máquina 24h (VPS da AWS, t3.medium, 2 vCPU, Claude instalado):** substitui o PC do Igor para o que precisa de máquina
-  ligada: tocar a fila (`maquina_tarefas`), abrir o Chrome (TikTok, Instagram, Flow/Veo, Drive), minerar e baixar takes,
-  planejar, gerar voz/IA e montar o JSON da edição. Não é para render.
+- **Máquina 24h = a da Hostinger (srv2226961, 8 vCPU, 32 GB, Claude instalado), e só ela (Igor, 08/12: "tudo deve
+  rodar na máquina da Hostinger, vou apagar a máquina da AWS"):** substitui o PC do Igor para o que precisa de máquina
+  ligada: tocar a fila (`maquina_tarefas`) de TODOS os tipos, abrir o Chrome (TikTok, Instagram, Flow/Veo, Drive),
+  minerar e baixar takes, planejar, gerar voz/IA, montar o JSON da edição e manter o editor do Creative Lab no ar
+  (`painel_lab.py servico`). Os roteiros e o trabalho dos criativos ficam nela. A VPS antiga da AWS (ip-172-31-32-230,
+  que pegava `organizar_remessa`/`tarefa_rapida`) sai; nunca mande para lá coisa que dependa de arquivo de criativo.
+  Não é para render.
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
