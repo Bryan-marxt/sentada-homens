@@ -144,3 +144,10 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Reedição: só o H1 primeiro e só o áudio que existe (Igor, 08/12, SDA AD321)
+"Era pra entregar só a H1… onde tem áudio no 321… não entendi por que mandou o H2 e H3."
+
+- Pedido de reedição sai SÓ com o H1 (`hooks: "H1"` na tarefa). H2/H3 só depois de o Igor aprovar o H1.
+- "Use apenas o áudio do ad original" = nada no ElevenLabs: hook que não existe no áudio original não é gerado; fica
+  para quando o Igor pedir.
