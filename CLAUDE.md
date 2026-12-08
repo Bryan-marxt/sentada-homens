@@ -144,3 +144,16 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Card de edição: nada sai de "Editando" sem o render final; gancho com 3 takes (Igor, 08/12)
+"Quando eu aprovar ele quando tiver preview, vc tem que passar pela fase final do render, e só depois colocar em editados
+pra aprovar, com o render final… nada sai da etapa editando." / gancho do SDA AD316 virou "uma salada de frutas
+ultrarrápida".
+
+- O card fica em "Editando" do começo até o render final (edição completa da TG Edição + lip sync + Lambda). Só o vídeo
+  FINAL renderizado vai para "Editados (aprovar)". Prévia crua nunca aparece em Editados nem volta para Conferir.
+- Ao criar tarefa de teste/prévia, não marcar `fase: h1` com `hooks: H1` sozinho: no trigger `lab_edicao_decisao_maquina`
+  isso é "remessa só H1" e o Aprovar fecha a prévia como final, sem edição.
+- Gancho visual "3 vídeos rápidos da Vanessa": são 3 takes de ~0,7–1 s cada, sem repetir (correção do Igor já feita em
+  07/12). Nunca 14 cortes de meio segundo nem acelerar a 1,5–2x; velocidade dos clipes de troca de avatar: 1,10x
+  (aprovada pelo Vitor).
