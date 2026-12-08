@@ -144,3 +144,14 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Motion control (controle de movimento) com a Vanessa (Igor, 08/12)
+"Gere sempre em 720p." / "Seja extremamente fiel ao rosto da personagem."
+
+- Fluxo: baixar o vídeo de referência → frames iniciais no Nano Banana Pro (Higgsfield) com a Vanessa no lugar, mesma pose,
+  câmera e enquadramento, alguns elementos do cenário trocados de forma natural → quadro de aprovação (artifact) → Kling 3.0
+  Motion Control (Higgsfield `motion_control`, `scene_control: image`) → quadro novo com cortador para escolher o trecho do take.
+- Kling Motion Control sempre em **720p**.
+- Rosto da Vanessa: usar closes do rosto dela (fotos dos avatares HeyGen da expert "Vanessa" em `copy_experts`/`animated_avatars`)
+  como referência e conferir lado a lado antes de mandar para o quadro. Quando o rosto não bater, refazer só o rosto em cima do
+  frame já aprovado (cenário, pose e roupa intactos).
