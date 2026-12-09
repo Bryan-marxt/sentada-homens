@@ -1,0 +1,724 @@
+{
+ "anuncio": "MEV AD002",
+ "audio_drive": "https://drive.google.com/file/d/1amMQ5XigiPq4j_T9sGUYiH-snaqONq_K/view",
+ "cortes_audio": {
+  "H1": [
+   0.0,
+   7.9
+  ],
+  "H2": [
+   8.3,
+   13.4
+  ],
+  "H3": [
+   13.7,
+   18.36
+  ],
+  "corpo_e_cta": [
+   18.4,
+   246.6
+  ]
+ },
+ "montagem": "Cada hook = trecho do hook + corpo_e_cta (18,40 até o fim). H1 ~236 s, H2 ~233 s, H3 ~233 s.",
+ "takes_prontos": {
+  "MIC01": "https://drive.google.com/file/d/1u7IFy32B_1CxHoa9igpI0GUxm_M2LxHn/view",
+  "MIC02": "https://drive.google.com/file/d/1zef5koSADnWx4YyiN4fxLXnnaKDlq2av/view",
+  "MIC03": "https://drive.google.com/file/d/1jqyeEUahZDNvCxo2d4aMfVJgsRP_6dmm/view",
+  "MIC04": "https://drive.google.com/file/d/1O6XWaZ6zXJ8uW6Yvplcby4nICS66OLkZ/view",
+  "MIC05": "https://drive.google.com/file/d/1wKO9MilU5qjoISf_ZexVqDJqsagPSsMM/view",
+  "MIC06": "https://drive.google.com/file/d/1pepQsNFqBzY8FffVheRdF_uR0F1-SLTK/view",
+  "MIC07": "https://drive.google.com/file/d/15n8SOdILqBTqGAdxhOydZmaUDa6Z2rQh/view",
+  "MIC08": "https://drive.google.com/file/d/1I7MXJY8oLgTJLhInjejpZz7k3ZBP-YV4/view",
+  "MIC09": "https://drive.google.com/file/d/1US3uC27RkOTuqvYyGvg96cP2Xc-U7KAO/view",
+  "MIC10": "https://drive.google.com/file/d/1K1zHCG7-c-Ds1fCnPh7BFB0OPTLwzgtU/view",
+  "MIC11": "https://drive.google.com/file/d/1ktG57Hlo0BVhf8EMLlIvhQVZRt2sPQmZ/view",
+  "MIC12": "https://drive.google.com/file/d/10_8DuDpQuLzjAoSj3cCZ-RkZLJKgdOzQ/view",
+  "POTE01": "https://drive.google.com/file/d/11ZdSnbJLSaD2fmvqYz70lByhcx4uF7Qf/view"
+ },
+ "hooks": {
+  "H1": [
+   {
+    "de": 0.0,
+    "ate": 4.1,
+    "fala": "Watch what happens when memory pills come in contact with the blocking layer of non-living",
+    "visual": "MIC02 entrando do clipe 0,8 s: a onda branca do comprimido cobre a colônia exatamente em 'contact' (~2,0 s) e a colônia continua lá",
+    "take": "MIC02"
+   },
+   {
+    "de": 4.1,
+    "ate": 7.9,
+    "fala": "parasites, the contaminated microplastic around your recall cells.",
+    "visual": "MIC01 com punch-in lento (100%→115%) centrado na colônia verde",
+    "take": "MIC01"
+   }
+  ],
+  "H2": [
+   {
+    "de": 8.3,
+    "ate": 10.9,
+    "fala": "Watch what happens to the memory-blocking parasites",
+    "visual": "MIC04 (ponteiro preto apontando a colônia, igual ao ponteiro do validado em 'stays right where it is')",
+    "take": "MIC04"
+   },
+   {
+    "de": 10.9,
+    "ate": 13.4,
+    "fala": "when the 15-second astronaut protocol reaches them.",
+    "visual": "MIC06 a partir do clipe 2,3 s: o vapor verde-água varre e a colônia encolhe. CRONÔMETRO '0:15' no canto superior direito, aparece em '15-second' (11,04) e roda até o fim do hook",
+    "take": "MIC06"
+   }
+  ],
+  "H3": [
+   {
+    "de": 13.7,
+    "ate": 16.06,
+    "fala": "This is how blocked recall cells respond",
+    "visual": "TELA DIVIDIDA. Baixo: MIC05 (neurônio escurecendo pela camada). Cima: TK 109 (colherada do pote azul, take REAL) com o rótulo/marca BORRADO o tempo todo (curiosidade, briefing). Alternativa de cima: POTE01",
+    "take": "MIC05 + TK 109"
+   },
+   {
+    "de": 16.06,
+    "ate": 18.36,
+    "fala": "to a little jar almost everyone has at home.",
+    "visual": "TELA DIVIDIDA. Cima: continua TK 109 (pote em destaque, marca borrada). Baixo: MIC08 (camada some, neurônios acendem) entrando em 'jar' (16,4)",
+    "take": "TK 109 + MIC08"
+   }
+  ]
+ },
+ "corpo_e_cta": [
+  {
+   "de": 18.4,
+   "ate": 21.26,
+   "fala": "The signal between your brain cells gets a little louder,",
+   "visual": "MIC03 (raio de sinal entre neurônios)",
+   "take": "MIC03"
+  },
+  {
+   "de": 21.26,
+   "ate": 24.02,
+   "fala": "the fog lifts a bit, but the layer stays right where it is,",
+   "visual": "MIC04 com TK 083 (névoa) por cima em modo tela, 40% → 0% no primeiro 1 s; o ponteiro do MIC04 entra em 'layer stays'",
+   "take": "MIC04 + TK 083"
+  },
+  {
+   "de": 24.02,
+   "ate": 28.9,
+   "fala": "and the cells underneath keep going quiet, one connection at a time.",
+   "visual": "MIC05 inteiro (neurônio escurece)",
+   "take": "MIC05"
+  },
+  {
+   "de": 28.9,
+   "ate": 30.64,
+   "fala": "Now watch what happens when that same layer",
+   "visual": "MIC01 (colônia intacta), punch-in leve",
+   "take": "MIC01"
+  },
+  {
+   "de": 30.64,
+   "ate": 33.22,
+   "fala": "meets a compound that doesn't go through your stomach.",
+   "visual": "MIC06 do clipe 2,0 s: o vapor entra em 'meets a compound'",
+   "take": "MIC06"
+  },
+  {
+   "de": 33.22,
+   "ate": 36.24,
+   "fala": "It goes in through the nose, in about 15 seconds.",
+   "visual": "REAL: close de pessoa 55+ inspirando perto do nariz de um pote azul aberto (MINERAR, marca borrada). Cronômetro '0:15' no canto em '15 seconds'. Fallback: TK 091 (endoscopia nasal)",
+   "take": "MINERAR M01"
+  },
+  {
+   "de": 36.24,
+   "ate": 39.06,
+   "fala": "The messenger your memory uses starts getting through again.",
+   "visual": "MIC07 (partículas se soltando do neurônio)",
+   "take": "MIC07"
+  },
+  {
+   "de": 39.06,
+   "ate": 42.4,
+   "fala": "The cells wake up, and the layer finally starts to come loose.",
+   "visual": "MIC08",
+   "take": "MIC08"
+  },
+  {
+   "de": 42.4,
+   "ate": 45.6,
+   "fala": "The connections stop switching off, and the signal crosses.",
+   "visual": "MIC09 (o raio atravessa)",
+   "take": "MIC09"
+  },
+  {
+   "de": 45.6,
+   "ate": 46.6,
+   "fala": "And as a result,",
+   "visual": "MIC10 (neurônios limpos)",
+   "take": "MIC10"
+  },
+  {
+   "de": 46.6,
+   "ate": 49.38,
+   "fala": "the word that always vanished on the tip of your tongue shows up,",
+   "visual": "REAL: senhora 55-70 conversando, trava, estala o dedo e lembra a palavra, sorri (MINERAR M02). Validado usa mulher apontando feliz 'is just there again'",
+   "take": "MINERAR M02"
+  },
+  {
+   "de": 49.38,
+   "ate": 52.04,
+   "fala": "without embarrassing you in the middle of a sentence.",
+   "visual": "REAL: mesma senhora (ou outra 55+) falando fluido numa roda/mesa, amigas rindo (M02). Fallback: TK 103 só se mostrar fala fluida",
+   "take": "MINERAR M02"
+  },
+  {
+   "de": 52.04,
+   "ate": 54.24,
+   "fala": "You stop telling the same story twice.",
+   "visual": "REAL: idosa contando história à mesa da família, todos rindo (M03). Validado: senhora à mesa com biscoitos",
+   "take": "MINERAR M03"
+  },
+  {
+   "de": 54.24,
+   "ate": 56.02,
+   "fala": "You find the keys where you left them,",
+   "visual": "REAL: mão pegando as chaves no gancho/pote da entrada e saindo (M04)",
+   "take": "MINERAR M04"
+  },
+  {
+   "de": 56.02,
+   "ate": 59.4,
+   "fala": "and you stop being scared every time you forget something small.",
+   "visual": "REAL: mulher 60 na cozinha ri de si mesma, alívio (M05)",
+   "take": "MINERAR M05"
+  },
+  {
+   "de": 59.4,
+   "ate": 60.26,
+   "fala": "Researchers looked",
+   "visual": "REAL: pesquisadora de jaleco e luva no laboratório (M06)",
+   "take": "MINERAR M06"
+  },
+  {
+   "de": 60.26,
+   "ate": 62.12,
+   "fala": "at everything people are buying right now,",
+   "visual": "REAL: prateleira de suplementos para memória numa farmácia americana / carrinho (M07)",
+   "take": "MINERAR M07"
+  },
+  {
+   "de": 62.12,
+   "ate": 65.14,
+   "fala": "hoping it'll help their memory or keep it from getting worse.",
+   "visual": "REAL: senhora lendo o rótulo de um frasco de suplemento, preocupada (M07)",
+   "take": "MINERAR M07"
+  },
+  {
+   "de": 65.14,
+   "ate": 66.28,
+   "fala": "Memory pills.",
+   "visual": "REAL: frascos/caixas de remédio de memória (Aricept, Prevagen, Namenda, como pede o briefing) ou comprimidos na colher como no validado (M08)",
+   "take": "MINERAR M08"
+  },
+  {
+   "de": 66.28,
+   "ate": 69.68,
+   "fala": "They push the signal for a while, but they never touch the layer.",
+   "visual": "MIC02 (onda branca não tira a camada)",
+   "take": "MIC02"
+  },
+  {
+   "de": 69.68,
+   "ate": 70.44,
+   "fala": "Ginkgo.",
+   "visual": "REAL: cápsulas/folhas de ginkgo na mão (M09)",
+   "take": "MINERAR M09"
+  },
+  {
+   "de": 70.44,
+   "ate": 74.72,
+   "fala": "A little more blood to the brain, but more blood can't wash off those parasites.",
+   "visual": "MIC11 (onda vermelha, colônia fica)",
+   "take": "MIC11"
+  },
+  {
+   "de": 74.72,
+   "ate": 75.58,
+   "fala": "Fish oil.",
+   "visual": "REAL: cápsulas de ômega 3 na palma da mão (M10)",
+   "take": "MINERAR M10"
+  },
+  {
+   "de": 75.58,
+   "ate": 80.96,
+   "fala": "It helps the cell walls, but the layer sits on top anyway, blocking and switching off brain connections.",
+   "visual": "MIC12 (onda amarela de óleo, colônia fica)",
+   "take": "MIC12"
+  },
+  {
+   "de": 80.96,
+   "ate": 83.24,
+   "fala": "So sooner or later, it gets worse.",
+   "visual": "MIC05 a partir de 2,5 s (neurônio fica preto)",
+   "take": "MIC05"
+  },
+  {
+   "de": 83.24,
+   "ate": 84.82,
+   "fala": "None of it moves that layer.",
+   "visual": "MIC01 punch-in forte na colônia",
+   "take": "MIC01"
+  },
+  {
+   "de": 84.82,
+   "ate": 86.32,
+   "fala": "Nothing comes close.",
+   "visual": "3 flashes de 0,5 s: remédio (M08) → ginkgo (M09) → ômega 3 (M10)",
+   "take": "M08/M09/M10"
+  },
+  {
+   "de": 86.32,
+   "ate": 89.58,
+   "fala": "So if a 15-second trick can reach where none of them reach,",
+   "visual": "TK 123 (farmacêutico ergue o pote azul) SEM o áudio original e com a marca borrada",
+   "take": "TK 123"
+  },
+  {
+   "de": 89.58,
+   "ate": 91.2,
+   "fala": "why isn't everybody doing it?",
+   "visual": "TK 108 (pote azul aberto na bancada, real)",
+   "take": "TK 108"
+  },
+  {
+   "de": 91.2,
+   "ate": 93.16,
+   "fala": "Because it was written down in 1978,",
+   "visual": "REAL de arquivo: pasta/documento datilografado antigo sendo aberto (M11)",
+   "take": "MINERAR M11"
+  },
+  {
+   "de": 93.16,
+   "ate": 94.72,
+   "fala": "in a NASA file",
+   "visual": "REAL: arquivo NASA anos 70 (images.nasa.gov / domínio público), sem logo inventado (M12)",
+   "take": "MINERAR M12"
+  },
+  {
+   "de": 94.72,
+   "ate": 97.7,
+   "fala": "about astronauts who came back from long missions forgetting simple things,",
+   "visual": "REAL NASA: retorno de Skylab/amerissagem, astronauta amparado ao sair da cápsula (M12)",
+   "take": "MINERAR M12"
+  },
+  {
+   "de": 97.7,
+   "ate": 100.88,
+   "fala": "like passwords, names, the order of a checklist,",
+   "visual": "REAL NASA: astronauta folheando o checklist na cabine (M12)",
+   "take": "MINERAR M12"
+  },
+  {
+   "de": 100.88,
+   "ate": 103.68,
+   "fala": "and nobody outside that file was supposed to read it.",
+   "visual": "REAL: pasta com carimbo CONFIDENTIAL sendo fechada (M11)",
+   "take": "MINERAR M11"
+  },
+  {
+   "de": 103.68,
+   "ate": 107.4,
+   "fala": "And even people who already have that compound at home never get close.",
+   "visual": "POTE01 (pote azul na pia do banheiro); depois armário do banheiro com o pote (M13)",
+   "take": "POTE01 / M13"
+  },
+  {
+   "de": 107.4,
+   "ate": 109.2,
+   "fala": "A sniff now and then does nothing.",
+   "visual": "REAL: pessoa cheira o pote rápido e dá de ombros (M01)",
+   "take": "MINERAR M01"
+  },
+  {
+   "de": 109.2,
+   "ate": 113.58,
+   "fala": "It has to be one inhale in the morning, every day, with the right steps after it.",
+   "visual": "REAL: rotina da manhã, mulher 55+ na pia com luz da manhã inspirando o pote (M14). Cronômetro 0:15 no canto",
+   "take": "MINERAR M14"
+  },
+  {
+   "de": 113.58,
+   "ate": 116.32,
+   "fala": "That's exactly what you just watched in the demonstration.",
+   "visual": "Retorno ao microscópio: MIC08 (como o validado faz em 'that's the exact strength you just watched')",
+   "take": "MIC08"
+  },
+  {
+   "de": 116.32,
+   "ate": 118.08,
+   "fala": "And it's worked for real people.",
+   "visual": "IA: retrato da Linda (63, enfermeira escolar, cardigã, crachá sem texto legível) olhando para a câmera, como a Carol do validado",
+   "take": "IA L01"
+  },
+  {
+   "de": 118.08,
+   "ate": 121.68,
+   "fala": "Linda, 63, was a school nurse for 31 years.",
+   "visual": "IA: Linda na enfermaria da escola, armário de primeiros socorros, atende aluno visto de costas",
+   "take": "IA L02"
+  },
+  {
+   "de": 121.68,
+   "ate": 123.1,
+   "fala": "Her father had Alzheimer's,",
+   "visual": "IA: Linda mais nova ao lado do pai ~85 confuso na poltrona segurando um porta-retrato",
+   "take": "IA L03"
+  },
+  {
+   "de": 123.1,
+   "ate": 127.98,
+   "fala": "and at 62, Linda started losing words in the middle of a sentence, the same way he did.",
+   "visual": "IA: Linda falando com colega, trava no meio da frase, procura a palavra; corta para o pai fazendo o mesmo gesto",
+   "take": "IA L04"
+  },
+  {
+   "de": 127.98,
+   "ate": 130.1,
+   "fala": "She called a student by her sister's name.",
+   "visual": "IA: Linda chama a aluna (de costas), a aluna estranha",
+   "take": "IA L05"
+  },
+  {
+   "de": 130.1,
+   "ate": 131.78,
+   "fala": "She left the stove on by itself",
+   "visual": "REAL: boca do fogão acesa com a cozinha vazia (M15)",
+   "take": "MINERAR M15"
+  },
+  {
+   "de": 131.78,
+   "ate": 134.48,
+   "fala": "and went to the grocery store, twice in the same week.",
+   "visual": "IA: Linda no corredor do mercado com carrinho",
+   "take": "IA L06"
+  },
+  {
+   "de": 134.48,
+   "ate": 138.36,
+   "fala": "Her son noticed when she asked him the same question twice in one phone call.",
+   "visual": "IA: filho ~35 ao telefone à noite, cara de preocupação (2 planos, como a filha do validado)",
+   "take": "IA L07"
+  },
+  {
+   "de": 138.36,
+   "ate": 140.74,
+   "fala": "She took memory pills for a year and a half.",
+   "visual": "IA: Linda à mesa tirando o comprimido do frasco",
+   "take": "IA L08"
+  },
+  {
+   "de": 140.74,
+   "ate": 142.0,
+   "fala": "Nothing changed.",
+   "visual": "IA: Linda parada olhando o calendário, sem expressão",
+   "take": "IA L09"
+  },
+  {
+   "de": 142.0,
+   "ate": 143.76,
+   "fala": "Her doctor told her to try ginkgo.",
+   "visual": "IA: consultório (diplomas, cérebro de mesa como no validado), médico escrevendo",
+   "take": "IA L10"
+  },
+  {
+   "de": 143.76,
+   "ate": 146.54,
+   "fala": "Months later, she was still losing words mid-sentence.",
+   "visual": "IA: Linda ao telefone travando nas palavras",
+   "take": "IA L11"
+  },
+  {
+   "de": 146.54,
+   "ate": 151.08,
+   "fala": "He said it was age, and that with her father's history, they'd just have to wait and see.",
+   "visual": "IA: Linda e o filho sentados diante do médico, filho segura a mão dela",
+   "take": "IA L12"
+  },
+  {
+   "de": 151.08,
+   "ate": 154.26,
+   "fala": "Then her son found a presentation about the 1978 file",
+   "visual": "IA: filho no notebook à noite, olhos arregalados",
+   "take": "IA L13"
+  },
+  {
+   "de": 154.26,
+   "ate": 156.6,
+   "fala": "and sent it to her without saying a word.",
+   "visual": "IA: filho manda pelo celular; celular da Linda vibra na mesa (tela sem texto)",
+   "take": "IA L14"
+  },
+  {
+   "de": 156.6,
+   "ate": 158.04,
+   "fala": "She watched it that night.",
+   "visual": "IA: Linda no sofá à noite, luz do celular no rosto",
+   "take": "IA L15"
+  },
+  {
+   "de": 158.04,
+   "ate": 161.12,
+   "fala": "She did the 15 seconds the next morning. That's it.",
+   "visual": "IA: Linda na pia de manhã com o pote azul perto do nariz (rótulo sem texto). Cronômetro 0:15",
+   "take": "IA L16"
+  },
+  {
+   "de": 161.12,
+   "ate": 162.44,
+   "fala": "End of week one, nothing.",
+   "visual": "IA: Linda tomando café, sem mudança",
+   "take": "IA L17"
+  },
+  {
+   "de": 162.44,
+   "ate": 164.34,
+   "fala": "She told him it was silly.",
+   "visual": "IA: Linda ao telefone abanando a mão, descrente",
+   "take": "IA L18"
+  },
+  {
+   "de": 164.34,
+   "ate": 169.52,
+   "fala": "End of week three, at the pharmacy, she said her date of birth and her address without stopping to think.",
+   "visual": "IA: Linda no balcão da farmácia falando com firmeza; farmacêutica digitando",
+   "take": "IA L19"
+  },
+  {
+   "de": 169.52,
+   "ate": 170.96,
+   "fala": "She thought it was a fluke.",
+   "visual": "IA: Linda saindo da farmácia com sorriso de canto",
+   "take": "IA L20"
+  },
+  {
+   "de": 170.96,
+   "ate": 173.98,
+   "fala": "End of month two, her son noticed before she did:",
+   "visual": "IA: filho ao telefone, surpreso",
+   "take": "IA L21"
+  },
+  {
+   "de": 173.98,
+   "ate": 176.56,
+   "fala": "she hadn't asked him the same thing twice in weeks,",
+   "visual": "IA: filho sorrindo ao telefone, emocionado",
+   "take": "IA L22"
+  },
+  {
+   "de": 176.56,
+   "ate": 182.46,
+   "fala": "and she'd signed every birthday card in the family, every name, every date, without looking at the calendar once.",
+   "visual": "IA: close da mão da Linda escrevendo cartões (sem letras legíveis geradas), pilha de envelopes, calendário na parede sem ela olhar",
+   "take": "IA L23"
+  },
+  {
+   "de": 182.46,
+   "ate": 186.54,
+   "fala": "And most of all, she felt safe being home alone again without causing an accident.",
+   "visual": "REAL: mão desligando o botão do fogão (M15) → IA: Linda tranquila na cozinha",
+   "take": "M15 + IA L24"
+  },
+  {
+   "de": 186.54,
+   "ate": 189.6,
+   "fala": "Everything her father forgot, Linda still has.",
+   "visual": "IA: Linda segurando o porta-retrato do pai, sorrindo (igual ao validado)",
+   "take": "IA L25"
+  },
+  {
+   "de": 189.6,
+   "ate": 193.08,
+   "fala": "She went back to her doctor. Same memory test as the year before.",
+   "visual": "IA: mesmo consultório, médico entrega o teste",
+   "take": "IA L26"
+  },
+  {
+   "de": 193.08,
+   "ate": 195.12,
+   "fala": "This time, she didn't miss a thing.",
+   "visual": "IA: Linda preenchendo o teste com segurança",
+   "take": "IA L27"
+  },
+  {
+   "de": 195.12,
+   "ate": 196.6,
+   "fala": "He asked what she'd changed.",
+   "visual": "IA: médico curioso",
+   "take": "IA L28"
+  },
+  {
+   "de": 196.6,
+   "ate": 199.5,
+   "fala": "She said, \"My son told me to breathe this in the morning.\"",
+   "visual": "IA: Linda sorrindo, por cima do ombro do médico (sem lip sync)",
+   "take": "IA L29"
+  },
+  {
+   "de": 199.5,
+   "ate": 200.5,
+   "fala": "He laughed.",
+   "visual": "IA: médico ri",
+   "take": "IA L30"
+  },
+  {
+   "de": 200.5,
+   "ate": 201.3,
+   "fala": "She didn't.",
+   "visual": "IA: close da Linda séria e confiante",
+   "take": "IA L31"
+  },
+  {
+   "de": 201.3,
+   "ate": 203.84,
+   "fala": "The only presentation that shows the whole protocol,",
+   "visual": "REAL: celular na mão tocando um vídeo (tela genérica, sem texto inventado)",
+   "take": "MINERAR M16"
+  },
+  {
+   "de": 203.84,
+   "ate": 205.76,
+   "fala": "from the 1978 NASA file",
+   "visual": "NASA arquivo (M12, outro trecho)",
+   "take": "M12"
+  },
+  {
+   "de": 205.76,
+   "ate": 207.68,
+   "fala": "to the five steps in the order Linda followed,",
+   "visual": "IA L16 (Linda na pia, outro ângulo)",
+   "take": "IA L16"
+  },
+  {
+   "de": 207.68,
+   "ate": 210.06,
+   "fala": "is on the button below, and it's free.",
+   "visual": "Linda L32 (mesa da família) + seta para baixo animada",
+   "take": "IA L32"
+  },
+  {
+   "de": 210.06,
+   "ate": 212.44,
+   "fala": "The only problem is, it doesn't stay up.",
+   "visual": "REAL: tela de celular com vídeo carregando/girando (M16)",
+   "take": "M16"
+  },
+  {
+   "de": 212.44,
+   "ate": 214.68,
+   "fala": "That file was never supposed to leave NASA,",
+   "visual": "M11 carimbo CONFIDENTIAL",
+   "take": "M11"
+  },
+  {
+   "de": 214.68,
+   "ate": 218.12,
+   "fala": "and the researcher who recorded it won't cut a single step to please anyone,",
+   "visual": "REAL: pesquisador gravando a si mesmo no laboratório (M06)",
+   "take": "M06"
+  },
+  {
+   "de": 218.12,
+   "ate": 220.7,
+   "fala": "so it's been taken down more than once.",
+   "visual": "M16 vídeo indisponível/girando",
+   "take": "M16"
+  },
+  {
+   "de": 220.7,
+   "ate": 222.9,
+   "fala": "If the video still opens, I'd watch it now,",
+   "visual": "REAL UGC: pessoa 55+ olhando o celular com atenção (como os UGCs do CTA do validado) (M17)",
+   "take": "MINERAR M17"
+  },
+  {
+   "de": 222.9,
+   "ate": 226.04,
+   "fala": "because once it's gone, you're stuck waiting for the next upload.",
+   "visual": "M16 carregando",
+   "take": "M16"
+  },
+  {
+   "de": 226.04,
+   "ate": 228.4,
+   "fala": "Within a few weeks, the words come back.",
+   "visual": "M02 (senhora lembrando a palavra)",
+   "take": "M02"
+  },
+  {
+   "de": 228.4,
+   "ate": 230.98,
+   "fala": "You say your birthday at the pharmacy without freezing.",
+   "visual": "IA L19 (farmácia)",
+   "take": "IA L19"
+  },
+  {
+   "de": 230.98,
+   "ate": 232.58,
+   "fala": "The names come back to the faces,",
+   "visual": "TK 029 ou TK 065 (avó reconhece a neta, real) sem áudio original",
+   "take": "TK 029"
+  },
+  {
+   "de": 232.58,
+   "ate": 235.02,
+   "fala": "and that layer finally gets out of the way.",
+   "visual": "MIC08 → MIC10",
+   "take": "MIC08/MIC10"
+  },
+  {
+   "de": 235.02,
+   "ate": 238.5,
+   "fala": "And watching costs nothing. If your mornings aren't clearer in three weeks,",
+   "visual": "IA: Linda de manhã na cozinha com sol, café",
+   "take": "IA L33"
+  },
+  {
+   "de": 238.5,
+   "ate": 242.42,
+   "fala": "you haven't lost a cent. Tap below, clear what's been blocking your memory,",
+   "visual": "MIC07 (camada se soltando), como o validado fecha no microscópio",
+   "take": "MIC07"
+  },
+  {
+   "de": 242.42,
+   "ate": 246.6,
+   "fala": "and keep every one of your stories. Tap the button below and watch the full class.",
+   "visual": "IA L32: Linda sorrindo na mesa da família com o filho, folheando álbum de fotos (fecho igual ao validado). Texto na tela: 'If it's still up, watch today' + seta",
+   "take": "IA L32"
+  }
+ ],
+ "minerar": {
+  "M01": "pessoa 55+ cheirando/inspirando um pote azul aberto perto do nariz (uma versão inspirando de verdade, outra cheirando rápido e dando de ombros)",
+  "M02": "senhora 55-70 conversando, trava, estala o dedo e lembra a palavra, sorri; e falando fluido numa roda de amigas",
+  "M03": "idosa contando história à mesa da família, todos rindo",
+  "M04": "mão pegando as chaves no gancho/pote da entrada",
+  "M05": "mulher ~60 na cozinha rindo de si mesma, alívio",
+  "M06": "pesquisador(a) de jaleco e luva em laboratório; pesquisador gravando a si mesmo",
+  "M07": "prateleira de suplementos de memória em farmácia americana; senhora lendo rótulo de frasco",
+  "M08": "remédios de memória: Aricept, Prevagen, Namenda (frasco/caixa) ou comprimidos na colher",
+  "M09": "cápsulas ou folhas de ginkgo na mão",
+  "M10": "cápsulas de ômega 3 (fish oil) na palma",
+  "M11": "pasta/documento datilografado antigo, carimbo CONFIDENTIAL, pasta fechando",
+  "M12": "arquivo NASA anos 70 (images.nasa.gov, domínio público): Skylab, amerissagem, astronauta amparado saindo da cápsula, astronauta com checklist na cabine",
+  "M13": "armário de banheiro com o pote azul",
+  "M14": "rotina da manhã: mulher 55+ na pia com luz da manhã",
+  "M15": "boca de fogão acesa com a cozinha vazia; mão desligando o botão do fogão",
+  "M16": "celular na mão tocando vídeo; tela de vídeo carregando/girando (sem texto inventado)",
+  "M17": "pessoa 55+ olhando o celular com atenção (UGC)"
+ },
+ "ia_fichas": {
+  "Linda": "63 anos, americana, cabelo loiro-acinzentado na altura do ombro, rosto gentil, cardigã bege ou azul-marinho; na escola, crachá de enfermeira sem texto legível. MESMA ficha em todas as cenas.",
+  "Filho": "~35 anos, americano, cabelo castanho curto, suéter; casa com luz quente à noite (como a filha do validado).",
+  "Medico": "~55 anos, jaleco branco, consultório com diplomas, raio-x de cérebro na parede e cérebro de mesa (como no validado).",
+  "Pai": "~85 anos, cardigã, poltrona, olhar perdido."
+ }
+}
