@@ -33,7 +33,10 @@
   "MIC10": "https://drive.google.com/file/d/1K1zHCG7-c-Ds1fCnPh7BFB0OPTLwzgtU/view",
   "MIC11": "https://drive.google.com/file/d/1ktG57Hlo0BVhf8EMLlIvhQVZRt2sPQmZ/view",
   "MIC12": "https://drive.google.com/file/d/10_8DuDpQuLzjAoSj3cCZ-RkZLJKgdOzQ/view",
-  "POTE01": "https://drive.google.com/file/d/11ZdSnbJLSaD2fmvqYz70lByhcx4uF7Qf/view"
+  "POTE01": "https://drive.google.com/file/d/11ZdSnbJLSaD2fmvqYz70lByhcx4uF7Qf/view",
+  "MEV_AD002_ARICEPT": "https://drive.google.com/file/d/1VB85SkaIcvaB_dH-lbUsytKdqftPgXUL/view",
+  "MEV_AD002_PREVAGEN": "https://drive.google.com/file/d/1_tYn2YcbxnZCosDEKs_06_j-Y14uQjEO/view",
+  "MEV_AD002_NAMENDA": "https://drive.google.com/file/d/1ak0-6GBh1O8f7cG_mR1EQ36qntSKDXnp/view"
  },
  "hooks": {
   "H1": [
@@ -57,8 +60,8 @@
     "de": 8.3,
     "ate": 10.9,
     "fala": "Watch what happens to the memory-blocking parasites",
-    "visual": "MIC04 (ponteiro preto apontando a colônia, igual ao ponteiro do validado em 'stays right where it is')",
-    "take": "MIC04"
+    "visual": "MIC01 (take brifado para o hook 2), punch-in leve na colônia",
+    "take": "MIC01"
    },
    {
     "de": 10.9,
@@ -97,8 +100,8 @@
    "de": 21.26,
    "ate": 24.02,
    "fala": "the fog lifts a bit, but the layer stays right where it is,",
-   "visual": "MIC04 com TK 083 (névoa) por cima em modo tela, 40% → 0% no primeiro 1 s; o ponteiro do MIC04 entra em 'layer stays'",
-   "take": "MIC04 + TK 083"
+   "visual": "MIC04 puro (take brifado), sem overlay; ponteiro entra em \"layer stays\"",
+   "take": "MIC04"
   },
   {
    "de": 24.02,
@@ -111,22 +114,22 @@
    "de": 28.9,
    "ate": 30.64,
    "fala": "Now watch what happens when that same layer",
-   "visual": "MIC01 (colônia intacta), punch-in leve",
-   "take": "MIC01"
+   "visual": "MIC06 desde \"Now watch\" (brifado), segue até o fim de \"in about 15 seconds\"; cronômetro 0:15 em \"15 seconds\"",
+   "take": "MIC06"
   },
   {
    "de": 30.64,
    "ate": 33.22,
    "fala": "meets a compound that doesn't go through your stomach.",
-   "visual": "MIC06 do clipe 2,0 s: o vapor entra em 'meets a compound'",
-   "take": "MIC06"
+   "visual": "continua o MIC06; sem insert de nariz (não brifado)",
+   "take": "MIC06 (continua)"
   },
   {
    "de": 33.22,
    "ate": 36.24,
    "fala": "It goes in through the nose, in about 15 seconds.",
-   "visual": "REAL: close de pessoa 55+ inspirando perto do nariz de um pote azul aberto (MINERAR, marca borrada). Cronômetro '0:15' no canto em '15 seconds'. Fallback: TK 091 (endoscopia nasal)",
-   "take": "MINERAR M01"
+   "visual": "continua o MIC06; sem insert de nariz (não brifado)",
+   "take": "MIC06 (continua)"
   },
   {
    "de": 36.24,
@@ -216,8 +219,8 @@
    "de": 65.14,
    "ate": 66.28,
    "fala": "Memory pills.",
-   "visual": "REAL: frascos/caixas de remédio de memória (Aricept, Prevagen, Namenda, como pede o briefing) ou comprimidos na colher como no validado (M08)",
-   "take": "MINERAR M08"
+   "visual": "3 takes reais dos remédios do briefing, ~0,4 s cada, cortes secos: ARICEPT (caixa abrindo) → PREVAGEN → NAMENDA; depois o MIC02 como já está",
+   "take": "MEV_AD002_ARICEPT + PREVAGEN + NAMENDA"
   },
   {
    "de": 66.28,
@@ -272,8 +275,8 @@
    "de": 84.82,
    "ate": 86.32,
    "fala": "Nothing comes close.",
-   "visual": "3 flashes de 0,5 s: remédio (M08) → ginkgo (M09) → ômega 3 (M10)",
-   "take": "M08/M09/M10"
+   "visual": "3 flashes de 0,5 s: remédio (MEV_AD002_NAMENDA ou ARICEPT, trecho diferente do usado em Memory pills) → ginkgo (M09) → ômega 3 (M10)",
+   "take": "MEV_AD002_ARICEPT / MIC11 / MIC12 + M09/M10"
   },
   {
    "de": 86.32,
