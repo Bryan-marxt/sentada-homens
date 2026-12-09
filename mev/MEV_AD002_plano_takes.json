@@ -275,8 +275,8 @@
    "de": 84.82,
    "ate": 86.32,
    "fala": "Nothing comes close.",
-   "visual": "3 flashes de 0,5 s: remédio (MEV_AD002_NAMENDA ou ARICEPT, trecho diferente do usado em Memory pills) → ginkgo (M09) → ômega 3 (M10)",
-   "take": "MEV_AD002_ARICEPT / MIC11 / MIC12 + M09/M10"
+   "visual": "3 flashes de 0,5 s: remédio (MEV_AD002_NAMENDA, comprimidos na mão) → ginkgo (M09) → ômega 3 (M10)",
+   "take": "MEV_AD002_NAMENDA / M09 / M10"
   },
   {
    "de": 86.32,
