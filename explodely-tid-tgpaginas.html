@@ -1,0 +1,128 @@
+<!--
+  TG — repasse do rastreio para o link de afiliado da Explodely
+  Cole no <head> da página (TG Páginas → código personalizado / scripts do cabeçalho).
+
+  O que faz:
+  1. Lê da URL da página o que o anúncio mandou: tid, affp1, affp2.
+     Se o anúncio vier só com UTMs, usa utm_content → tid, utm_campaign → affp1,
+     utm_medium → affp2 (assim funciona com os parâmetros padrão da TG também).
+  2. Guarda por 30 dias (se a pessoa navegar entre páginas/quiz, não perde).
+  3. Coloca tid/affp1/affp2 em todo link da Explodely da página, inclusive
+     botões criados depois (quiz, popup) e no clique.
+
+  Parâmetros de URL no anúncio (Meta):
+    tid={{ad.name}}&affp1={{campaign.name}}&affp2={{adset.name}}
+  (ou deixe os UTMs padrão: utm_content={{ad.name}}|{{ad.id}} etc.)
+
+  Link de afiliado em botão que não é <a href>: use
+    onclick="tgExplodelyIr('https://SEU-LINK-DE-AFILIADO')"
+  ou ponha data-explodely no elemento <a> que tiver outro domínio (encurtador).
+-->
+<script>
+(function () {
+  var CHAVE = 'tg_explodely_rastreio';
+  var VALIDADE_MS = 30 * 24 * 60 * 60 * 1000;
+  // Domínios tratados como link de afiliado da Explodely (acrescente o seu encurtador, se usar)
+  var DOMINIOS = ['explodely.com', 'explodely.net'];
+  var CAMPOS = ['tid', 'affp1', 'affp2'];
+  var RESERVA = { tid: 'utm_content', affp1: 'utm_campaign', affp2: 'utm_medium' };
+
+  function vazio(v) {
+    if (v === null || v === undefined) return true;
+    v = String(v).trim();
+    // ignora placeholder não substituído: {{ad.name}}, [tid], %7B%7B...
+    return !v || /^\{\{.*\}\}$/.test(v) || /^\[[a-z0-9_]+\]$/i.test(v) || /%7B%7B/i.test(v);
+  }
+
+  function lerDaUrl() {
+    var p = new URLSearchParams(window.location.search);
+    var out = {};
+    CAMPOS.forEach(function (c) {
+      var v = p.get(c);
+      if (vazio(v)) v = p.get(RESERVA[c]);
+      if (!vazio(v)) out[c] = String(v).trim();
+    });
+    return out;
+  }
+
+  function lerGuardado() {
+    try {
+      var s = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+      if (s && s.t && Date.now() - s.t < VALIDADE_MS) return s.d || {};
+    } catch (e) {}
+    return {};
+  }
+
+  function guardar(d) {
+    try { localStorage.setItem(CHAVE, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+  }
+
+  // URL nova tem prioridade (clique novo = anúncio novo); senão, o que estava guardado
+  var daUrl = lerDaUrl();
+  var dados = Object.keys(daUrl).length ? daUrl : lerGuardado();
+  if (Object.keys(daUrl).length) guardar(daUrl);
+
+  function ehExplodely(url, el) {
+    if (el && el.hasAttribute && el.hasAttribute('data-explodely')) return true;
+    try {
+      var h = new URL(url, window.location.href).hostname.toLowerCase();
+      return DOMINIOS.some(function (d) { return h === d || h.slice(-(d.length + 1)) === '.' + d; });
+    } catch (e) { return false; }
+  }
+
+  function comRastreio(url) {
+    if (!Object.keys(dados).length) return url;
+    try {
+      var u = new URL(url, window.location.href);
+      CAMPOS.forEach(function (c) {
+        if (dados[c] && vazio(u.searchParams.get(c))) u.searchParams.set(c, dados[c]);
+      });
+      return u.toString();
+    } catch (e) { return url; }
+  }
+
+  function ajustarLinks(raiz) {
+    var links = (raiz || document).querySelectorAll ? (raiz || document).querySelectorAll('a[href]') : [];
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var href = a.getAttribute('href');
+      if (href && ehExplodely(href, a)) {
+        var novo = comRastreio(href);
+        if (novo !== href) a.setAttribute('href', novo);
+      }
+    }
+  }
+
+  // Para botões que não são <a>: onclick="tgExplodelyIr('https://...')"
+  window.tgExplodelyIr = function (url, novaAba) {
+    var destino = comRastreio(url);
+    if (novaAba) window.open(destino, '_blank'); else window.location.href = destino;
+  };
+  window.tgExplodelyLink = comRastreio;
+
+  // No clique, garante mesmo que o link tenha mudado depois
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (a && ehExplodely(a.getAttribute('href'), a)) {
+      a.setAttribute('href', comRastreio(a.getAttribute('href')));
+    }
+  }, true);
+
+  function iniciar() {
+    ajustarLinks(document);
+    if (window.MutationObserver) {
+      new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          if (m.type === 'attributes' && m.target.tagName === 'A') ajustarLinks(m.target.parentNode || document);
+          m.addedNodes && m.addedNodes.forEach(function (n) {
+            if (n.nodeType === 1) { if (n.tagName === 'A') ajustarLinks(n.parentNode || document); else ajustarLinks(n); }
+          });
+        });
+      }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+  else iniciar();
+})();
+</script>
