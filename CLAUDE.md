@@ -131,13 +131,18 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
 
-## Avatar de IA já nasce falando, inclusive na prévia (Igor, 10/12)
-"O cowboy foi feito por IA, quando é feito por IA, tem que já fazer mexendo a boca" (CHR AD002 saiu com o avatar mudo).
+## Avatar de IA já nasce falando; DreamFace só depois da prévia aprovada (Igor, 10/12)
+"Quando é avatar de IA, já pode pedir pra gerar com ele falando a copy… depois faz o DreamFace com a voz gerada no
+ElevenLabs porque fica muito melhor… o DreamFace é depois da aprovação da prévia… a prévia é com a voz gerada na geração."
+(CHR AD002 saiu com o avatar mudo.)
 
-- Avatar gerado por IA nunca é clipe calado ou de boca fechada para sincronizar depois. O vídeo dele sai já falando:
-  imagem do avatar + áudio da voz → InfiniteTalk / MiniMax AS na Vast, em pedaços de até ~10 s; DreamFace se a Vast não der.
-- Vale na prévia: prévia com avatar de IA mudo não é entregue. Fila da Vast cheia não autoriza pular (use a outra GPU ou o
-  DreamFace). A exceção "lip sync só na fase final" vale só para vídeo real gravado.
+- Avatar gerado por IA nunca é clipe calado ou de boca fechada. Dois passos:
+  1. **Prévia:** o vídeo do avatar é gerado já falando a copy, com a boca mexendo e a voz que a própria geração faz (Veo 3
+     com a fala literal do trecho, ou o modelo de vídeo falado da Vast), em pedaços de até ~8–10 s. Sem DreamFace.
+  2. **Depois que o Igor aprova a prévia:** DreamFace com a voz do ElevenLabs por cima desse vídeo que já fala (a boca
+     já mexendo deixa o DreamFace perfeito); depois render na Lambda.
+- Prévia com avatar de IA mudo não é entregue. Fila da Vast cheia não autoriza pular (outra GPU, Veo, ou esperar). A
+  exceção "lip sync só na fase final" da regra 28 vale só para vídeo real gravado.
 - Gravado como regra 28-A em `app_config.render_maquina_prompt` (backup `backup_10_12c:render_maquina_prompt`).
 - Vast com 2 GPUs: `vast_wangp_ui`/`vast_wangp_mcp` (GPU 1) e `vast_wangp_ui_2`/`vast_wangp_mcp_2` (GPU 2); mande para a de
   fila livre.
