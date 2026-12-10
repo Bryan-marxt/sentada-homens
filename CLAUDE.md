@@ -131,6 +131,17 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
 
+## Avatar de IA já nasce falando, inclusive na prévia (Igor, 10/12)
+"O cowboy foi feito por IA, quando é feito por IA, tem que já fazer mexendo a boca" (CHR AD002 saiu com o avatar mudo).
+
+- Avatar gerado por IA nunca é clipe calado ou de boca fechada para sincronizar depois. O vídeo dele sai já falando:
+  imagem do avatar + áudio da voz → InfiniteTalk / MiniMax AS na Vast, em pedaços de até ~10 s; DreamFace se a Vast não der.
+- Vale na prévia: prévia com avatar de IA mudo não é entregue. Fila da Vast cheia não autoriza pular (use a outra GPU ou o
+  DreamFace). A exceção "lip sync só na fase final" vale só para vídeo real gravado.
+- Gravado como regra 28-A em `app_config.render_maquina_prompt` (backup `backup_10_12c:render_maquina_prompt`).
+- Vast com 2 GPUs: `vast_wangp_ui`/`vast_wangp_mcp` (GPU 1) e `vast_wangp_ui_2`/`vast_wangp_mcp_2` (GPU 2); mande para a de
+  fila livre.
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
