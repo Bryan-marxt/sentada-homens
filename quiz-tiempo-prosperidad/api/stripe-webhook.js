@@ -1,0 +1,73 @@
+// Repassador Stripe -> TG Tracker.
+// Recebe o webhook do Stripe, confere a assinatura e encaminha ao TG Tracker
+// SOMENTE as vendas pagas dos 4 links desta oferta, com UTMs e nome do produto.
+// Segredos em variáveis de ambiente da Vercel: STRIPE_WEBHOOK_SECRET e TG_WEBHOOK_URL.
+const crypto = require('crypto');
+
+const LINKS = {
+  plink_1UoBLaDgzml0WK15kBEkaWvn: { valor: 7, nome: 'Guion Divino US$7' },
+  plink_1UoBLbDgzml0WK15CqpItVTC: { valor: 17, nome: 'Guion Divino US$17' },
+  plink_1UoBLcDgzml0WK15ryd4E3CT: { valor: 27, nome: 'Guion Divino US$27' },
+  plink_1UoBLcDgzml0WK15PnXxWLtM: { valor: 47, nome: 'Guion Divino US$47' },
+};
+const UTM_KEYS = { s: 'utm_source', m: 'utm_medium', c: 'utm_campaign', n: 'utm_content', t: 'utm_term' };
+
+async function rawBody(req) {
+  const chunks = [];
+  for await (const ch of req) chunks.push(typeof ch === 'string' ? Buffer.from(ch) : ch);
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+function assinaturaOk(raw, header, secret) {
+  if (!header || !secret) return false;
+  const t = Number(header.split(',').find(p => p.startsWith('t='))?.slice(2));
+  const v1s = header.split(',').filter(p => p.startsWith('v1=')).map(p => p.slice(3));
+  if (!t || !v1s.length) return false;
+  if (Math.abs(Date.now() / 1000 - t) > 600) return false;
+  const esperado = crypto.createHmac('sha256', secret).update(`${t}.${raw}`).digest('hex');
+  return v1s.some(v => v.length === esperado.length && crypto.timingSafeEqual(Buffer.from(v), Buffer.from(esperado)));
+}
+
+// client_reference_id = base64url de {s,m,c,n,t} gravado pelo site no clique da oferta
+function utmsDoReference(ref) {
+  if (!ref) return {};
+  try {
+    const j = JSON.parse(Buffer.from(String(ref).replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8'));
+    const out = {};
+    for (const [k, campo] of Object.entries(UTM_KEYS)) if (j[k]) out[campo] = String(j[k]);
+    return out;
+  } catch (e) { return {}; }
+}
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
+  const raw = await rawBody(req);
+  if (!assinaturaOk(raw, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET)) {
+    return res.status(400).json({ error: 'assinatura' });
+  }
+  let ev;
+  try { ev = JSON.parse(raw); } catch (e) { return res.status(400).json({ error: 'json' }); }
+  const s = ev && ev.data && ev.data.object;
+  if (ev.type !== 'checkout.session.completed' || !s) return res.status(200).json({ ignorado: 'tipo', tipo: ev.type });
+  const link = LINKS[s.payment_link];
+  if (!link) return res.status(200).json({ ignorado: 'outro_link' });
+  if (s.payment_status !== 'paid') return res.status(200).json({ ignorado: 'nao_pago', status: s.payment_status });
+
+  const utms = utmsDoReference(s.client_reference_id);
+  const corpo = JSON.parse(raw);
+  corpo.data.object.metadata = Object.assign({}, s.metadata || {}, utms, { product_name: link.nome, oferta: `US$${link.valor}` });
+
+  if (req.query && req.query.dry === '1') return res.status(200).json({ dry_run: true, encaminharia: corpo.data.object.metadata });
+
+  const destino = process.env.TG_WEBHOOK_URL;
+  if (!destino) return res.status(500).json({ error: 'destino' });
+  try {
+    const r = await fetch(destino, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
+    const txt = await r.text();
+    // Erro no TG Tracker devolve 502 para o Stripe tentar de novo mais tarde.
+    if (!r.ok) return res.status(502).json({ error: 'tg', status: r.status, resposta: txt.slice(0, 300) });
+    return res.status(200).json({ encaminhado: true, link: link.nome });
+  } catch (e) {
+    return res.status(502).json({ error: 'tg_rede' });
+  }
+};
