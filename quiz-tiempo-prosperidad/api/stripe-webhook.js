@@ -42,7 +42,11 @@ function utmsDoReference(ref) {
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   const raw = await rawBody(req);
-  if (!assinaturaOk(raw, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET)) {
+  // Aceita a assinatura do Stripe (STRIPE_WEBHOOK_SECRET) ou a chave secreta no endereço (?k=RELAY_KEY).
+  const k = String((req.query && req.query.k) || '');
+  const chave = process.env.RELAY_KEY || '';
+  const chaveOk = !!chave && k.length === chave.length && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(chave));
+  if (!chaveOk && !assinaturaOk(raw, req.headers['stripe-signature'], process.env.STRIPE_WEBHOOK_SECRET)) {
     return res.status(400).json({ error: 'assinatura' });
   }
   let ev;
