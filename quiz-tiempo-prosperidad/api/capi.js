@@ -1,7 +1,7 @@
 // API de Conversões do Meta: recebe o evento do navegador e repassa ao Meta com IP e user agent.
 // O token fica na variável de ambiente FB_CAPI_TOKEN da Vercel (nunca no código).
 const PIXEL_ID = '1151600007582237';
-const PERMITIDOS = new Set(['PageView', 'ViewContent', 'InitiateCheckout']);
+const PERMITIDOS = new Set(['PageView', 'ViewContent', 'InitiateCheckout', 'Purchase']);
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
