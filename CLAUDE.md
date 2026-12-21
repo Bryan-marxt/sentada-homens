@@ -146,7 +146,8 @@ ElevenLabs + HeyGen, via navegador pra não gastar."
   refaz só eles. Higgsfield e HeyGen já estão logados no Chrome da máquina (Igor, 21/12).
 - Gravado na regra 34 de `app_config.render_maquina_prompt`, nos gatilhos `maquina_tarefa_espelha_edicao` e
   `lab_edicao_decisao_maquina` (backups `backup_21_12_avatares:*`) e em `ofertas_time_eventos` (criativos, edicao, takes).
-  Falta levar para a skill criativos-sda (references/processo-terminal.md).
+  Falta levar para a skill criativos-sda (references/processo-terminal.md). No quadro, o card dos avatares fica em
+  Gerando prévia / Prévia para aprovar: `previa.fase_em_curso` = plano e `previa.subfase` = avatares (nunca Renderizando).
 - Isso libera o Higgsfield (só Nano Banana pelo site) e troca o Veo falando + DreamFace (regra 28-A) nesses anúncios.
 
 ## Onde cada coisa roda (Igor, 01/12)
