@@ -10,6 +10,7 @@ const LINKS = {
   plink_1UoBLcDgzml0WK15ryd4E3CT: { valor: 27, nome: 'Guion Divino US$27' },
   plink_1UoBLcDgzml0WK15PnXxWLtM: { valor: 47, nome: 'Guion Divino US$47' },
 };
+const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxZndxdnVmaHJ2Zml0c292ZnF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3MDkyMzcsImV4cCI6MjExMDI4NTIzN30.PjbkOj0soaqx6zj9tqvf0uTarwKIcrFH1x95LdKgOgg'; // chave pública
 const UTM_KEYS = { s: 'utm_source', m: 'utm_medium', c: 'utm_campaign', n: 'utm_content', t: 'utm_term' };
 
 async function rawBody(req) {
@@ -57,6 +58,20 @@ module.exports = async (req, res) => {
   if (!link) return res.status(200).json({ ignorado: 'outro_link' });
   if (s.payment_status !== 'paid') return res.status(200).json({ ignorado: 'nao_pago', status: s.payment_status });
 
+  // Libera o acesso ao entregável: grava o e-mail do comprador (antes de qualquer outra coisa)
+  let acesso = 'sem_email';
+  const emailComprador = (s.customer_details && s.customer_details.email) || s.customer_email || '';
+  if (emailComprador && !(req.query && req.query.dry === '1')) {
+    try {
+      const rr = await fetch('https://gqfwqvufhrvfitsovfqx.supabase.co/rest/v1/rpc/prosp_registrar_compra', {
+        method: 'POST',
+        headers: { apikey: ANON, Authorization: `Bearer ${ANON}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ p_chave: process.env.PROSP_CHAVE_COMPRA || '', p_email: emailComprador, p_origem: link.nome, p_valor: link.valor, p_sessao: s.id }),
+      });
+      acesso = rr.ok ? 'liberado' : `erro_${rr.status}`;
+      if (!rr.ok) return res.status(502).json({ error: 'acesso', status: rr.status }); // Stripe tenta de novo
+    } catch (e) { return res.status(502).json({ error: 'acesso_rede' }); }
+  }
   const utms = utmsDoReference(s.client_reference_id);
   const corpo = JSON.parse(raw);
   corpo.data.object.metadata = Object.assign({}, s.metadata || {}, utms, { product_name: link.nome, oferta: `US$${link.valor}` });
@@ -70,7 +85,7 @@ module.exports = async (req, res) => {
     const txt = await r.text();
     // Erro no TG Tracker devolve 502 para o Stripe tentar de novo mais tarde.
     if (!r.ok) return res.status(502).json({ error: 'tg', status: r.status, resposta: txt.slice(0, 300) });
-    return res.status(200).json({ encaminhado: true, link: link.nome });
+    return res.status(200).json({ encaminhado: true, link: link.nome, acesso });
   } catch (e) {
     return res.status(502).json({ error: 'tg_rede' });
   }
