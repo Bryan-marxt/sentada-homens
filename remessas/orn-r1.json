@@ -1,0 +1,376 @@
+{
+ "produto": "ORN",
+ "remessa": "R1",
+ "idioma": "ES",
+ "regras": [
+  "O anúncio leva ao teste dos portais (quiz). Preço e semente (US$ 7/17/27) só na VSL, nunca no anúncio.",
+  "Não prometer valor, prazo de dinheiro nem 'dinheiro garantido'. Falar de caminho, portal e semente.",
+  "Nunca escrever nem dizer 'Jesús IA', 'diezmo' ou 'dar para recibir' (objeções de 692, 1.400 e 4.500 curtidas).",
+  "Coisa real é real: caderno, contas, geladeira, terço, bíblia, celular aparecem em take filmado ou minerado.",
+  "IA (Veo 3 / Nano Banana Pro, Lower priority) só para a figura de Jesus no céu e as personas de UGC encenado; sempre sem texto na tela.",
+  "Legenda só na montagem, posição fixa; voz em ElevenLabs espanhol latino neutro.",
+  "Menores: sem rosto de criança (mostrar sapatinhos, mochila, mãos)."
+ ],
+ "anuncios": [
+  {
+   "anuncio": "AD001",
+   "angulo": "não é falta de fé",
+   "formato": "Jesus no céu",
+   "referencia": "ORN VAL01",
+   "avatar": "Jesus de IA, túnica branca, voz masculina calma e firme (ElevenLabs ES)",
+   "cenario": "Céu com mar de nuvens e sol; abertura em plano aberto, depois close fixo",
+   "instrucoes_gerais": "REFERÊNCIA: ORN VAL01 (Jesus inteiro com chuva de notas e pombas, 1 corte para close, legenda palavra a palavra amarela com zoom).\nDURAÇÃO: 55 a 65 s.\nATENÇÃO: não chamar de Jesús IA; o único insert real é o das mãos plantando a semente.",
+   "partes": [
+    {
+     "parte": "H1",
+     "texto": "Si rezas, pides y lloras en la madrugada desde hace años y tu dinero sigue exactamente igual, mira esto antes de seguir pidiendo.",
+     "edicao": "Jesus de corpo inteiro sobre as nuvens, braços abrindo\nChuva de notas e moedas, pombas passando"
+    },
+    {
+     "parte": "H2",
+     "texto": "¿Cuántas noches más vas a rezar por la misma deuda? Escucha esto antes de cerrar los ojos hoy.",
+     "edicao": "Mesmo plano aberto, Jesus olhando para a câmera\nPombas pousando"
+    },
+    {
+     "parte": "H3",
+     "texto": "Rezas todos los días y las cuentas siguen llegando. No es que Dios no te escuche.",
+     "edicao": "Mesmo plano aberto\nLuz do sol atrás de Jesus"
+    },
+    {
+     "parte": "BODY",
+     "texto": "No es que Dios te haya olvidado. Y tampoco te falta fe. Tu fe es grande: se nota en cada amén que dijiste con el corazón apretado. Lo que nadie te explicó es esto: pediste la cosecha, pero nunca plantaste la semilla que confirma tu pedido. Hay una diferencia enorme entre suplicar de rodillas cada noche y sembrar con propósito. El campesino no le ruega a la tierra. Siembra, y espera con fe. Por eso preparé un test corto, de un minuto, que muestra cuál de tus portales de prosperidad está bloqueado hoy: el del dinero, el de la casa, el del trabajo o el de la familia. Y cuál es tu siguiente paso de fe para abrirlo.",
+     "edicao": "Em \"No es que Dios te haya olvidado\": corte para close de Jesus, peito para cima, até o fim\n\nEm \"El campesino no le ruega a la tierra\": 2 s de mãos reais plantando semente na terra (minerado), volta ao close\n\nEm \"el del dinero, el de la casa, el del trabajo o el de la familia\": cada palavra-chave pula na legenda"
+    },
+    {
+     "parte": "CTA",
+     "texto": "Toca el botón de abajo ahora y haz el test. Descubre qué portal está cerrado en tu vida antes de rezar otra vez esta noche.",
+     "edicao": "Close de Jesus apontando para baixo\n\nFaixa \"TOCA EL BOTÓN\" + seta para o botão até o fim"
+    }
+   ]
+  },
+  {
+   "anuncio": "AD002",
+   "angulo": "o prazo da dívida chegou",
+   "formato": "Jesus no céu",
+   "referencia": "ORN VAL03",
+   "avatar": "Jesus de IA, voz masculina firme, tom de anúncio (\"presta mucha atención\")",
+   "cenario": "Céu com nuvens e sol; inserts reais de contas na mesa e celular",
+   "instrucoes_gerais": "REFERÊNCIA: ORN VAL03 (pergunta + resposta no gancho, 1 corte para close, legenda 2 a 3 palavras branca com palavra-chave em caixa roxa).\nDURAÇÃO: 60 a 70 s.\nATENÇÃO: não prometer valor nem prazo de dinheiro; contas e celular são reais.",
+   "partes": [
+    {
+     "parte": "H1",
+     "texto": "¿El plazo ya llegó y no tienes cómo pagar? Antes de rezar otra vez esta noche, mira esto.",
+     "edicao": "Jesus de corpo inteiro nas nuvens, chuva de notas\nNo \"no tienes cómo pagar\": 1 s de conta real com carimbo VENCIDO na mesa"
+    },
+    {
+     "parte": "H2",
+     "texto": "¿Le pediste a Dios una salida porque la deuda vence esta semana? Escucha con atención.",
+     "edicao": "Plano aberto de Jesus\nNo \"vence esta semana\": 1 s de calendário real com data circulada"
+    },
+    {
+     "parte": "H3",
+     "texto": "Si el aviso de cobro llegó otra vez y no sabes de dónde va a salir, este mensaje es para ti.",
+     "edicao": "Mãos reais abrindo envelope de cobrança na mesa da cozinha\nCorte para Jesus nas nuvens"
+    },
+    {
+     "parte": "BODY",
+     "texto": "Presta mucha atención. Basta de esconderte cada vez que suena el teléfono. Basta de hacer cuentas en la madrugada para ver si alcanza para la luz, el agua y la comida. Tú no le pides lujos a Dios. Le pides tranquilidad. Y Él escucha eso. Pero mira lo que pasa: el sacrificio sin dirección solo trae más cansancio. Trabajas más, rezas más, y el mes siguiente es igual. Salir de las deudas no exige más sufrimiento. Exige que des el paso que faltaba: plantar la semilla que confirma tu pedido. Preparé una prueba sagrada de un minuto que revela cuál portal de prosperidad está trabado en tu vida y cómo empezar a abrirlo hoy.",
+     "edicao": "Em \"Presta mucha atención\": corte para close de Jesus\n\nEm \"suena el teléfono\": 1,5 s de celular real vibrando na mesa, tela sem nome legível\n\nEm \"la luz, el agua y la comida\": mãos reais contando moedas ao lado das contas\n\nEm \"Trabajas más, rezas más\": volta ao close até o fim"
+    },
+    {
+     "parte": "CTA",
+     "texto": "Toca el botón de abajo, haz la prueba y descubre tu portal de prosperidad. Que el plazo de hoy no sea el final de tu historia.",
+     "edicao": "Close de Jesus\n\nFaixa \"TOCA EL BOTÓN\" + seta até o fim"
+    }
+   ]
+  },
+  {
+   "anuncio": "AD003",
+   "angulo": "justo hoje esta mensagem",
+   "formato": "Jesus no céu",
+   "referencia": "ORN VAL02",
+   "avatar": "Jesus de IA, voz masculina pausada, fala como quem traz um recado (\"escúchame bien\")",
+   "cenario": "Céu com mar de nuvens e sol, pombas; take único de close depois do gancho",
+   "instrucoes_gerais": "REFERÊNCIA: ORN VAL02 (gancho de sinal, 1 corte em ~5 s, close fixo, legenda 2 a 3 palavras branca com palavra-chave em caixa vermelha).\nDURAÇÃO: 60 a 75 s.\nATENÇÃO: mensagem, não milagre da tela; sem inserts, igual ao validado.",
+   "partes": [
+    {
+     "parte": "H1",
+     "texto": "No pases este video. Justo hoy, cuando sentías que le habías fallado a Dios, este mensaje llegó a tu pantalla.",
+     "edicao": "Jesus de corpo inteiro nas nuvens, pombas pousando nos braços"
+    },
+    {
+     "parte": "H2",
+     "texto": "No es casualidad que estés viendo esto hoy. Quédate un minuto.",
+     "edicao": "Mesmo plano, Jesus estende a mão para a câmera"
+    },
+    {
+     "parte": "H3",
+     "texto": "Si anoche le dijiste a Dios \"ya no puedo más\", esto es para ti.",
+     "edicao": "Mesmo plano, Jesus inclina a cabeça e sorri"
+    },
+    {
+     "parte": "BODY",
+     "texto": "Escúchame bien. Lo que pediste en silencio fue escuchado. Cada lágrima escondida en el baño para que tus hijos no te vieran. Cada \"Señor, te lo suplico\" antes de dormir. Nada de eso se perdió. Tú sientes que te alejaste, que fallaste, que ya no mereces. Pero la puerta nunca se cerró de este lado. De este lado ya hay una llave puesta. Lo único que falta es tu paso: un acto de fe que confirme lo que pediste. Por eso este mensaje llegó hoy. Hay dos caminos ahora. Si cierras este video, todo sigue igual mañana. Si das el paso, empiezas a ver qué portal de tu vida está listo para abrirse.",
+     "edicao": "Em \"Escúchame bien\": corte para close de Jesus, take único até o fim\n\nPalavras-chave em caixa vermelha: ESCUCHADO, LLAVE, TU PASO, DOS CAMINOS"
+    },
+    {
+     "parte": "CTA",
+     "texto": "Toca el botón de abajo y haz la prueba sagrada. En un minuto descubres el mensaje que fue preparado para ti.",
+     "edicao": "Close de Jesus\n\nFaixa \"TOCA EL BOTÓN\" + seta até o fim"
+    }
+   ]
+  },
+  {
+   "anuncio": "AD004",
+   "angulo": "Natal sozinho com contas",
+   "formato": "Jesus no céu",
+   "referencia": "ORN VAL02",
+   "avatar": "Jesus de IA, voz masculina acolhedora",
+   "cenario": "Céu com nuvens ao entardecer; inserts reais de mesa de Natal simples e luzinhas",
+   "instrucoes_gerais": "REFERÊNCIA: ORN VAL02 (gancho de sinal, close fixo, legenda branca com palavra-chave em caixa vermelha).\nDURAÇÃO: 55 a 65 s.\nATENÇÃO: sazonal, subir até 24/12; depois de 26/12 trocar os ganchos para Año Nuevo (H3 já serve).",
+   "partes": [
+    {
+     "parte": "H1",
+     "texto": "Si esta Navidad la pasas solo y con las cuentas encima, este mensaje es para ti.",
+     "edicao": "1,5 s real: mesa simples com um prato só e luzinhas de Natal piscando\nCorte para Jesus de corpo inteiro nas nuvens"
+    },
+    {
+     "parte": "H2",
+     "texto": "Mientras todos celebran, tú haces cuentas para ver si alcanza. Escúchame un minuto.",
+     "edicao": "1,5 s real: mãos com calculadora e contas ao lado de um pinheirinho\nCorte para Jesus nas nuvens"
+    },
+    {
+     "parte": "H3",
+     "texto": "No pases este video. Antes de que termine el año, tienes que escuchar esto.",
+     "edicao": "Jesus de corpo inteiro nas nuvens ao entardecer"
+    },
+    {
+     "parte": "BODY",
+     "texto": "Sé que este año pesó. Sé que vas a sonreír en la mesa para que nadie note la preocupación. Y que en la noche vas a volver a pedir lo mismo: \"Señor, que el próximo año sea diferente\". Escúchame bien: no estás solo. Tu pedido fue escuchado. Pero un año nuevo no cambia solo porque cambia el calendario. Cambia cuando das el paso de fe que faltaba. Muchas personas pasan el año entero pidiendo la cosecha sin plantar la semilla. Esta semana es el momento de sembrar, antes de que el año termine. Preparé una prueba sagrada que te muestra cuál portal de prosperidad necesitas abrir para el año que viene.",
+     "edicao": "Em \"Sé que este año pesó\": close de Jesus até o fim\n\nEm \"cambia el calendario\": 1 s real de calendário virando para janeiro\n\nPalavras-chave em caixa vermelha: NO ESTÁS SOLO, SEMBRAR, ESTA SEMANA"
+    },
+    {
+     "parte": "CTA",
+     "texto": "Toca el botón de abajo antes de que termine el año. Haz la prueba y descubre tu portal de prosperidad para el año nuevo.",
+     "edicao": "Close de Jesus\n\nFaixa \"TOCA EL BOTÓN\" + seta até o fim"
+    }
+   ]
+  },
+  {
+   "anuncio": "AD005",
+   "angulo": "dívida em caneta vermelha",
+   "formato": "mãos escrevendo",
+   "referencia": "ORN VAL01 (estrutura) + Spy conteúdo @daly.salermo",
+   "avatar": "Sem rosto; narradora mulher 40+, voz calma latina (ElevenLabs ES)",
+   "cenario": "Mesa de madeira da cozinha, luz de abajur à noite, caderno, caneta vermelha, bíblia ao lado",
+   "instrucoes_gerais": "REFERÊNCIA: ritual do comentário de 205 curtidas (\"cogí un cuaderno y un lapicero rojo\") com a estrutura do ORN VAL01.\nDURAÇÃO: 50 a 60 s.\nATENÇÃO: tudo filmado de verdade, nada de IA; números escritos genéricos e legíveis.",
+   "partes": [
+    {
+     "parte": "H1",
+     "texto": "Toma un cuaderno y escribe tu deuda con lapicero rojo. Lo que viene después nadie te lo enseñó.",
+     "edicao": "Close real: mão abre o caderno e começa a escrever em vermelho \"LUZ $850\""
+    },
+    {
+     "parte": "H2",
+     "texto": "Escribí todas mis deudas en un cuaderno, una por una, con lapicero rojo. Y le hablé a Dios así.",
+     "edicao": "Close real: página já cheia de dívidas em vermelho, mão passando o dedo linha a linha"
+    },
+    {
+     "parte": "H3",
+     "texto": "Si tienes una deuda que no te deja dormir, busca un papel y un lapicero rojo ahora.",
+     "edicao": "Close real: mão pega a caneta vermelha ao lado da bíblia"
+    },
+    {
+     "parte": "BODY",
+     "texto": "Escribe cada deuda. El nombre, el monto, la fecha. Sin vergüenza: Dios ya conoce cada número. Ahora pon la mano sobre la hoja y di: \"Señor, esto ya no lo cargo sola\". Mucha gente hace este ritual y se queda aquí. Escribe, llora, cierra el cuaderno… y al mes siguiente, las mismas cuentas. Porque falta una parte. Un pedido escrito todavía no es un pedido sellado. La semilla es lo que confirma lo que escribiste. Hay un test de un minuto que te muestra cuál portal está bloqueado detrás de esas deudas y cuál es tu siguiente paso.",
+     "edicao": "Em \"El nombre, el monto, la fecha\": mão escreve \"RENTA\", \"$3.200\", \"30/12\"\n\nEm \"pon la mano sobre la hoja\": mão aberta sobre a página\n\nEm \"cierra el cuaderno\": mão fecha o caderno devagar\n\nEm \"falta una parte\": close na página com espaço em branco no fim da lista"
+    },
+    {
+     "parte": "CTA",
+     "texto": "Antes de cerrar el cuaderno, toca el botón de abajo y haz el test. Descubre tu portal de prosperidad.",
+     "edicao": "Mão sublinha a lista em vermelho\n\nFaixa \"TOCA EL BOTÓN\" + seta até o fim"
+    }
+   ]
+  },
+  {
+   "anuncio": "AD006",
+   "angulo": "seis meses sem emprego",
+   "formato": "UGC testemunho",
+   "referencia": "ORN VAL03",
+   "avatar": "Persona de IA: mulher latina 40 anos, simples, selfie na cozinha (Veo 3), voz ElevenLabs ES feminina",
+   "cenario": "Cozinha simples de casa latina, luz de janela; inserts reais de currículos e celular",
+   "instrucoes_gerais": "REFERÊNCIA: estrutura do ORN VAL03 contada em 1ª pessoa como UGC.\nDURAÇÃO: 55 a 70 s.\nATENÇÃO: é história encenada, não depoimento de cliente; persona sem texto na tela; manter a frase \"no te digo que va a ser igual para ti\" (não cortar).",
+   "partes": [
+    {
+     "parte": "H1",
+     "texto": "Seis meses de puertas cerradas. Y un día, la llamada: \"el empleo es tuyo\".",
+     "edicao": "Persona em selfie na cozinha, olhos marejados, celular na outra mão"
+    },
+    {
+     "parte": "H2",
+     "texto": "Mandé más de cien hojas de vida en seis meses. Nadie me llamaba.",
+     "edicao": "1,5 s real: pilha de currículos impressos na mesa\nCorte para a persona em selfie"
+    },
+    {
+     "parte": "H3",
+     "texto": "Seis meses sin trabajo y mis hijos preguntando qué íbamos a comer.",
+     "edicao": "Persona em selfie, voz baixa, olhando para o lado"
+    },
+    {
+     "parte": "BODY",
+     "texto": "Yo rezaba todos los días. Hacía la cadena de oración por el santo empleo, decía amén en cada video. Y nada. Filas, entrevistas, \"nosotros te llamamos\". Llegaba a casa y fingía que todo estaba bien. Un día escuché algo que me dolió: \"tú pides la cosecha, pero nunca sembraste\". Y era verdad. Yo pedía y pedía, pero nunca había dado mi paso de fe. Hice un test corto que me mostró cuál portal estaba cerrado en mi vida. Ese mismo mes sembré mi semilla. Y semanas después sonó el teléfono. No te digo que va a ser igual para ti. Te digo que yo dejé de solo pedir.",
+     "edicao": "Em \"Filas, entrevistas\": 2 s reais de fila de emprego (minerado, sem rosto em close)\n\nEm \"fingía que todo estaba bien\": persona sorri forçado para a câmera\n\nEm \"sonó el teléfono\": 1,5 s real de celular tocando na mesa\n\nVolta para a persona até o CTA"
+    },
+    {
+     "parte": "CTA",
+     "texto": "Toca el botón de abajo y haz el test. Descubre qué portal te falta abrir.",
+     "edicao": "Persona aponta para baixo\n\nFaixa \"TOCA EL BOTÓN\" + seta até o fim"
+    }
+   ]
+  },
+  {
+   "anuncio": "AD007",
+   "angulo": "mãe sozinha com quatro filhos",
+   "formato": "UGC da mãe",
+   "referencia": "ORN VAL03",
+   "avatar": "Persona de IA: mãe latina 35 a 45 anos, cabeza de hogar (Veo 3), voz ElevenLabs ES feminina",
+   "cenario": "Casa simples à noite; inserts reais de geladeira quase vazia e sapatinhos de criança",
+   "instrucoes_gerais": "REFERÊNCIA: estrutura do ORN VAL03 (dor social, quebra de crença, causa nova) em UGC.\nDURAÇÃO: 55 a 65 s.\nATENÇÃO: geladeira e sapatos reais; nenhum rosto de criança.",
+   "partes": [
+    {
+     "parte": "H1",
+     "texto": "Cuatro hijos, dos meses sin empleo y una sola cosa que no dejé de hacer cada noche.",
+     "edicao": "1,5 s real: quatro pares de sapatinhos na porta\nCorte para a persona em selfie na sala"
+    },
+    {
+     "parte": "H2",
+     "texto": "Abrí la nevera y solo había agua y medio cartón de huevos. Mis hijos me miraban.",
+     "edicao": "Real: mão abre a geladeira quase vazia, luz da geladeira no escuro"
+    },
+    {
+     "parte": "H3",
+     "texto": "Soy madre sola de cuatro y llegué al día en que no sabía qué poner en la mesa.",
+     "edicao": "Persona em selfie sentada na mesa da cozinha vazia"
+    },
+    {
+     "parte": "BODY",
+     "texto": "Cada noche, cuando los niños dormían, me arrodillaba al lado de la cama y le pedía a Dios lo mismo: que no les faltara nada. Veía a otros salir adelante y me preguntaba qué estaba haciendo mal. Trabajaba en lo que salía, me sacrificaba, y seguía igual. Hasta que entendí que el sacrificio sin dirección solo trae más cansancio. No me faltaba fe. Me faltaba sembrar. Hice una prueba de un minuto que me mostró cuál portal de prosperidad estaba cerrado para mi familia. Hoy sé cuál es mi paso. Si tú también eres cabeza de hogar, no tienes que hacerlo sola.",
+     "edicao": "Em \"me arrodillaba al lado de la cama\": real, mãos juntas apoiadas num colchão\n\nEm \"Veía a otros salir adelante\": persona olha para o lado\n\nEm \"No me faltaba fe. Me faltaba sembrar\": 1,5 s real de mãos plantando semente num vaso\n\nVolta para a persona até o CTA"
+    },
+    {
+     "parte": "CTA",
+     "texto": "Toca el botón de abajo y haz la prueba. Descubre el portal que protege a tu familia.",
+     "edicao": "Persona aponta para baixo\n\nFaixa \"TOCA EL BOTÓN\" + seta até o fim"
+    }
+   ]
+  },
+  {
+   "anuncio": "AD008",
+   "angulo": "a oração da minha mãe",
+   "formato": "talking head",
+   "referencia": "ORN VAL01",
+   "avatar": "Persona de IA: mulher latina 50+, gentil, terço na mão (Veo 3), voz ElevenLabs ES feminina madura",
+   "cenario": "Sala com luz de janela, bíblia antiga e terço; inserts reais do papel da oração",
+   "instrucoes_gerais": "REFERÊNCIA: estrutura do ORN VAL01 (dor, quebra de culpa, causa nova, ponte) contada como herança de fé.\nDURAÇÃO: 55 a 65 s.\nATENÇÃO: papel, terço e bíblia reais; nada de \"manos vacías\" nem \"dar para recibir\".",
+   "partes": [
+    {
+     "parte": "H1",
+     "texto": "Mi madre me dio esta oración. Durante años la hice igual. Hasta que entendí lo que le faltaba.",
+     "edicao": "Real: mãos tiram um papel amarelado dobrado de dentro de uma bíblia antiga"
+    },
+    {
+     "parte": "H2",
+     "texto": "Esta oración la rezaba mi abuela, después mi madre y después yo. Y ninguna salió de la escasez.",
+     "edicao": "Real: terço antigo escorrendo entre os dedos\nCorte para a persona"
+    },
+    {
+     "parte": "H3",
+     "texto": "Tengo guardado el papelito con la oración que me dejó mi madre. Mira lo que descubrí.",
+     "edicao": "Real: mãos desdobram o papel com a oração escrita à mão"
+    },
+    {
+     "parte": "BODY",
+     "texto": "Mi madre la rezaba cada mañana con su rosario. Me la dio cuando me fui de casa: \"Hija, con esto nunca te va a faltar\". Yo la recé cuatro años, todos los días. Y siempre faltaba. Mi mamá también pasó la vida rezando y contando monedas. Un día entendí que la oración estaba bien. Lo que faltaba era el compromiso. Quien pide la cosecha, primero siembra. Mi madre nunca sembró, y yo tampoco. Hice un test corto que me dio mi propio guion de oración, con mi pedido y el paso que faltaba. Hoy sigo rezando la oración de mi madre. Pero ahora sé sembrar lo que pido.",
+     "edicao": "Em \"Mi madre la rezaba\": persona falando para a câmera\n\nEm \"contando monedas\": 1,5 s real de mãos idosas contando moedas\n\nEm \"Quien pide la cosecha, primero siembra\": 1,5 s real de mãos plantando semente\n\nVolta para a persona até o CTA"
+    },
+    {
+     "parte": "CTA",
+     "texto": "Toca el botón de abajo y recibe tu guion de oración personalizado. Toma un minuto.",
+     "edicao": "Persona segura o papel da oração e aponta para baixo\n\nFaixa \"TOCA EL BOTÓN\" + seta até o fim"
+    }
+   ]
+  },
+  {
+   "anuncio": "AD009",
+   "angulo": "sem pastor e sem dízimo",
+   "formato": "talking head",
+   "referencia": "ORN VAL03 (estrutura) + voz do público (ceticismo)",
+   "avatar": "Persona de IA: mulher latina 45 anos, roupa simples (Veo 3), voz ElevenLabs ES feminina",
+   "cenario": "Sala simples de casa, sem luxo e sem chuva de dinheiro; insert minerado de cesta de oferta passando",
+   "instrucoes_gerais": "REFERÊNCIA: estrutura do ORN VAL03 virada para a objeção de golpe de pastor (1.800 e 4.500 curtidas).\nDURAÇÃO: 50 a 60 s.\nATENÇÃO: público quente e remarketing; nenhum pastor nem igreja identificável; sem estética de luxo.",
+   "partes": [
+    {
+     "parte": "H1",
+     "texto": "Esto no es otro pastor pidiéndote dinero. Aquí no hay iglesia ni ofrenda en el altar. Tú decides.",
+     "edicao": "Persona em casa olhando direto para a câmera, braços cruzados"
+    },
+    {
+     "parte": "H2",
+     "texto": "A mí también me engañaron. Di la ofrenda y el pastor estrenó camioneta.",
+     "edicao": "1,5 s minerado: cesta de oferta passando entre bancos de igreja, sem rosto\nCorte para a persona"
+    },
+    {
+     "parte": "H3",
+     "texto": "Si ya te pidieron dinero en nombre de Dios, escucha esto antes de pasar el video.",
+     "edicao": "Persona em casa, balança a cabeça em negativa"
+    },
+    {
+     "parte": "BODY",
+     "texto": "Con la palabra de Dios no se juega. Yo sé lo que es dar lo poco que tienes y ver al pastor con reloj caro. Por eso me alejé. Pero no me alejé de Dios. Seguí rezando sola, en mi casa. Y aprendí algo que ningún pastor me explicó: la semilla no es para un hombre. Es tu acto de fe, tu compromiso con lo que pides. Nadie te obliga y nadie te mira. Tú decides si siembras. Es entre tú y Dios. Hay un test de un minuto, gratis, que te muestra cuál portal de prosperidad está cerrado en tu vida. Sin pastor, sin iglesia, sin obligación.",
+     "edicao": "Em \"Con la palabra de Dios no se juega\": persona séria, take fixo\n\nEm \"Seguí rezando sola, en mi casa\": 1,5 s real de mãos juntas com terço numa mesa de casa\n\nEm \"Sin pastor, sin iglesia, sin obligación\": cada termo entra na legenda em caixa\n\nVolta para a persona até o CTA"
+    },
+    {
+     "parte": "CTA",
+     "texto": "Toca el botón de abajo y haz el test. Es gratis y es entre tú y Dios.",
+     "edicao": "Persona aponta para baixo\n\nFaixa \"TOCA EL BOTÓN\" + seta até o fim"
+    }
+   ]
+  },
+  {
+   "anuncio": "AD010",
+   "angulo": "oração de 18 segundos",
+   "formato": "oração narrada",
+   "referencia": "Spy conteúdo @promesascristianas15 (7,4 mi views) + ORN VAL01 (ponte e CTA)",
+   "avatar": "Sem rosto; narradora mulher 40+, voz suave de oração (ElevenLabs ES)",
+   "cenario": "B-roll real: vela acendendo, mãos em oração, bíblia aberta com luz da manhã, terço",
+   "instrucoes_gerais": "REFERÊNCIA: formato orgânico \"oración de 18 segundos\" do ORN Spy conteúdo (@promesascristianas15) com a ponte e o CTA do ORN VAL01.\nDURAÇÃO: 45 a 55 s.\nATENÇÃO: b-roll todo real; o texto da oração entra linha a linha na montagem.",
+   "partes": [
+    {
+     "parte": "H1",
+     "texto": "Esta oración dura 18 segundos. Hazla conmigo antes de cerrar este video.",
+     "edicao": "Real: fósforo acendendo uma vela no escuro\nContador \"18 s\" no canto"
+    },
+    {
+     "parte": "H2",
+     "texto": "Cuando recibas tu próximo pago, antes de gastarlo, dile esto a Dios.",
+     "edicao": "Real: mão recebendo notas no balcão e guardando na carteira"
+    },
+    {
+     "parte": "H3",
+     "texto": "Guarda esta oración de 18 segundos y repítela cada mañana.",
+     "edicao": "Real: bíblia aberta com luz da manhã entrando pela janela"
+    },
+    {
+     "parte": "BODY",
+     "texto": "Cierra los ojos y repite conmigo. \"Padre celestial, hoy no vengo solo a pedir. Vengo a sembrar. Pongo en tus manos mis deudas, mi casa y mi familia. Lo que siembro hoy, Tú lo haces crecer a tu tiempo. Amén.\" Si dijiste amén, escribe \"lo recibo\" en los comentarios. Ahora presta atención: esta oración abre el camino, pero cada persona tiene un portal distinto bloqueado. El de una es el trabajo. El de otra, la casa. El de otra, las deudas. Hay un test de un minuto que te muestra cuál es el tuyo y te da tu guion de oración personal.",
+     "edicao": "Durante a oração: mãos juntas, vela, terço, cada frase da oração entra na tela linha a linha, contador de 18 s rodando\n\nEm \"escribe lo recibo\": 1,5 s de mão digitando \"lo recibo\" num celular (gravação de tela real)\n\nEm \"El de una es el trabajo... la casa... las deudas\": 1 s real de cada (crachá, chaves de casa, contas)"
+    },
+    {
+     "parte": "CTA",
+     "texto": "Toca el botón de abajo, haz el test y recibe tu guion de oración personalizado.",
+     "edicao": "Vela acesa em close\n\nFaixa \"TOCA EL BOTÓN\" + seta até o fim"
+    }
+   ]
+  }
+ ]
+}
