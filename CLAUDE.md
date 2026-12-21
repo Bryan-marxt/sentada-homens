@@ -142,7 +142,8 @@ ElevenLabs + HeyGen, via navegador pra não gastar."
   personagem repetido na remessa = mesmo rosto. O card vai para Conferir só com os avatares (não é prévia do criativo).
 - Igor aprova (recado diz a opção; sem recado = opção 1) → fase plano: voz ElevenLabs PELA API (conta nova, chave em
   chaves/elevenlabs.txt da criativos-sda na máquina; a conta antiga foi banida) + foto animada no HeyGen pelo site, no modelo de foto falante mais novo COM MOVIMENTO (Avatar IV ou o mais recente: cabeça, mãos,
-  expressão, não só a boca), e a prévia completa. A final só renderiza na Lambda, sem DreamFace. Ajuste nos avatares
+  expressão, não só a boca), e a prévia completa. No HeyGen é UM job por avatar com todo o áudio que ele fala no anúncio
+  (H1, H2, H3, BODY, CTA juntos; 2 avatares = 1 job cada), depois corta pelos tempos do ElevenLabs (Igor, 21/12). A final só renderiza na Lambda, sem DreamFace. Ajuste nos avatares
   refaz só eles. Higgsfield e HeyGen já estão logados no Chrome da máquina (Igor, 21/12).
 - Gravado na regra 34 de `app_config.render_maquina_prompt`, nos gatilhos `maquina_tarefa_espelha_edicao` e
   `lab_edicao_decisao_maquina` (backups `backup_21_12_avatares:*`) e em `ofertas_time_eventos` (criativos, edicao, takes).
