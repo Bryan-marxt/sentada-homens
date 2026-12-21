@@ -165,6 +165,11 @@ ElevenLabs + HeyGen, via navegador pra não gastar."
 - Isso libera o Higgsfield (Nano Banana 3 pelo conector) e troca o Veo falando + DreamFace (regra 28-A)
   nesses anúncios.
 
+## Chrome da máquina: fechar a aba assim que terminar de usar (Igor, 21/12)
+"Sempre fechar guias do Chrome que não tá usando, pra não ficar com slot vazio."
+- Cada trabalho fecha a SUA aba logo que termina de usar o site (abriu, usou, baixou, fechou); não segura aba esperando
+  a etapa seguinte e nunca fecha aba de outro trabalho. Regra 35 de `app_config.render_maquina_prompt`.
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
