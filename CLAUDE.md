@@ -114,6 +114,9 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
   TikTok/Instagram, de criadoras de fora do Brasil; nossos só os que o Igor separar.
 - Take minerado entra em `lab_takes_minerados` como pendente (Creative Lab > Takes > Minerados) e só vai para o banco
   depois da aprovação do Igor (Igor, 01/12: "os takes deviam estar em minerados… toda hora vc pula processos").
+  Exceção (Igor, 21/12): take de link que o próprio Igor manda vai DIRETO para o banco (`lab_takes`), já com
+  código TK, título e descrição; a máquina 24h baixa, limpa no Vmake se tiver marca d'água/legenda, corta e sobe no
+  Drive (tarefa `minerar_takes`).
 - H1 primeiro, conferência quadro a quadro, depois H2/H3. A nota é de quem não editou (Claude revisando ou o Igor);
   autoavaliação da máquina não conta.
 - 2D por código (Motion Pro/HyperFrames), nunca 2D do Veo nem pixel art; 3D (novela) no Veo; montagem no modelo do
