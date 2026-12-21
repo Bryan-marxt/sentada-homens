@@ -55,6 +55,10 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - **Nomes:** "DGO AD00X Hn V2.mp4" (V3 na próxima rodada). Reprovados vão para REPROVADOS.
 
 ## Pendências
+0. (21/12) Creative Lab › produto › **Funis** e **VSL** no ar, publicados do ramo `claude/lab-funis-vsl` do tgtracker
+   (tabela `lab_funis_produto`, tarefas `mapear_funil`/`transcrever_vsl` na máquina). A tela de produção vinha do ramo do
+   Paulo (`paulorievrs/feat-saas-multitenant-isolation`): ele precisa juntar `claude/lab-funis-vsl` no ramo dele, senão o
+   próximo deploy dele tira as abas. Conferir o primeiro `mapear_funil` real na máquina (se o funil_oferta.py existe lá).
 1. Enxugar `render_maquina_prompt` (~44 mil para ~12 mil letras), sem tirar regra, só repetição. O Igor aprovou. Fazer
    backup antes.
 2. Montar a tela "Esteira de criativos" no tgtracker (Agentes): cartão por anúncio com etapa, skill, modelo, horários e
