@@ -159,8 +159,9 @@ ElevenLabs + HeyGen, via navegador pra não gastar."
   (`lab_edicao_decisao_maquina`, campo `ajuste_igor_para_a_previa`).
 - Tela no tgtracker: colunas "Gerando avatares" e "Avatares para aprovar", miniaturas com a parte da copy de cada
   avatar (branch `claude/avatares-para-aprovar`, em cima da `claude/lab-funis-vsl`). Publicar = workflow
-  `deploy-otimizacao-conjunto.yml` (gh api .../dispatches, ref = a branch, alvo = so-tela); push não publica. Quem
-  publicar a `claude/lab-funis-vsl` sem esses commits tira a tela do ar: juntar as branches antes.
+  `deploy-otimizacao-conjunto.yml` (gh api .../dispatches, ref = a branch, alvo = so-tela); push não publica. Em 21/12
+  a sessão do Spy juntou essa branch na `claude/lab-funis-vsl` (e181f62), que é de onde a produção sai: mudança nova do
+  Creative Lab parte dela (merge de origin/claude/lab-funis-vsl antes de publicar).
 - Isso libera o Higgsfield (só Nano Banana pelo site, com Unlimited) e troca o Veo falando + DreamFace (regra 28-A)
   nesses anúncios.
 
