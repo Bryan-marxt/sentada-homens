@@ -1,6 +1,7 @@
 # ORN R1 (Oración / "Tiempo de Prosperidad"): 10 anúncios em espanhol, CTA para o quiz.
 # Fonte única: gera orn-r1.md (leitura do Igor) e orn-r1.json (pedido da tarefa gerar_remessa).
 import json, pathlib
+from orn_r1_pt import PT
 
 REGRAS = [
     "O anúncio leva ao teste dos portais (quiz). Preço e semente (US$ 7/17/27) só na VSL, nunca no anúncio.",
@@ -176,19 +177,19 @@ def md():
                 f"- **Ângulo:** {a['angulo']}", f"- **Formato:** {a['formato']}", f"- **Modelo:** {a['modelo']}",
                 f"- **Avatar:** {a['avatar']}", f"- **Cenário:** {a['cenario']}",
                 "- **Instruções gerais:** " + a['instrucoes'].replace("\n", " "), ""]
-        for i, (h, e) in enumerate(zip(a['H'], a['HE']), 1):
-            out += [f"**H{i}:** {h}", "", f"> {e.replace(chr(10), ' / ')}", ""]
-        out += [f"**BODY:** {a['BODY']}", "", "> " + a['BE'].replace("\n\n", " / "), "",
-                f"**CTA:** {a['CTA']}", "", "> " + a['CE'].replace("\n\n", " / ")]
+        es = a['H'] + [a['BODY'], a['CTA']]; ed = a['HE'] + [a['BE'], a['CE']]
+        out += ["| Parte | Español (vai no anúncio) | Português (revisão) | Edição |", "|---|---|---|---|"]
+        for nome, t, pt, e in zip(["H1", "H2", "H3", "BODY", "CTA"], es, PT[a['n']], ed):
+            cel = lambda x: x.replace("|", "/").replace("\n\n", " / ").replace("\n", " / ")
+            out.append(f"| **{nome}** | {cel(t)} | {cel(pt)} | {cel(e)} |")
     return "\n".join(out) + "\n"
 
 def payload():
     return {"produto": "ORN", "remessa": "R1", "idioma": "ES", "regras": REGRAS, "anuncios": [
         {"anuncio": ad_nome(a), "angulo": a["angulo"], "formato": a["formato"], "referencia": a["modelo"],
          "avatar": a["avatar"], "cenario": a["cenario"], "instrucoes_gerais": a["instrucoes"],
-         "partes": [{"parte": f"H{i}", "texto": h, "edicao": e} for i, (h, e) in enumerate(zip(a["H"], a["HE"]), 1)]
-                   + [{"parte": "BODY", "texto": a["BODY"], "edicao": a["BE"]},
-                      {"parte": "CTA", "texto": a["CTA"], "edicao": a["CE"]}]}
+         "partes": [{"parte": nm, "texto": t, "texto_pt": pt, "edicao": e} for nm, t, pt, e in
+                    zip(["H1", "H2", "H3", "BODY", "CTA"], a["H"] + [a["BODY"], a["CTA"]], PT[a["n"]], a["HE"] + [a["BE"], a["CE"]])]}
         for a in ADS]}
 
 if __name__ == "__main__":
