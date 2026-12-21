@@ -131,6 +131,24 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
 
+## Anúncio de IA: avatares primeiro, aprovados pelo Igor (Igor, 21/12)
+"Gerar os avatares primeiro no Higgsfield, abrindo no navegador da máquina, usando o Nano Banana que é ilimitado e
+gerando 4 opções por vez em formato celular… eu valido primeiro os avatares > depois você faz a sincronização do áudio
+ElevenLabs + HeyGen, via navegador pra não gastar."
+
+- Vale para anúncio em que quem fala é IA (Jesus, persona de UGC, talking head de IA). Anúncio só com coisa real (mãos,
+  b-roll) segue o fluxo normal.
+- Fase `avatares` (produzir_criativo): Higgsfield pelo site no Chrome da máquina, Nano Banana, 4 opções 9:16 por vez;
+  personagem repetido na remessa = mesmo rosto. O card vai para Conferir só com os avatares (não é prévia do criativo).
+- Igor aprova (recado diz a opção; sem recado = opção 1) → fase plano: voz ElevenLabs + foto animada no HeyGen, os dois
+  pelo site (sem API), no modelo de foto falante mais novo COM MOVIMENTO (Avatar IV ou o mais recente: cabeça, mãos,
+  expressão, não só a boca), e a prévia completa. A final só renderiza na Lambda, sem DreamFace. Ajuste nos avatares
+  refaz só eles. Higgsfield e HeyGen já estão logados no Chrome da máquina (Igor, 21/12).
+- Gravado na regra 34 de `app_config.render_maquina_prompt`, nos gatilhos `maquina_tarefa_espelha_edicao` e
+  `lab_edicao_decisao_maquina` (backups `backup_21_12_avatares:*`) e em `ofertas_time_eventos` (criativos, edicao, takes).
+  Falta levar para a skill criativos-sda (references/processo-terminal.md).
+- Isso libera o Higgsfield (só Nano Banana pelo site) e troca o Veo falando + DreamFace (regra 28-A) nesses anúncios.
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
