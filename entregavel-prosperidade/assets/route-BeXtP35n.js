@@ -1,0 +1,1 @@
+import{i as e}from"./useSelector-Dzko-X-y.js";import{t}from"./MemberLayout-Dxa3ekuO.js";import{d as n}from"./index-BdFG71L7.js";import{t as r}from"./LanguagePicker-BKhIjgkl.js";var i=e();function a(){return(0,i.jsx)(r,{children:(0,i.jsx)(t,{children:(0,i.jsx)(n,{})})})}export{a as component};

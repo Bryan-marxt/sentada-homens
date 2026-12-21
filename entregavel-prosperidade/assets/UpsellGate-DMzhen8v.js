@@ -1,0 +1,1 @@
+import{i as e}from"./useSelector-Dzko-X-y.js";var t=e();function n({children:e}){return(0,t.jsx)(t.Fragment,{children:e})}export{n as t};
