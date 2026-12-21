@@ -151,7 +151,18 @@ ElevenLabs + HeyGen, via navegador pra não gastar."
   Gerando prévia / Prévia para aprovar: `previa.fase_em_curso` = plano e `previa.subfase` = avatares (nunca Renderizando).
   O gatilho `produzir_criativo_reabre_sem_video` não reabre a fase avatares que entregou `resultado.avatares`, e
   `resultado.devolver_para_fila = true` volta a tarefa para a fila sem contar tentativa.
-- Isso libera o Higgsfield (só Nano Banana pelo site) e troca o Veo falando + DreamFace (regra 28-A) nesses anúncios.
+- Como sai de graça (igual ao ORN AD007, 21/12): higgsfield.ai numa aba do Chrome da máquina, Nano Banana com a chave
+  "Unlimited" ligada e 1 imagem por vez (4/4 desliga o Unlimited e cobra). Pelo Claude Code (conector) o ilimitado não
+  existe; nada de Flow nem API do ElevenLabs para avatar. Se o Cloudflare pedir "Confirme que é humano", o Igor marca
+  no Chrome da máquina; a tarefa espera até 15 min.
+- Ajuste que pede avatar de IA (ex.: "Jesus falando no body") volta para Gerando avatares, não para a prévia
+  (`lab_edicao_decisao_maquina`, campo `ajuste_igor_para_a_previa`).
+- Tela no tgtracker: colunas "Gerando avatares" e "Avatares para aprovar", miniaturas com a parte da copy de cada
+  avatar (branch `claude/avatares-para-aprovar`, em cima da `claude/lab-funis-vsl`). Publicar = workflow
+  `deploy-otimizacao-conjunto.yml` (gh api .../dispatches, ref = a branch, alvo = so-tela); push não publica. Quem
+  publicar a `claude/lab-funis-vsl` sem esses commits tira a tela do ar: juntar as branches antes.
+- Isso libera o Higgsfield (só Nano Banana pelo site, com Unlimited) e troca o Veo falando + DreamFace (regra 28-A)
+  nesses anúncios.
 
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
