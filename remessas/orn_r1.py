@@ -1,7 +1,7 @@
 # ORN R1 (Oración / "Tiempo de Prosperidad"): 10 anúncios em espanhol, CTA para o quiz.
 # Fonte única: gera orn-r1.md (leitura do Igor) e orn-r1.json (pedido da tarefa gerar_remessa).
 import json, pathlib
-from orn_r1_pt import PT
+from orn_r1_v2 import ES as ES2, PT, EDICAO_CTA_MEIO
 
 REGRAS = [
     "O anúncio leva ao teste dos portais (quiz). Preço e semente (US$ 7/17/27) só na VSL, nunca no anúncio.",
@@ -164,6 +164,19 @@ ADS = [
   CTA="Toca el botón de abajo, haz el test y recibe tu guion de oración personalizado.",
   CE="Vela acesa em close\n\nFaixa \"TOCA EL BOTÓN\" + seta até o fim"),
 ]
+
+# v2 (Igor 21/12): mais black + CTA duplo. Substitui ganchos, BODY e CTA; a edição do BODY ganha a faixa do CTA do meio.
+for _a in ADS:
+    _e = ES2[_a["n"]]
+    _a["H"], _a["BODY"], _a["CTA"] = _e[:3], _e[3], _e[4]
+    for _o, _n in [('Em "El campesino no le ruega a la tierra":', 'Em "Pediste la cosecha sin plantar la semilla":'),
+                   ("NO ESTÁS SOLO, SEMBRAR, ESTA SEMANA", "SIN SELLAR, DOCE MESES, ESTA SEMANA"),
+                   ('Em "falta una parte":', 'Em "un pedido escrito todavía no es un pedido sellado":'),
+                   ('Em "Sin pastor, sin iglesia, sin obligación":', 'Em "sin pastor, sin iglesia y sin nadie en medio":')]:
+        _a["BE"] = _a["BE"].replace(_o, _n)
+    _a["BE"] = _a["BE"] + "\n\n" + EDICAO_CTA_MEIO
+    import re as _re
+    _a["instrucoes"] = _re.sub(r"DURAÇÃO: [^.]*\.", "DURAÇÃO: 65 a 80 s.", _a["instrucoes"]).replace('; manter a frase "no te digo que va a ser igual para ti" (não cortar)', "")
 
 def ad_nome(a): return f"AD{a['n']:03d}"
 
