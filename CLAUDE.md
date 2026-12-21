@@ -144,3 +144,14 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Dissecação de anúncio = sempre a completa do Gemini, 17 seções (Igor, 21/12)
+"Não foi dissecado com a dissecação completa igual no DanceGo… com o Gemini… essa é a dissecação padrão e sempre deve ser
+feita ela."
+
+- Todo anúncio que entra no Spy de um produto (`lab_spy`, aba "<COD> Spy") ganha a dissecagem padrão de 17 seções em
+  `dissecagens` (origem spy, `ref_id` = id do `lab_spy`): `ver_video.py` (folhas, prints, cortes), Gemini por
+  `ia_externa.py dissecar` com os dados medidos do ffmpeg, transcrição literal, `dissecagem.py enviar`
+  (references/dissecagem.md da Criativos SDA). Os campos curtos do Spy (copy, estrutura invisível, explicação) não
+  substituem a dissecagem.
+- Quem faz é a máquina 24h (tarefa `mapear_spy`, como a DGO Spy 34 de 04/12); deste terminal só se enfileira e confere.
