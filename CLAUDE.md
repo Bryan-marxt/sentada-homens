@@ -138,7 +138,8 @@ ElevenLabs + HeyGen, via navegador pra não gastar."
 
 - Vale para anúncio em que quem fala é IA (Jesus, persona de UGC, talking head de IA). Anúncio só com coisa real (mãos,
   b-roll) segue o fluxo normal.
-- Fase `avatares` (produzir_criativo): Higgsfield pelo site no Chrome da máquina, Nano Banana, 4 opções 9:16 por vez;
+- Fase `avatares` (produzir_criativo): Higgsfield pelo site no Chrome da máquina, SÓ o Nano Banana Pro de imagem com o
+  selo "Unlimited" na interface (de graça; Igor 21/12), 4 opções 9:16 por vez;
   personagem repetido na remessa = mesmo rosto. O card vai para Conferir só com os avatares (não é prévia do criativo).
 - Igor aprova (recado diz a opção; sem recado = opção 1) → fase plano: voz ElevenLabs + foto animada no HeyGen, os dois
   pelo site (sem API), no modelo de foto falante mais novo COM MOVIMENTO (Avatar IV ou o mais recente: cabeça, mãos,
@@ -148,6 +149,8 @@ ElevenLabs + HeyGen, via navegador pra não gastar."
   `lab_edicao_decisao_maquina` (backups `backup_21_12_avatares:*`) e em `ofertas_time_eventos` (criativos, edicao, takes).
   Falta levar para a skill criativos-sda (references/processo-terminal.md). No quadro, o card dos avatares fica em
   Gerando prévia / Prévia para aprovar: `previa.fase_em_curso` = plano e `previa.subfase` = avatares (nunca Renderizando).
+  O gatilho `produzir_criativo_reabre_sem_video` não reabre a fase avatares que entregou `resultado.avatares`, e
+  `resultado.devolver_para_fila = true` volta a tarefa para a fila sem contar tentativa.
 - Isso libera o Higgsfield (só Nano Banana pelo site) e troca o Veo falando + DreamFace (regra 28-A) nesses anúncios.
 
 ## Onde cada coisa roda (Igor, 01/12)
