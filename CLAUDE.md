@@ -140,8 +140,8 @@ ElevenLabs + HeyGen, via navegador pra não gastar."
   b-roll) segue o fluxo normal.
 - Fase `avatares` (produzir_criativo): conector do Higgsfield na máquina (ver abaixo), 4 opções 9:16;
   personagem repetido na remessa = mesmo rosto. O card vai para Conferir só com os avatares (não é prévia do criativo).
-- Igor aprova (recado diz a opção; sem recado = opção 1) → fase plano: voz ElevenLabs + foto animada no HeyGen, os dois
-  pelo site (sem API), no modelo de foto falante mais novo COM MOVIMENTO (Avatar IV ou o mais recente: cabeça, mãos,
+- Igor aprova (recado diz a opção; sem recado = opção 1) → fase plano: voz ElevenLabs PELA API (conta nova, chave em
+  chaves/elevenlabs.txt da criativos-sda na máquina; a conta antiga foi banida) + foto animada no HeyGen pelo site, no modelo de foto falante mais novo COM MOVIMENTO (Avatar IV ou o mais recente: cabeça, mãos,
   expressão, não só a boca), e a prévia completa. A final só renderiza na Lambda, sem DreamFace. Ajuste nos avatares
   refaz só eles. Higgsfield e HeyGen já estão logados no Chrome da máquina (Igor, 21/12).
 - Gravado na regra 34 de `app_config.render_maquina_prompt`, nos gatilhos `maquina_tarefa_espelha_edicao` e
