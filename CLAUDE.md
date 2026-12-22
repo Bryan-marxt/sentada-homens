@@ -153,3 +153,16 @@ servidor de 1000 de processamento."
 - Sem o clone na conta da chave da máquina: parar antes da prévia e avisar (`faltando: elevenlabs`).
 - Gravado como regra 36 em `app_config.render_maquina_prompt` (backup `backup_22_12_voz:render_maquina_prompt`) e para os
   agentes (`ofertas_time_eventos` `pedido_do_dono`, chaves edicao, criativos, takes).
+
+## Vídeo de IA não pode travar; movimento é medido (Igor, 22/12)
+"Muitos [vídeos de IA] contêm falhas, os movimentos param do nada, e a revisão não tá pegando isso… tivemos um custo de
+300 reais essa madrugada de Higgsfield… podemos intercalar entre conteúdos do TikTok de sentada e fazendo com IA, não é regra."
+
+- Nada de câmera lenta repetindo quadro (usar interpolação ou gerar na velocidade certa), nada de demonstração congelada,
+  e a demonstração faz o que a fala diz ("desce com ritmo" = ela descendo no ritmo).
+- A revisão mede antes de dar nota: `render-maquina/medir_movimento.py` (cópia em `app_config.medir_movimento_py`) marca
+  PARADA, CONGELADO, SALTO e MEIA_TAXA e gera gráfico + tiras (8 e 30 qps); quem revisa abre as tiras e julga.
+- Custo: cada anúncio informa os créditos do Higgsfield; take real (banco, Minerados, TikTok de sentada vestida) quando
+  mostra o movimento da fala, IA quando não existe.
+- Gravado como regra 38 em `app_config.render_maquina_prompt`, no revisor da prévia
+  (`app_config.copy_diaria_instrucoes_revisor_previa`) e para os agentes (`ofertas_time_eventos`, edicao/criativos/takes).
