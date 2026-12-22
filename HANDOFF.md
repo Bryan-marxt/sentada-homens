@@ -37,6 +37,11 @@
 - **Rotina DanceGo (22/12):** DGO na copy diária, 5 bodies novos por dia às 21h07 (regras do DGO em
   `ofertas_time_config.copy_diaria.produtos[DGO].instrucoes`, passadas pela `copy_diaria_agenda`). `lab_produtos` DGO
   renomeado de "Zumba Fit" para "DanceGo". Liga/desliga da copy diária agora é por produto.
+- **Aprendizado do time (22/12, no ar):** Agentes > Aprendizado. `skill_sugestoes` (322 sugestões da máquina, gatilho
+  grava as novas; Igor aprova/recusa; as aprovadas precisam ser aplicadas no criativos-sda pelo terminal). Rotina
+  "Aprender com os resultados" (Otto, 6h30, SDA e DGO, tipo `aprender_resultados`) escreve `produto_manual` e lições
+  (`ofertas_time_eventos` licao/copy); o gatilho `copy_diaria_manual_no_pedido` põe o manual na copy diária e na
+  revisão. 1ª rodada 22/12: SDA 8 lições, DGO 7 (DGO: conta parada, só empata com CPA ≤ R$30).
 - A Gabi antiga (gestão da fila) virou **Gisele** em 22/12, para não confundir com a Gabi do mecanismo.
 
 # Ponto de partida para a próxima sessão (atualizado 01/12, ~14h de Brasília)
