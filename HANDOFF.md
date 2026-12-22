@@ -80,6 +80,15 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - ElevenLabs gestorigormaia2 = plano Free: sem clone (o VANESSA_PODCAST O3MVHTm95qj4biYmO3fb existe e volta a funcionar no
   Starter) e a cota grátis acabou em 22/12. Amostras limpas da voz: creative-lab/vozes/SDA/vanessa_amostra_1|2.mp3.
 
+## Ajustar os takes em todas as etapas (22/12, pronto em branch, falta publicar)
+- tgtracker `claude/ajustar-takes-todas-etapas` (45811a0, feito em cima de `claude/whatsapp-avisos` a240b49, que é o que
+  está em produção no Vercel `tgtracker-novo`): botão "Ajustar os takes" no player de Editados/Aprovados/No ar; editor
+  com "Renderizar de novo com os ajustes" (conferir → renderizar) e "Pedir ajuste".
+- criativos-sda `claude/ajustar-takes-todas-etapas` (62b53d5): `painel_lab.py servico` sobe `atender --lote` para os
+  cards depois da prévia; precisa ir pra main (a máquina puxa a main).
+- Também pendente: gatilho `anexa_medidor_movimento` (manda o medidor junto na revisão da prévia) não aplicado — o
+  Supabase pediu confirmação e ninguém respondeu.
+
 ## Pendências
 1. Enxugar `render_maquina_prompt` (~44 mil para ~12 mil letras), sem tirar regra, só repetição. O Igor aprovou. Fazer
    backup antes.
