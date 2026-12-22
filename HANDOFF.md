@@ -121,3 +121,7 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   já tem card em No ar sai do quadro (removido_em).
 - Rodadas de 22/12: 24 + 31 cards (inclui AD294, que estava "aprovado esperando PC" com prévia feita no terminal, sem
   tarefa da máquina; foi ao ar com o arquivo da prévia, SDA_AD294_PREVIA_V2). Sobraram 30 em Erro sem gasto na Meta.
+- Produtos não somem mais pela planilha (22/12): gatilho `lab_produto_nao_some_pela_planilha` em lab_produtos ignora
+  removido_em vindo do espelho (aba PRODUTOS). Tirar produto de propósito: `set local lab.remover_produto = 'sim'` na
+  mesma transação. CHR (Chronos) restaurado; SOB (Plano 72 Horas) continua escondido desde 17/12 (não pedido).
+  Fonte: `produtos-nao-somem.sql`.
