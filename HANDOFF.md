@@ -1,3 +1,29 @@
+# Atualização 22/12: time unificado no chat lateral, pela máquina 24h
+
+**Diagnóstico (22/12):**
+- Frota antiga (Rafa, Cleber, Ana, Claudio, Marcio, Diego, Gabi: `agentes`, `agente-*`, `conversa-global`) roda na
+  API paga da Anthropic, que está sem crédito: 100% das execuções de dezembro deram erro ("credit balance too low") e o
+  chat lateral não responde desde setembro. O relógio (`cron agente-relogio-minuto`) segue acordando eles à toa.
+- O que funciona é a máquina 24h (`maquina_tarefas`): produzir_criativo (486 em 3 semanas), minerar/mapear spy, copy
+  diária → revisar_copy → produção, gerar_remessa.
+- Time de ofertas (`ofertas_time_membros`): com a fila de IA pausada ninguém consegue estudar, e a esteira-dissecar
+  tirava 1 vida de cada cargo todo dia às 03:08 → o time inteiro era "demitido" a cada 5 dias (gerações 8 a 12).
+  **Corrigido no banco** (gatilhos `time_eventos_guarda_pausa` e `time_membros_guarda_pausa`): com
+  `fila_ia_pausada='sim'` não grava sem_estudo, não tira vida, não demite.
+
+**Feito no tgtracker, branch `claude/upbeat-goodall-ez7tdq` (a partir de `paulorievrs/feat-saas-multitenant-isolation`,
+que é o branch mais atual; o `main` está 1.198 commits atrás):**
+- `supabase/migrations/20261222180000_time_unificado_chat_na_maquina.sql`: `time_agentes` (nomes antigos + Téo/spy, cada
+  um com os tipos da máquina), `time_contexto` (retrato da operação), `chat_time_enviar` (mensagem → tarefa `chat_time`
+  prio 200), `maquina_tarefa_time_chat` (publica resposta, abre tarefas, atalhos copy_diaria/minerar_spy, ações na fila,
+  avisa no chat quando tarefa aberta pelo chat termina e encadeia `depois`). Instruções em `app_config.time_chat_instrucoes`.
+- `supabase/migrations/20261222181000_maquina_chat_time_pista_rapida.sql`: `chat_time` na pista rápida e no Sonnet
+  (backup do script em `render_maquina_script_backup_22_12_chat`).
+- Front: `use-chat-global.ts` envia pela RPC; indicador enquanto a máquina responde; painel aberto confere a cada 20 s.
+
+**Pendente (precisa do ok do Igor):** aplicar as duas migrações no Supabase (o modo automático barrou), desligar o cron
+`agente-relogio-minuto` e publicar o front (merge do branch no que vai para produção).
+
 # Ponto de partida para a próxima sessão (atualizado 01/12, ~14h de Brasília)
 
 Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estado do trabalho.
