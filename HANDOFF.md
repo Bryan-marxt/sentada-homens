@@ -20,6 +20,10 @@
   mineração de spy (7h23) e performance (7h41); novas: "Minerar hooks novos SDA" (seg/qua/sex 10h, 10) e "Lapidar os ads
   que vendem SDA" (seg-sex 14h, 3), DESLIGADAS. "Rodar agora" do minerar hooks testado em 22/12 (Téo trouxe 8 ganchos,
   4 validados, e avisou no chat).
+- **Mesmo processo de copy do chat na máquina (22/12):** skill copy-senior publicada em criativos-sda
+  `skills/compradas/copy-senior` (main, a máquina instala sozinha); `copy_diaria_instrucoes_redator` e `_revisor` passam a
+  mandar a Ana e o Claudio usarem a copy-senior além da TG Copy (backups `*_backup_22_12`). Rotinas novas LIGADAS pelo
+  Igor; "Lapidar" rodou em 22/12 17h05 (AD279/AD324/AD317), Claudio aprovou 2/6 e devolveu para a rodada 2.
 - Pendente: há duas "Gabi" (mecanismo, do time novo, e gestão, a antiga); o Igor decide se renomeia.
 
 # Ponto de partida para a próxima sessão (atualizado 01/12, ~14h de Brasília)
