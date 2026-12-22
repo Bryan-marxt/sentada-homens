@@ -273,9 +273,12 @@ begin
     v_dec := lower(coalesce(new.resultado->>'decisao', ''));
     v_nota := coalesce(new.resultado->>'nota', '?');
     if v_dec = 'refazer' then
-      select count(*) into v_refeitas from maquina_tarefas
-       where user_id = new.user_id and tipo = 'revisar_previa' and estado = 'pronto' and id <> new.id
-         and resultado->>'decisao' = 'refazer' and pedido->>'anuncio' = new.pedido->>'anuncio' and pedido->>'copy_diaria_id' = new.pedido->>'copy_diaria_id';
+      -- conta as reprovações DESTE card (V1 e V2 do mesmo anúncio têm cards separados; corrigido 22/12)
+      select count(*) into v_refeitas from maquina_tarefas r
+       where r.user_id = new.user_id and r.tipo = 'revisar_previa' and r.estado = 'pronto' and r.id <> new.id
+         and r.resultado->>'decisao' = 'refazer'
+         and exists (select 1 from maquina_tarefas p where p.id::text = r.pedido->>'tarefa_id'
+                       and (p.pedido->>'lab_chave' = v_lab.chave or v_lab.chave like '%maquina-' || p.id::text));
       if v_refeitas >= 2 then   -- reprovou 3 vezes: para e chama o Igor
         update lab_edicoes set mensagem = 'Revisor automático reprovou 3 vezes (nota ' || v_nota || '): precisa do Igor. ' || left(coalesce(new.resultado->>'resumo', ''), 400), atualizado_em = now() where id = v_lab.id;
         return new;

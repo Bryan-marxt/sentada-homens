@@ -65,6 +65,12 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - Missão do Igor 22/12 (10 bodies diferentes x 3 hooks): R61, AD742–751, 30 vídeos prontos às 3h28 em Editados (revisor
   automático 8 a 8,5; 5 prévias reprovadas e refeitas antes). Formatos sem a voz da Vanessa; atriz do AD075 vestida no
   Higgsfield (Kling 3.0 Motion Control, o modo que o Igor usou).
+- Conferência final independente (revisar_criativo, 22/12 ~4h30): aprovados V1 AD742/743/745*/746/747/748/749/750*
+  (*corrigidos: trilha cantada/clipando) e V2 com take novo AD744 (perfil), AD746 (sofá 3/4), AD748 (selfie no espelho),
+  AD750 (bola de pilates) = 36 vídeos. NÃO usar AD744 V1 (cabelo muda) nem AD751 V1 (quadro fantasma); AD751 V4 parado em
+  Conferir para o Igor (revisor quer 1 pijama só; a troca vermelho/azul é o recurso "Ele diz × Tradução").
+- Regras novas: 37 do render_maquina_prompt (trilha instrumental, -16 LUFS), continuidade/áudio/motion control no
+  app_config.copy_diaria_instrucoes_revisor_previa; contador de reprovações por card no trigger.
 - ElevenLabs gestorigormaia2 = plano Free: sem clone (o VANESSA_PODCAST O3MVHTm95qj4biYmO3fb existe e volta a funcionar no
   Starter) e a cota grátis acabou em 22/12. Amostras limpas da voz: creative-lab/vozes/SDA/vanessa_amostra_1|2.mp3.
 
