@@ -14,6 +14,12 @@
   `app_config.frota_antiga_relogio_desligado`. **Corrigido:** time de ofertas não perde vida nem é demitido com a fila de IA pausada.
 - **Produção do front:** projeto Vercel `tgtracker-novo`, a partir do branch `paulorievrs/feat-saas-multitenant-isolation`
   (o `main` está velho). O código do chat já está lá.
+- **Chat único com resposta imediata (no ar):** sem fileira de agentes; `chat_time_rapido` responde na hora, direto do
+  banco, perguntas de fila/números/spy/Creative Lab; trabalho vai para a máquina. Aviso de "Terminei" traz o resumo.
+- **Agentes > Rotinas (no ar, testada):** tabela `rotinas` + cron `rotinas-tique` (5 min). Espelha copy diária SDA (21h07),
+  mineração de spy (7h23) e performance (7h41); novas: "Minerar hooks novos SDA" (seg/qua/sex 10h, 10) e "Lapidar os ads
+  que vendem SDA" (seg-sex 14h, 3), DESLIGADAS. "Rodar agora" do minerar hooks testado em 22/12 (Téo trouxe 8 ganchos,
+  4 validados, e avisou no chat).
 - Pendente: há duas "Gabi" (mecanismo, do time novo, e gestão, a antiga); o Igor decide se renomeia.
 
 # Ponto de partida para a próxima sessão (atualizado 01/12, ~14h de Brasília)
