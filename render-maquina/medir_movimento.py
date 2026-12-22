@@ -72,7 +72,28 @@ def analisar(fr):
         corpo = dm[2:-2] if len(dm) > 8 else dm
         m = float(np.median(corpo)) if len(corpo) else 0.0
         tipo = "movimento" if m >= 0.8 else "estatico"
-        planos.append({"ini_s": round(a / FPS, 2), "fim_s": round(b / FPS, 2), "mov_mediano": round(m, 2), "tipo": tipo})
+        # quadros repetidos dentro do plano (meia taxa = "movimento travado", ex.: câmera lenta feita repetindo quadro)
+        corpo_pico = dm[1:][dm[1:] > np.percentile(dm[1:], 50)] if len(dm) > 3 else dm
+        ref = float(np.median(corpo_pico)) if len(corpo_pico) else 0.0
+        rep = float(np.mean(dm[1:] < max(0.12 * ref, 0.15))) if len(dm) > 1 else 0.0
+        planos.append({"ini_s": round(a / FPS, 2), "fim_s": round(b / FPS, 2), "mov_mediano": round(m, 2), "tipo": tipo,
+                       "repetidos_pct": round(100 * rep)})
+        if ref >= 0.8:
+            lim = max(0.12 * ref, 0.15)
+            janelas = []
+            for k in range(1, len(dm) - FPS + 1, FPS // 2):
+                janelas.append((k, float(np.mean(dm[k:k + FPS] < lim))))
+            ini = None
+            for k, r in janelas + [(len(dm), 0.0)]:
+                if r >= 0.4 and ini is None:
+                    ini, pcts = k, [r]
+                elif r >= 0.4:
+                    pcts.append(r)
+                elif ini is not None:
+                    fim = min(k + FPS // 2, len(dm))
+                    eventos.append({"tipo": "MEIA_TAXA", "ini_s": round((a + ini) / FPS, 2), "fim_s": round((a + fim) / FPS, 2),
+                                    "repetidos_pct": round(100 * max(pcts)), "dur_s": round((fim - ini) / FPS, 2)})
+                    ini = None
         if tipo != "movimento":
             continue
         # PARADA no meio do plano
@@ -109,7 +130,8 @@ def grafico(d, cortes, eventos, saida, rotulo):
     top = max(8.0, float(np.percentile(d, 99)))
     x = lambda t: mg + (larg - 2 * mg) * t / max(n - 1, 1)
     y = lambda v: alt - mg - (alt - 2 * mg) * min(v, top) / top
-    cores = {"PARADA": (230, 120, 0), "FIM_PARADO": (200, 160, 0), "CONGELADO": (0, 90, 220), "SALTO": (220, 0, 0)}
+    cores = {"PARADA": (230, 120, 0), "FIM_PARADO": (200, 160, 0), "CONGELADO": (0, 90, 220), "SALTO": (220, 0, 0),
+             "MEIA_TAXA": (140, 0, 200)}
     for e in eventos:
         g.rectangle([x(e["ini_s"] * FPS), mg, max(x(e["fim_s"] * FPS), x(e["ini_s"] * FPS) + 3), alt - mg], fill=tuple(
             int(c * 0.25 + 255 * 0.75) for c in cores[e["tipo"]]))
@@ -118,7 +140,7 @@ def grafico(d, cortes, eventos, saida, rotulo):
     g.line([(x(t), y(float(d[t]))) for t in range(n)], fill=(0, 0, 0), width=1)
     for s in range(0, int(n / FPS) + 1):
         g.text((x(s * FPS) - 4, alt - mg + 6), str(s), fill=(0, 0, 0))
-    g.text((mg, 10), f"{rotulo}  |  cinza = corte  laranja = PARADA  amarelo = FIM_PARADO  azul = CONGELADO  vermelho = SALTO",
+    g.text((mg, 10), f"{rotulo}  |  cinza = corte  laranja = PARADA  amarelo = FIM_PARADO  azul = CONGELADO  vermelho = SALTO  roxo = MEIA_TAXA",
            fill=(0, 0, 0))
     caminho = os.path.join(saida, "grafico.png")
     img.save(caminho)
@@ -138,6 +160,17 @@ def tira(video, t, saida, nome):
     return None
 
 
+def tira30(video, t, saida, nome):
+    caminho = os.path.join(saida, nome)
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, t):.2f}", "-t", "1", "-i", video, "-vf",
+                        "fps=30,scale=216:-2,drawtext=text='%{n}':x=4:y=4:fontsize=16:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=6x5",
+                        "-frames:v", "1", caminho])
+    if r.returncode != 0:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, t):.2f}", "-t", "1", "-i", video, "-vf",
+                        "fps=30,scale=216:-2,tile=6x5", "-frames:v", "1", caminho])
+    return caminho if os.path.exists(caminho) else None
+
+
 def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
@@ -148,14 +181,21 @@ def main():
     d, cortes, planos, eventos = analisar(fr)
     g = grafico(d, cortes, eventos, saida, rotulo)
     tiras = []
-    for k, e in enumerate(eventos[:12]):
+    meia = [e for e in eventos if e["tipo"] == "MEIA_TAXA"]
+    if meia:
+        e = max(meia, key=lambda x: x["dur_s"])
+        p = tira30(video, (e["ini_s"] + e["fim_s"]) / 2 - 0.5, saida, "meia_taxa_30qps.jpg")
+        if p:
+            e["tira"] = os.path.basename(p)
+    eventos_tira = [e for e in eventos if e["tipo"] != "MEIA_TAXA"]
+    for k, e in enumerate(eventos_tira[:12]):
         p = tira(video, (e["ini_s"] + e["fim_s"]) / 2, saida, f"evento_{k + 1:02d}_{e['tipo'].lower()}.jpg")
         if p:
             e["tira"] = os.path.basename(p)
             tiras.append(p)
     res = {"video": rotulo, "duracao_s": round(len(fr) / FPS, 2), "cortes_s": [round(c / FPS, 2) for c in cortes[1:-1]],
            "planos": planos, "eventos": eventos, "grafico": os.path.basename(g) if g else None,
-           "resumo": {t: sum(1 for e in eventos if e["tipo"] == t) for t in ("PARADA", "FIM_PARADO", "CONGELADO", "SALTO")}}
+           "resumo": {t: sum(1 for e in eventos if e["tipo"] == t) for t in ("PARADA", "FIM_PARADO", "CONGELADO", "SALTO", "MEIA_TAXA")}}
     json.dump(res, open(os.path.join(saida, "movimento.json"), "w"), ensure_ascii=False, indent=1)
     print(json.dumps(res["resumo"], ensure_ascii=False), len(planos), "planos")
 
