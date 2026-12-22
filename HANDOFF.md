@@ -42,6 +42,15 @@
   "Aprender com os resultados" (Otto, 6h30, SDA e DGO, tipo `aprender_resultados`) escreve `produto_manual` e lições
   (`ofertas_time_eventos` licao/copy); o gatilho `copy_diaria_manual_no_pedido` põe o manual na copy diária e na
   revisão. 1ª rodada 22/12: SDA 8 lições, DGO 7 (DGO: conta parada, só empata com CPA ≤ R$30).
+- **Ciclo da semana (22/12):** rotina `plano_semana` (seg 7h, SDA e DGO): Otto+Cleber relatório da semana (raiox 7d/30d,
+  edições, CPA/CPM/CTR/gancho), Rafa plano com cotas (refinar/ângulo/avatar/formato) e distribui tarefas (Téo, Ravi, Nina,
+  Kauã). Fica em `planos_semana`, entra no pedido da copy diária/revisão (gatilho `plano_semana_no_pedido`) e aparece em
+  Agentes > Aprendizado. Primeira rodada disparada em 22/12.
+- **Raio-x com prefixos (22/12):** `copy_diaria_raiox` lê `app_config.produto_nichos.<COD>.prefixos` (DGO roda como
+  "ZUMBA FIT"/"ZUM"/"FLASH"). Antes o Otto via R$ 725 do DGO e dizia "conta parada"; manual do DGO refeito.
+- **Triagem das sugestões (22/12):** 328 conferidas no código: 42 já aplicadas, 229 faltam, 57 não se aplicam (com evidência).
+  Achados para corrigir: skills/tg-copy ainda manda "ZUMBA FIT"; seção RENDER do prompt da máquina sem `"etapa":"tarefa"`
+  no subir (404 "oferta não encontrada", 15 sugestões).
 - **Estudos no pedido (22/12):** gatilho `conhecimento_no_pedido` (antes de inserir tarefa) leva às tarefas copy_diaria/
   revisar_copy as lições de `ofertas_conhecimento` (copy/criativos, nicho do produto, filtradas) + voz do público + dissecações
   do nicho, e às produzir_criativo/revisar_previa as lições de edição + ficha do formato. Nichos em
