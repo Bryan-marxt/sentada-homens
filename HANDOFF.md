@@ -152,3 +152,7 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   (x-cron-secret; chamar com `select public.invoke_edge_function('meta-reler-com-apagados',
   '{"account_ids":["990477679667193","1282145060246677"],"since":"2026-12-01","until":"2026-12-22"}')`).
   O deploy foi bloqueado pelo modo automático: espera o OK do Igor.
+  - 22/12 (OK do Igor): `meta-reler-com-apagados` publicada e rodada (filtro de status ACEITO pela Meta, inclui
+    apagados/arquivados). Resultado final: Chronos na Promodenguinho = R$ 61,36 (11/12) + R$ 220,88 (17/12); na BM
+    GRINGA 01 = R$ 137,38 (11/12). Não há mais gasto do Chronos nessas contas. Worker do dia a dia continua sem a mudança
+    (branch `claude/meta-historico-apagados`).
