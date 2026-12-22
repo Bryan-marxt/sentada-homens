@@ -138,22 +138,70 @@ const FERRAMENTAS: { name: string; description: string; inputSchema: Json }[] = 
   },
   {
     name: "criar_produto",
-    description: "Cria um produto no seu Creative Lab. A pasta do Drive é onde a máquina entrega os vídeos: compartilhe a pasta como Editor com o e-mail que o Igor indicar e passe o id ou o link dela.",
+    description:
+      "Cria um produto no Creative Lab com o contexto que a copy e a edição precisam (o mesmo da configuração guiada da tela). Pergunte ao usuário antes; o que ele não souber pode ficar em branco. Com completar_com_ia, a máquina completa o briefing e abre o público em fatias.",
     inputSchema: {
       type: "object",
       properties: {
         codigo: { type: "string", description: "3 letras, ex.: ABC" },
         nome: { type: "string" },
-        pasta_drive: { type: "string", description: "id ou link da pasta de entrega no Google Drive" },
-        cor: { type: "string", description: "cor em hex, opcional (ex.: #2e7d32)" },
+        tipo: { type: "string", description: "ebook, curso, app, comunidade, suplemento/físico, serviço…" },
+        nicho: { type: "string" },
+        idioma_pais: { type: "string", description: "ex.: Português, Brasil" },
+        o_que_e: { type: "string", description: "o que é o produto, em poucas frases" },
+        entregaveis: { type: "string" },
+        mecanismo: { type: "string", description: "o porquê de funcionar / nome do método" },
+        promessa: { type: "string" },
+        bonus: { type: "string" },
+        garantia: { type: "string" },
+        publico: { type: "string", description: "quem compra" },
+        dor: { type: "string" },
+        desejo: { type: "string" },
+        medo: { type: "string" },
+        objecoes: { type: "string" },
+        modelo_venda: { type: "string", description: "VSL, quiz, página, advertorial, WhatsApp, loja de app…" },
+        link_funil: { type: "string" },
+        oferta: { type: "string", description: "preço, parcelas, order bump, upsell" },
+        expert: { type: "string", description: "quem fala nos anúncios" },
+        restricoes: { type: "string", description: "o que não pode aparecer (compliance)" },
+        pasta_drive: { type: "string", description: "link da pasta do Drive para os vídeos prontos" },
+        cor: { type: "string" },
+        completar_com_ia: { type: "boolean", description: "padrão true" },
       },
-      required: ["codigo", "nome"],
+      required: ["codigo", "nome", "o_que_e"],
     },
+  },
+  {
+    name: "ver_produto",
+    description:
+      "Mostra tudo do produto para conferir antes de pedir copy ou edição: briefing, o que tem no produto, público, validados, dissecações prontas, referências no Spy (e quantas ainda na fila), avatares, takes e edições abertas.",
+    inputSchema: { type: "object", properties: { produto: { type: "string" } }, required: ["produto"] },
+  },
+  {
+    name: "enviar_referencias",
+    description:
+      "Manda anúncios de referência (links da Biblioteca de Anúncios, TikTok, Instagram, YouTube, Drive) para o Spy do produto; a máquina baixa e faz a dissecação completa (Gemini) de cada um. É a base para a copy e o padrão de edição. Arquivos do computador: oriente a subir na tela Creative Lab › Validados › Subir validados.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        produto: { type: "string" },
+        links: {
+          type: "array",
+          items: { type: "object", properties: { link: { type: "string" }, observacao: { type: "string" } }, required: ["link"] },
+        },
+      },
+      required: ["produto", "links"],
+    },
+  },
+  {
+    name: "ver_dissecacao",
+    description: "Mostra a dissecação completa de um criativo (17 seções: gancho, linha do tempo, ritmo, legenda, copy, estrutura invisível, para quem vai editar…), pelo id que ver_produto lista.",
+    inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
   },
   {
     name: "pedir_criativo",
     description:
-      "Pede um anúncio em vídeo para a máquina editar com as skills do TG (plano de takes, edição, prévia). A máquina monta a PRÉVIA de todos os hooks e para: você aprova (aprovar) ou pede ajuste (pedir_ajuste). Depois de aprovar, ela renderiza o final e entrega no Drive do produto. Mande a copy LITERAL completa, com os rótulos de cada parte.",
+      "Pede um anúncio em vídeo para a máquina editar com as skills do TG. ANTES: confira produto, copy literal, formato, referência (o anúncio modelado) e avatar com o usuário. (plano de takes, edição, prévia). A máquina monta a PRÉVIA de todos os hooks e para: você aprova (aprovar) ou pede ajuste (pedir_ajuste). Depois de aprovar, ela renderiza o final e entrega no Drive do produto. Mande a copy LITERAL completa, com os rótulos de cada parte.",
     inputSchema: {
       type: "object",
       properties: {
@@ -237,13 +285,14 @@ const FERRAMENTAS: { name: string; description: string; inputSchema: Json }[] = 
   {
     name: "escrever_copy",
     description:
-      "Pede copy de anúncios para um produto (copy diária): o redator analisa o que performa, escreve candidatos modelados na SUA base (spy/dissecações do seu sistema e as referências que você mandar), o revisor aprova os melhores, a remessa sai no Doc do Drive e a máquina já monta as prévias dos criativos aprovados.",
+      "Pede copy de anúncios para um produto (copy diária). ANTES: confira o produto (ver_produto) e a base de referências, e combine quantidade e ângulos com o usuário. o redator analisa o que performa, escreve candidatos modelados na SUA base (spy/dissecações do seu sistema e as referências que você mandar), o revisor aprova os melhores, a remessa sai no Doc do Drive e a máquina já monta as prévias dos criativos aprovados.",
     inputSchema: {
       type: "object",
       properties: {
         produto: { type: "string" },
         qtd: { type: "number", description: "quantos anúncios aprovados (1 a 10, padrão 3)" },
         instrucoes: { type: "string", description: "ângulos, referências (links), formato, o que evitar…" },
+        mesmo_sem_referencia: { type: "boolean", description: "só se o usuário pedir para seguir sem referências" },
       },
       required: ["produto"],
     },
@@ -340,24 +389,72 @@ async function executar(a: Acesso, nome: string, x: Json): Promise<unknown> {
       return await produtos(a);
 
     case "criar_produto": {
-      const codigo = txt(x.codigo).toUpperCase();
-      const nome = txt(x.nome);
-      if (!/^[A-Z]{3}$/.test(codigo)) throw new Recusa("O código tem que ter exatamente 3 letras (ex.: ABC).");
-      if (!nome) throw new Recusa("Informe o nome do produto.");
-      if ((await produtos(a)).some((p) => String(p.codigo).toUpperCase() === codigo)) throw new Recusa(`Você já tem o produto ${codigo}.`);
-      const pasta = txt(x.pasta_drive).match(/[-\w]{25,}/)?.[0] ?? null;
-      const cor = /^#[0-9a-f]{6}$/i.test(txt(x.cor)) ? txt(x.cor) : "#455a64";
-      const abas = ["Briefing", "Produto", "Público", "Estruturas", "Hooks", "Formatos", "Spy", "MicroLeads", "Avatares", "Takes"]
-        .map((n) => `${codigo} ${n}`);
-      const { error } = await db.from("lab_produtos").insert({
-        user_id: a.user_id, chave: `produto:${codigo}`, aba: "banco:produtos", codigo, nome, cor, pasta_drive: pasta, abas,
-        campos: {
-          "CÓDIGO": codigo, "NOME": nome, "COR": cor, "PASTA NO DRIVE (id)": pasta ?? "",
-          "ABAS (uma por linha)": abas.join("\n"), "CRIADO EM": hojeSP().br + "/" + new Date().getUTCFullYear(),
-        },
-      });
-      if (error) throw new Error(error.message);
-      return { ok: true, produto: `${codigo} · ${nome}`, pasta_drive: pasta ?? "sem pasta: a entrega final precisa de uma pasta. Mande o link e eu atualizo (peça ao Igor)." };
+      const campos = ["codigo", "nome", "tipo", "nicho", "idioma_pais", "o_que_e", "entregaveis", "mecanismo", "promessa", "bonus",
+        "garantia", "publico", "dor", "desejo", "medo", "objecoes", "modelo_venda", "link_funil", "oferta", "expert", "restricoes",
+        "pasta_drive", "cor"];
+      const p: Json = {};
+      for (const c of campos) if (txt(x[c])) p[c] = txt(x[c]).slice(0, 4000);
+      p.codigo = txt(x.codigo).toUpperCase();
+      p.completar_com_ia = x.completar_com_ia !== false;
+      const { data, error } = await db.rpc("mcp_produto_novo", { p_user: a.user_id, p });
+      if (error) throw new Recusa(error.message);
+      const d = (data ?? {}) as Json;
+      return {
+        ok: true, produto: d.codigo, ia_completando: !!d.tarefa_id,
+        proximo_passo: "Agora a base de referência: peça anúncios que vendem no nicho (enviar_referencias) ou ofereça minerar o nicho.",
+      };
+    }
+
+    case "ver_produto": {
+      const p = await produtoDo(a, txt(x.produto));
+      const c = p.codigo;
+      const [{ data: textos }, { data: pub }, { data: val }, { data: dis }, { data: spy }, { count: avatares },
+        { count: takes }, { data: eds }] = await Promise.all([
+        db.from("lab_textos").select("tipo, titulo, conteudo").eq("user_id", a.user_id).eq("produto", c).is("removido_em", null),
+        db.from("lab_publico").select("numero, nucleo, dor, desejo, medo, promessa").eq("user_id", a.user_id).eq("produto", c).is("removido_em", null).order("numero"),
+        db.from("lab_validados").select("nome, formato, angulo, link, copy_original").eq("user_id", a.user_id).eq("produto", c).is("removido_em", null).order("ordem").limit(60),
+        db.from("dissecagens").select("id, titulo, formato, origem, criado_em").eq("user_id", a.user_id).eq("produto", c).order("criado_em", { ascending: false }).limit(60),
+        db.from("lab_spy").select("titulo, link, status").eq("user_id", a.user_id).eq("produto", c).is("removido_em", null).limit(200),
+        db.from("lab_avatares").select("id", { count: "exact", head: true }).eq("user_id", a.user_id).eq("produto", c).is("removido_em", null),
+        db.from("lab_takes").select("id", { count: "exact", head: true }).eq("user_id", a.user_id).eq("produto", c).is("removido_em", null),
+        db.from("lab_edicoes").select("anuncio, status").eq("user_id", a.user_id).eq("produto", c).is("removido_em", null).not("status", "in", "(aprovado,no_ar)"),
+      ]);
+      const tx = (t: string) => ((textos ?? []) as Json[]).find((l) => l.tipo === t)?.conteudo ?? null;
+      const spyL = (spy ?? []) as Json[];
+      return {
+        produto: `${c} · ${p.nome}`,
+        pasta_drive: p.pasta_drive ?? "sem pasta de entrega",
+        briefing: tx("briefing"),
+        o_que_tem_no_produto: tx("produto"),
+        publico: pub ?? [],
+        validados: ((val ?? []) as Json[]).map((v) => ({ nome: v.nome, formato: v.formato, angulo: v.angulo, link: v.link, tem_copy: !!txt(v.copy_original) })),
+        dissecacoes_prontas: dis ?? [],
+        spy: { total: spyL.length, na_fila_da_dissecacao: spyL.filter((s) => s.status === "na_fila").length },
+        avatares: avatares ?? 0,
+        takes: takes ?? 0,
+        edicoes_abertas: eds ?? [],
+        base_para_copy: ((dis ?? []) as Json[]).length >= 3 ? "ok" : "pouca: peça referências (enviar_referencias) ou minere o nicho antes da copy",
+      };
+    }
+
+    case "enviar_referencias": {
+      const p = await produtoDo(a, txt(x.produto));
+      const links = (Array.isArray(x.links) ? x.links : []).map((l: Json) => (typeof l === "string" ? { link: l } : l))
+        .filter((l: Json) => /^https?:\/\//.test(txt(l?.link))).slice(0, 30)
+        .map((l: Json) => ({ link: txt(l.link), observacao: txt(l.observacao).slice(0, 300) || undefined }));
+      if (!links.length) throw new Recusa("Mande pelo menos um link de anúncio.");
+      const { data, error } = await db.rpc("mcp_referencias_links", { p_user: a.user_id, p_produto: p.codigo, p_links: links });
+      if (error) throw new Recusa(error.message);
+      return { ok: true, enviados: (data as Json)?.enviados, o_que_acontece: "Viraram cards no Spy do produto; a máquina baixa e disseca cada um. Acompanhe com ver_produto (dissecacoes_prontas)." };
+    }
+
+    case "ver_dissecacao": {
+      const id = txt(x.id);
+      if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Recusa("id inválido.");
+      const { data: d } = await db.from("dissecagens").select("titulo, formato, origem, produto, video_url, biblioteca_url, md, criado_em")
+        .eq("id", id).eq("user_id", a.user_id).maybeSingle();
+      if (!d) throw new Recusa("Dissecação não encontrada no seu sistema.");
+      return { ...d, md: String(d.md ?? "").slice(0, 60000) };
     }
 
     case "pedir_criativo": {
@@ -502,6 +599,16 @@ async function executar(a: Acesso, nome: string, x: Json): Promise<unknown> {
 
     case "escrever_copy": {
       const p = await produtoDo(a, txt(x.produto));
+      // conversa guiada (Igor 22/12): sem base de referência a copy sai genérica — o servidor segura e orienta
+      const [{ count: nDis }, { count: nVal }] = await Promise.all([
+        db.from("dissecagens").select("id", { count: "exact", head: true }).eq("user_id", a.user_id).eq("produto", p.codigo),
+        db.from("lab_validados").select("id", { count: "exact", head: true }).eq("user_id", a.user_id).eq("produto", p.codigo).is("removido_em", null),
+      ]);
+      if (!nDis && !nVal && x.mesmo_sem_referencia !== true) {
+        throw new Recusa(`O ${p.codigo} ainda não tem anúncios de referência dissecados, e a copy do TG modela validados do nicho. ` +
+          "Peça ao usuário links de anúncios que vendem (enviar_referencias), ofereça minerar o nicho (configurar_mineracao + minerar_spy) " +
+          "ou que ele suba os vídeos em Creative Lab › Validados. Só siga sem base se ele pedir explicitamente (mesmo_sem_referencia: true).");
+      }
       const qtd = Math.min(10, Math.max(1, Number(x.qtd) || 3));
       const { data, error } = await db.rpc("time_abrir_tarefa", {
         p_user: a.user_id, p_conv: null,
@@ -591,6 +698,34 @@ async function executar(a: Acesso, nome: string, x: Json): Promise<unknown> {
   throw new Recusa(`Ferramenta desconhecida: ${nome}`);
 }
 
+// ── como conduzir a conversa (Igor 22/12: "a conversa tem que ser bem inteligente… perguntar se já tem produto no
+// creative lab, conferir, pedir criativos validados de referência pra dissecar e entender padrão de edição") ──
+const INSTRUCOES = `Você é o assistente do TGTracker, o sistema de criativos do usuário. Quem executa o trabalho é a máquina 24h do TG, com as skills do TG; você conversa, confere o sistema e faz os pedidos certos.
+
+COMO CONVERSAR
+- Conversa guiada: uma ou duas perguntas por vez, em português, curto. Nunca invente nada do sistema: consulte antes (meu_sistema, listar_produtos, ver_produto).
+- Antes de criar qualquer pedido para a máquina, resuma o que vai pedir e confirme com o usuário (cada pedido gasta a máquina e conta no limite do dia).
+- Depois de pedir, diga o que acontece e quanto demora (a máquina trabalha em fila: de minutos a algumas horas) e como acompanhar.
+
+FLUXO "QUERO COPY / ANÚNCIOS"
+1. listar_produtos. O produto não existe? Crie com criar_produto, perguntando antes: nome e código de 3 letras, o que é e o que a pessoa recebe, público (dor, desejo, medo), promessa e mecanismo, modelo de venda e link do funil, idioma e país, quem fala nos anúncios, o que não pode aparecer.
+2. ver_produto: confira briefing e público. Faltou algo importante? Pergunte e complete (falar_com_o_time pedindo para completar o briefing).
+3. Base de referência: a copy do TG modela anúncios VALIDADOS do mesmo nicho (gancho, estrutura, CTA e padrão de edição), nunca genérica. Se ver_produto mostra poucas dissecações/referências, peça ao usuário 3 a 10 anúncios que estão vendendo no nicho dele (links da Biblioteca de Anúncios, TikTok, Instagram, Drive) e mande com enviar_referencias; ou ofereça minerar o nicho (configurar_mineracao + minerar_spy); ou diga que ele pode subir os vídeos na tela Creative Lab › Validados › "Subir validados". Espere as dissecações ficarem prontas (ver_produto) antes de pedir a copy.
+4. Pergunte: quantos anúncios, ângulos que quer testar, formato (UGC, talking head, animação…), o que evitar.
+5. Resuma, confirme e chame escrever_copy. Acompanhe com listar_tarefas / ver_tarefa.
+
+FLUXO "QUERO EDITAR UM ANÚNCIO"
+1. O produto existe (ver_produto)? 2. A copy está pronta, literal, com H1/H2/H3/BODY/CTA (ou o link do Doc)? Se não, ofereça o fluxo de copy. 3. Formato e a REFERÊNCIA (link do anúncio que vai modelar: é dele que sai o padrão de edição). 4. Avatar e cenário: ver_produto mostra os avatares; sem avatar, peça para subir em Creative Lab › Avatares › "Subir avatar" ou combine o que usar. 5. Resuma, confirme e chame pedir_criativo.
+6. Acompanhe com ver_edicao. Prévia pronta (status "conferir"): mostre os links dos vídeos e pergunte se aprova ou o que ajustar (com o tempo do trecho). Use aprovar ou pedir_ajuste. Vídeo final pronto ("editado"): mostre e pergunte se aprova.
+
+FLUXO "QUERO MINERAR / ESTUDAR O NICHO"
+Pergunte nicho, termos de busca e países → configurar_mineracao → minerar_spy. Depois listar_spy e sugira dissecar (dissecar) as ofertas com mais anúncios ativos. ver_dissecacao mostra a análise completa.
+
+QUALQUER OUTRA COISA (funil, VSL, estudo de voz do público, remessa, estudo de formato, dúvidas)
+falar_com_o_time e, alguns minutos depois, ler_conversa.
+
+Comece sempre por meu_sistema para saber onde o usuário está.`;
+
 // ── JSON-RPC ───────────────────────────────────────────────────────────────
 
 async function responder(a: Acesso, m: Json): Promise<Json | null> {
@@ -602,13 +737,8 @@ async function responder(a: Acesso, m: Json): Promise<Json | null> {
       return ok({
         protocolVersion: m.params?.protocolVersion ?? "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "tg-sistema", version: "1.1.0" },
-        instructions:
-          "Sistema do TG. Você opera o sistema do usuário; quem executa é a máquina 24h do TG com as skills do TG. " +
-          "Ferramentas diretas: produtos, escrever_copy, pedir_criativo (edição com a copy dele), aprovar/pedir_ajuste, " +
-          "minerar_takes, configurar_mineracao/minerar_spy/listar_spy, dissecar, ver_tarefa. Para QUALQUER outra coisa que o " +
-          "sistema faz (funil, VSL, estudo de voz, remessa, estudo de formato, dúvidas), use falar_com_o_time e depois ler_conversa. " +
-          "Fluxo do criativo: prévia → status 'conferir' → aprovar ou pedir_ajuste → final → 'editado' → aprovar. Comece por meu_sistema.",
+        serverInfo: { name: "TGTracker", title: "TGTracker", version: "1.2.0" },
+        instructions: INSTRUCOES,
       });
     case "ping":
       return ok({});
