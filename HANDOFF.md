@@ -45,7 +45,11 @@
 - **Ofertas novas por link (22/12):** pet (Dr. Douglas Bon…, 1 link do IG) e músicas de IA para casais/família (3 links do
   IG), para remodelar no GLOBAL EM ESPANHOL. Tarefa do Téo 2837f4c0 (mapear_spy, `oferta_por_link`) acha a página;
   gatilho `maquina_tarefa_oferta_por_link` grava em lab_ofertas (na_fila) → dissecação + esteira "escolhida".
-  `fila_ia_nasce_pausada` agora pausa só estudos diários; ofertas andam. Falta registrar "espanhol" na oferta da esteira.
+  `fila_ia_nasce_pausada` agora pausa só estudos diários; ofertas andam. Resultado: Dr. Douglas Bonavito (Bone Broth,
+  produto físico) + Nutri My Pet (mesma oferta, duplicada), Crie Seu Video e AnimaVida (filme/trailer personalizado do casal)
+  entraram em Ofertas/esteira. Igor: presente = 2 ofertas (FILME: Crie Seu Video/AnimaVida; MÚSICA: Una Canción para
+  Recordar MX 1257552387448862, ref. MX 113552195092373). Spy Library gravada por mim (Téo não gravou). Pet do link do Igor
+  é @cachorroforteoficial: tarefa ae14d236 acha a página. Falta: Nutri My Pet duplicada (perguntar), "espanhol" na esteira.
 - **Ciclo da semana (22/12):** rotina `plano_semana` (seg 7h, SDA e DGO): Otto+Cleber relatório da semana (raiox 7d/30d,
   edições, CPA/CPM/CTR/gancho), Rafa plano com cotas (refinar/ângulo/avatar/formato) e distribui tarefas (Téo, Ravi, Nina,
   Kauã). Fica em `planos_semana`, entra no pedido da copy diária/revisão (gatilho `plano_semana_no_pedido`) e aparece em
