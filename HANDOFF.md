@@ -123,5 +123,5 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   tarefa da máquina; foi ao ar com o arquivo da prévia, SDA_AD294_PREVIA_V2). Sobraram 30 em Erro sem gasto na Meta.
 - Produtos não somem mais pela planilha (22/12): gatilho `lab_produto_nao_some_pela_planilha` em lab_produtos ignora
   removido_em vindo do espelho (aba PRODUTOS). Tirar produto de propósito: `set local lab.remover_produto = 'sim'` na
-  mesma transação. CHR (Chronos) restaurado; SOB (Plano 72 Horas) continua escondido desde 17/12 (não pedido).
+  mesma transação. CHR (Chronos) e SOB (Plano 72 Horas) restaurados.
   Fonte: `produtos-nao-somem.sql`.
