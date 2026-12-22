@@ -54,6 +54,15 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   engano e o Igor reprovou; não repetir. Abaixo de 8 não vai para o Igor.
 - **Nomes:** "DGO AD00X Hn V2.mp4" (V3 na próxima rodada). Reprovados vão para REPROVADOS.
 
+## Criativos diários prontos às 8h (ligado 21/12, só SDA)
+- Fonte: `copy-diaria.sql` (aplicado). Liga/desliga por produto em `ofertas_time_config.copy_diaria`.
+- 21:07 BRT `copy-diaria-noite` → `copy_diaria` (Otto lê `copy_diaria_raiox` da Meta + Duda escreve 6) → `revisar_copy`
+  (outra sessão, nota ≥ 8, publica a remessa pelo enviar_documento.py; < 3 aprovados = rodada 2 uma vez) →
+  `produzir_criativo` com `auto_revisar` → `revisar_previa` (outra sessão) decide o card (renderizar/refazer, até 3x) →
+  render final na Lambda → Editados. 07:57 `copy-diaria-resumo-8h` avisa no sino.
+- Textos das etapas em `app_config.copy_diaria_instrucoes_redator|revisor|revisor_previa`. Trigger `zz_copy_diaria_encadear`.
+- Primeira rodada: tarefa `b0c8e683` (21/12 22h). Conferir de manhã: notas do revisor, remessa R60 e os cards.
+
 ## Pendências
 1. Enxugar `render_maquina_prompt` (~44 mil para ~12 mil letras), sem tirar regra, só repetição. O Igor aprovou. Fazer
    backup antes.

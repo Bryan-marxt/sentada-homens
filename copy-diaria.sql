@@ -19,6 +19,14 @@
 
 alter table public.ofertas_time_config add column if not exists copy_diaria jsonb not null default '{}'::jsonb;
 
+-- os 3 tipos novos na fila da máquina (sem isso o insert falha: maquina_tarefas_tipo_check)
+alter table public.maquina_tarefas drop constraint maquina_tarefas_tipo_check;
+alter table public.maquina_tarefas add constraint maquina_tarefas_tipo_check check (tipo = any (array[
+  'estudo_formato', 'dissecar_produto', 'fila_ia', 'coleta_voz', 'minerar_spy', 'mapear_spy', 'gerar_remessa',
+  'produzir_criativo', 'voz_produto', 'criar_produto', 'revisar_criativo', 'organizar_remessa', 'minerar_takes',
+  'preparar_criativo', 'mapear_funil', 'transcrever_vsl',
+  'copy_diaria', 'revisar_copy', 'revisar_previa']::text[]));
+
 -- ------------------------------------------------------------------------------------------------------------
 -- 1) Raio-x de performance (o Otto ligado nos produtos que já existem, não só nos da esteira)
 -- ------------------------------------------------------------------------------------------------------------
