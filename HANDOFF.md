@@ -61,7 +61,12 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   `produzir_criativo` com `auto_revisar` → `revisar_previa` (outra sessão) decide o card (renderizar/refazer, até 3x) →
   render final na Lambda → Editados. 07:57 `copy-diaria-resumo-8h` avisa no sino.
 - Textos das etapas em `app_config.copy_diaria_instrucoes_redator|revisor|revisor_previa`. Trigger `zz_copy_diaria_encadear`.
-- Primeira rodada: tarefa `b0c8e683` (21/12 22h). Conferir de manhã: notas do revisor, remessa R60 e os cards.
+- Primeira rodada: R60, AD739–741 (21/12). Voz da Vanessa saiu em XTTS (ruim) → regra 36; refazer a voz quando o plano pagar.
+- Missão do Igor 22/12 (10 bodies diferentes x 3 hooks): R61, AD742–751, 30 vídeos prontos às 3h28 em Editados (revisor
+  automático 8 a 8,5; 5 prévias reprovadas e refeitas antes). Formatos sem a voz da Vanessa; atriz do AD075 vestida no
+  Higgsfield (Kling 3.0 Motion Control, o modo que o Igor usou).
+- ElevenLabs gestorigormaia2 = plano Free: sem clone (o VANESSA_PODCAST O3MVHTm95qj4biYmO3fb existe e volta a funcionar no
+  Starter) e a cota grátis acabou em 22/12. Amostras limpas da voz: creative-lab/vozes/SDA/vanessa_amostra_1|2.mp3.
 
 ## Pendências
 1. Enxugar `render_maquina_prompt` (~44 mil para ~12 mil letras), sem tirar regra, só repetição. O Igor aprovou. Fazer
