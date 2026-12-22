@@ -24,7 +24,7 @@
   `skills/compradas/copy-senior` (main, a máquina instala sozinha); `copy_diaria_instrucoes_redator` e `_revisor` passam a
   mandar a Ana e o Claudio usarem a copy-senior além da TG Copy (backups `*_backup_22_12`). Rotinas novas LIGADAS pelo
   Igor; "Lapidar" rodou em 22/12 17h05 (AD279/AD324/AD317), Claudio aprovou 2/6 e devolveu para a rodada 2.
-- Pendente: há duas "Gabi" (mecanismo, do time novo, e gestão, a antiga); o Igor decide se renomeia.
+- A Gabi antiga (gestão da fila) virou **Gisele** em 22/12, para não confundir com a Gabi do mecanismo.
 
 # Ponto de partida para a próxima sessão (atualizado 01/12, ~14h de Brasília)
 
