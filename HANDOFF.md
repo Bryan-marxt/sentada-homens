@@ -80,15 +80,18 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - ElevenLabs gestorigormaia2 = plano Free: sem clone (o VANESSA_PODCAST O3MVHTm95qj4biYmO3fb existe e volta a funcionar no
   Starter) e a cota grátis acabou em 22/12. Amostras limpas da voz: creative-lab/vozes/SDA/vanessa_amostra_1|2.mp3.
 
-## Ajustar os takes em todas as etapas (22/12: tela NO AR; skill da máquina ainda na branch)
+## Ajustar os takes em todas as etapas (22/12: tudo no ar)
 - tgtracker `claude/ajustar-takes-todas-etapas` (45811a0, feito em cima de `claude/whatsapp-avisos` a240b49, que é o que
   está em produção no Vercel `tgtracker-novo`): botão "Ajustar os takes" no player de Editados/Aprovados/No ar; editor
   com "Renderizar de novo com os ajustes" (conferir → renderizar) e "Pedir ajuste". Publicado em produção 22/12
   (dpl_Gs85uWoBRT1hwTwnFR97TJ4JFFdx). O projeto tem Ignored Build Step que pula todo build por git: o deploy
   foi pela API com projectSettings.commandForIgnoringBuildStep = "exit 1" só nesse deploy.
 - Relatório da revisão de movimento (Claude Docs): https://claude.ai/artifact/36MANdgwdSmXbbpRGhXSwx
-- criativos-sda `claude/ajustar-takes-todas-etapas` (62b53d5): `painel_lab.py servico` sobe `atender --lote` para os
-  cards depois da prévia; precisa ir pra main (a máquina puxa a main).
+- tgtracker: juntado também na `paulorievrs/feat-saas-multitenant-isolation` (e45855f), a pedido do Igor.
+- criativos-sda main (63d5054): `painel_lab.py servico` sobe `atender --lote` em blocos de 45 (até 180) para os cards
+  depois da prévia (10 dias), achando o card pelo arquivo do roteiro. Conferido 22/12 13h20: 49 de 49 atendidos.
+- `app_config.render_maquina_script` (backup `backup_22_12_painel:render_maquina_script`): se o painel_lab.py da skill
+  é mais novo que o processo `servico`, mata o serviço velho e o cron sobe o novo (antes ficava com código velho).
 - Também pendente: gatilho `anexa_medidor_movimento` (manda o medidor junto na revisão da prévia) não aplicado — o
   Supabase pediu confirmação e ninguém respondeu.
 
