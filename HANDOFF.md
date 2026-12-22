@@ -50,8 +50,8 @@
   "ZUMBA FIT"/"ZUM"/"FLASH"). Antes o Otto via R$ 725 do DGO e dizia "conta parada"; manual do DGO refeito.
 - **Triagem das sugestões (22/12):** 328 conferidas no código: 42 já aplicadas, 229 faltam, 57 não se aplicam (com evidência).
   Corrigido 22/12: subir da seção RENDER do `render_maquina_prompt` manda `"etapa"` ($ETAPA, padrão "tarefa"; backup
-  `render_maquina_prompt_backup_22_12_subir`), 16 sugestões marcadas aplicadas. Em aberto: skills/tg-copy manda "ZUMBA FIT"
-  nos criativos (regra de 01/12 15h45) x Igor 22/12 "DanceGo, Zumba só como estilo" — perguntado ao Igor.
+  `render_maquina_prompt_backup_22_12_subir`), 16 sugestões marcadas aplicadas. Nome do DGO decidido pelo Igor
+  em 22/12: DanceGo no sistema, "Zumba Fit"/"Zumba" na copy (skill tg-copy estava certa; corrigida a rotina do DGO e o CLAUDE.md).
 - **Estudos no pedido (22/12):** gatilho `conhecimento_no_pedido` (antes de inserir tarefa) leva às tarefas copy_diaria/
   revisar_copy as lições de `ofertas_conhecimento` (copy/criativos, nicho do produto, filtradas) + voz do público + dissecações
   do nicho, e às produzir_criativo/revisar_previa as lições de edição + ficha do formato. Nichos em
