@@ -144,3 +144,12 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Voz da expert só do clone dela no ElevenLabs (Igor, 22/12)
+"Só a voz da Vanessa que ficou bem fora… ficou zoado… essa conta do eleven labs não tem a voz dela clonada."
+
+- A fala da expert (Vanessa na SDA, Monique no DGO) sai só do clone dela no ElevenLabs. Nunca XTTS, clone local, voz
+  genérica ou voz de gerador de vídeo, nem na prévia.
+- Sem o clone na conta da chave da máquina: parar antes da prévia e avisar (`faltando: elevenlabs`).
+- Gravado como regra 36 em `app_config.render_maquina_prompt` (backup `backup_22_12_voz:render_maquina_prompt`) e para os
+  agentes (`ofertas_time_eventos` `pedido_do_dono`, chaves edicao, criativos, takes).
