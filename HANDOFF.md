@@ -42,6 +42,16 @@
   "Aprender com os resultados" (Otto, 6h30, SDA e DGO, tipo `aprender_resultados`) escreve `produto_manual` e lições
   (`ofertas_time_eventos` licao/copy); o gatilho `copy_diaria_manual_no_pedido` põe o manual na copy diária e na
   revisão. 1ª rodada 22/12: SDA 8 lições, DGO 7 (DGO: conta parada, só empata com CPA ≤ R$30).
+- **Esteira das ofertas novas (noite de 22/12, meta do Igor: acordar com as ofertas prontas para subir):** time de ofertas
+  liberado (4 simultâneas, meta 4/dia, 0h–24h, todos os dias). Dossiê lê a dissecação no formato novo
+  (`dossie_da_dissecacao`); funil da oferta bloco a bloco (`oferta_funil_mapear` + `maquina_tarefa_funil_oferta`, botão
+  "Ver bloco a bloco" na tela); régua: Apify voltou (Igor pôs crédito; US$ 70/mês, ~US$ 9 livres) e
+  `app_config.regua_pela_maquina` = 'nao'; o ranking por impressões da máquina (top 10 da página, `regua_modo`
+  ranking_da_pagina) entrou no dossiê e a etapa "anuncios" foi refeita com ele; regua-calibrar v39 aceita `cards_maquina`
+  (consulta combinada no navegador NÃO funciona: a Biblioteca ignora page_ids[]). Voz do público: coleta pela máquina
+  quando a Apify falha (`esteira_voz_pela_maquina`), buscas em espanhol para as 3 de presente. Pedidos do dono para os
+  cargos (≤ 280 caracteres, senão cortam): pet → infoproduto; presente = página, nunca X1; tudo para o cliente em
+  ESPANHOL, preço em USD. Ronda: send_later de 40 em 40 min.
 - **Ofertas novas por link (22/12):** pet (Dr. Douglas Bon…, 1 link do IG) e músicas de IA para casais/família (3 links do
   IG), para remodelar no GLOBAL EM ESPANHOL. Tarefa do Téo 2837f4c0 (mapear_spy, `oferta_por_link`) acha a página;
   gatilho `maquina_tarefa_oferta_por_link` grava em lab_ofertas (na_fila) → dissecação + esteira "escolhida".
