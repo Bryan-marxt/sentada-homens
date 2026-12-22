@@ -45,7 +45,7 @@
 - **Estudos no pedido (22/12):** gatilho `conhecimento_no_pedido` (antes de inserir tarefa) leva às tarefas copy_diaria/
   revisar_copy as lições de `ofertas_conhecimento` (copy/criativos, nicho do produto, filtradas) + voz do público + dissecações
   do nicho, e às produzir_criativo/revisar_previa as lições de edição + ficha do formato. Nichos em
-  `app_config.produto_nichos`. Faltam: voz do público do SDA e do DGO (não existem) e dissecações do nicho do SDA (0).
+  `app_config.produto_nichos`. Pedidos em 22/12: voz do público SDA e DGO (lab_voz_pedir) e 3 dissecações para o SDA (Energia Masculina, Dri Martini, Mía Huichaqueo; nicho "Sexualidade / Relacionamento").
 - A Gabi antiga (gestão da fila) virou **Gisele** em 22/12, para não confundir com a Gabi do mecanismo.
 
 # Ponto de partida para a próxima sessão (atualizado 01/12, ~14h de Brasília)
