@@ -129,3 +129,8 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   não). Refeito em lab_anuncios, aba própria "Creative Lab (CHR)" (o espelho da planilha não mexe nela), AD001–AD010
   R51 com status das edições + Meta (AD001/AD003 No ar; 002/004/005/006/008/009 Aprovado; 007/010 Editado), sem ângulo
   e copy. Os cards AD005 V6 e AD007 que o Vitor tirou do quadro em 17/12 voltaram (produto = CHR).
+- Resultados em Creative Lab › Anúncios (22/12): `_criativo_prefixo` não põe mais espaço quando o painel tem nome de
+  uma palavra (CHN, CDO, MEMO, PDA, DNC, PROSPERIDADE, LowTicket, Candidiase: antes nenhum número desses painéis
+  aparecia). Tabela `lab_painel_prefixo` (painel → produto padrão; CHN = CHR): anúncio sem produto no nome ("AD002")
+  herda o produto do painel em `resultados_criativos_ia_dados`. Backups `backup_22_12_prefixo` e
+  `backup_22_12_painel_prefixo`. CHR AD002 passou a No ar (rodou em 21/12 no CHN como "AD002").
