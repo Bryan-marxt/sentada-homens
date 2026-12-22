@@ -134,3 +134,14 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   aparecia). Tabela `lab_painel_prefixo` (painel → produto padrão; CHN = CHR): anúncio sem produto no nome ("AD002")
   herda o produto do painel em `resultados_criativos_ia_dados`. Backups `backup_22_12_prefixo` e
   `backup_22_12_painel_prefixo`. CHR AD002 passou a No ar (rodou em 21/12 no CHN como "AD002").
+- Chronos, revisão funda (22/12):
+  - Os "AD001/AD002/AD003" sem prefixo do painel CHN eram do ORACIÓN (campanhas "ORACION … R1 - ADxxx"), não do
+    Chronos: a ligação CHN = CHR em `lab_painel_prefixo` foi DESFEITA e o CHR AD002 voltou para Aprovado.
+  - Meta (BM GRINGA 01, campanha CHR EUA 10.12 R51): AD002 H1/H2/H3, AD001 H1, AD004 H2/H3 e AD005 H1/H3 REPROVADOS.
+    Gasto real do Chronos nas cópias do tgtracker: R$ 421,62 (11 e 17/12). Promodenguinho não está liberada no conector
+    da Meta; a cópia dela tem buracos (12-14 e 18/12) e as contas do Chronos nunca passaram pela fila de histórico.
+    Pedido em `account_sync_queue` (prioridade 1) de 01/12 a 22/12 para 990477679667193 e 1282145060246677.
+  - Card "CHR AD005 diagnóstico" tirado do quadro.
+  - Regra nova `lab_edicao_cria_anuncio`: card em Editados/Aprovados/No ar cria a linha em lab_anuncios (aba
+    "Creative Lab (<COD>)") se não existir; a planilha trazendo o anúncio tira a automática. 33 criadas (CTQ 13, CDO EN 10,
+    CAT 5, NEF 5). Fonte `anuncio-nasce-da-edicao.sql`.
