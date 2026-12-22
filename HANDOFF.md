@@ -145,3 +145,10 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   - Regra nova `lab_edicao_cria_anuncio`: card em Editados/Aprovados/No ar cria a linha em lab_anuncios (aba
     "Creative Lab (<COD>)") se não existir; a planilha trazendo o anúncio tira a automática. 33 criadas (CTQ 13, CDO EN 10,
     CAT 5, NEF 5). Fonte `anuncio-nasce-da-edicao.sql`.
+- Chronos "rodou mais na Promodenguinho" (22/12): a releitura pela fila (01-22/12) achou só R$ 419,62 do Chronos.
+  Suspeita: o worker `sync-meta-historical` pede só `spend > 0` no nível de anúncio, e a Meta não devolve gasto de
+  anúncio APAGADO/ARQUIVADO sem filtro de `ad.effective_status`. Correção pronta na branch do tgtracker
+  `claude/meta-historico-apagados` (21ca6eeb): worker com todos os status + função `meta-reler-com-apagados`
+  (x-cron-secret; chamar com `select public.invoke_edge_function('meta-reler-com-apagados',
+  '{"account_ids":["990477679667193","1282145060246677"],"since":"2026-12-01","until":"2026-12-22"}')`).
+  O deploy foi bloqueado pelo modo automático: espera o OK do Igor.
