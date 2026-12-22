@@ -1,5 +1,6 @@
 // tg-mcp: o sistema do TG como conector MCP (Igor 22/12).
 // "Criar um MCP do nosso sistema, pra ele conectar no Claude dele, pra ele operar as skills… sem poder mudar".
+// "O mcp tem que fazer tudo que fazemos por aqui no sistema" (22/12): ferramentas diretas + o chat do time.
 //
 // Quem conecta é o DONO de um workspace (um amigo do Igor com sistema próprio). O token vai na URL do conector
 // (…/functions/v1/tg-mcp?token=tgm_…) e só o sha256 fica em mcp_tokens. O token define o workspace; nenhuma
@@ -220,7 +221,79 @@ const FERRAMENTAS: { name: string; description: string; inputSchema: Json }[] = 
   {
     name: "listar_tarefas",
     description: "O que a máquina tem do seu sistema: na fila, fazendo, pronto, erro (últimas 30).",
-    inputSchema: { type: "object", properties: { estado: { type: "string", description: "aguardando, fazendo, pronto, erro, cancelado" } } },
+    inputSchema: { type: "object", properties: { estado: { type: "string", description: "aguardando, fazendo, pronto, erro, cancelado, pausado" } } },
+  },
+  {
+    name: "falar_com_o_time",
+    description:
+      "Fala com o time do TG, como no chat do sistema. Serve para QUALQUER trabalho: escrever copy, dissecar oferta ou VSL, mapear funil, estudo de voz do público, gerar remessa, estudo de formato, minerar, produzir criativo, tirar dúvida sobre o sistema. O time responde e abre as tarefas na máquina 24h. A resposta chega em alguns minutos: leia com ler_conversa.",
+    inputSchema: { type: "object", properties: { mensagem: { type: "string" } }, required: ["mensagem"] },
+  },
+  {
+    name: "ler_conversa",
+    description: "Lê as últimas mensagens da conversa com o time (suas e as respostas). Use depois de falar_com_o_time.",
+    inputSchema: { type: "object", properties: { quantas: { type: "number", description: "padrão 12, máx. 40" } } },
+  },
+  {
+    name: "escrever_copy",
+    description:
+      "Pede copy de anúncios para um produto (copy diária): o redator analisa o que performa, escreve candidatos modelados na SUA base (spy/dissecações do seu sistema e as referências que você mandar), o revisor aprova os melhores, a remessa sai no Doc do Drive e a máquina já monta as prévias dos criativos aprovados.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        produto: { type: "string" },
+        qtd: { type: "number", description: "quantos anúncios aprovados (1 a 10, padrão 3)" },
+        instrucoes: { type: "string", description: "ângulos, referências (links), formato, o que evitar…" },
+      },
+      required: ["produto"],
+    },
+  },
+  {
+    name: "configurar_mineracao",
+    description: "Define os nichos e termos que a máquina usa para minerar ofertas na Biblioteca de Anúncios para o SEU sistema. Não liga mineração automática: para minerar, use minerar_spy.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        nichos: {
+          type: "array",
+          items: { type: "object", properties: { nome: { type: "string" }, termos: { type: "array", items: { type: "string" } } }, required: ["nome", "termos"] },
+        },
+        paises: { type: "array", items: { type: "string" }, description: "ex.: [\"BR\"], padrão BR" },
+        min_ativos: { type: "number", description: "mínimo de anúncios ativos para guardar a oferta (padrão 15)" },
+        por_dia: { type: "number", description: "quantas ofertas olhar por rodada (padrão 30, máx. 100)" },
+      },
+      required: ["nichos"],
+    },
+  },
+  {
+    name: "minerar_spy",
+    description: "Pede uma rodada de mineração na Biblioteca de Anúncios com os nichos configurados (um nicho por rodada, em rodízio). As ofertas achadas entram na sua Spy (veja com listar_spy).",
+    inputSchema: { type: "object", properties: {} },
+  },
+  {
+    name: "listar_spy",
+    description: "Lista as ofertas mineradas no seu sistema (anunciante, página, anúncios ativos, nicho, categoria, situação).",
+    inputSchema: { type: "object", properties: { nicho: { type: "string" }, limite: { type: "number" } } },
+  },
+  {
+    name: "dissecar",
+    description: "Pede a dissecação de uma oferta concorrente (anúncios, funil, mecanismo, oferta) para a sua base. Informe o link da Biblioteca de Anúncios/página ou o page_id.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        link_ou_page_id: { type: "string" },
+        anunciante: { type: "string" },
+        nicho: { type: "string" },
+        pais: { type: "string", description: "padrão BR" },
+        observacoes: { type: "string" },
+      },
+      required: ["link_ou_page_id"],
+    },
+  },
+  {
+    name: "ver_tarefa",
+    description: "Mostra o resultado completo de uma tarefa da máquina (copy escrita, dissecação, mineração…), pelo id de listar_tarefas.",
+    inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
   },
   {
     name: "cancelar_tarefa",
@@ -392,6 +465,120 @@ async function executar(a: Acesso, nome: string, x: Json): Promise<unknown> {
       });
     }
 
+    case "falar_com_o_time": {
+      const msg = txt(x.mensagem);
+      if (!msg) throw new Recusa("Escreva a mensagem.");
+      const { data, error } = await db.rpc("mcp_chat_enviar", { p_user: a.user_id, p_texto: msg.slice(0, 8000) });
+      if (error) throw new Error(error.message);
+      const d = (data ?? {}) as Json;
+      return {
+        ok: true,
+        imediato: !!d.imediato,
+        proximo_passo: d.imediato ? "A resposta já está na conversa: use ler_conversa." : "O time recebeu. A resposta chega em alguns minutos: use ler_conversa.",
+      };
+    }
+
+    case "ler_conversa": {
+      const n = Math.min(40, Math.max(1, Number(x.quantas) || 12));
+      const { data: conv } = await db.from("conversas").select("id").eq("user_id", a.user_id).eq("escopo", "geral")
+        .order("created_at").limit(1);
+      if (!conv?.length) return { mensagens: [], aviso: "Ainda não há conversa. Use falar_com_o_time." };
+      const [{ data: msgs }, { data: ag }] = await Promise.all([
+        db.from("conversa_mensagens").select("papel, autor_chave, texto, created_at").eq("conversa_id", conv[0].id)
+          .order("created_at", { ascending: false }).limit(n),
+        db.from("time_agentes").select("chave, nome"),
+      ]);
+      const nomes = new Map(((ag ?? []) as Json[]).map((g) => [String(g.chave), String(g.nome)]));
+      const { data: pend } = await db.from("maquina_tarefas").select("id").eq("user_id", a.user_id).eq("tipo", "chat_time")
+        .in("estado", ["aguardando", "fazendo"]).limit(1);
+      return {
+        time_ainda_respondendo: !!pend?.length,
+        mensagens: ((msgs ?? []) as Json[]).reverse().map((m) => ({
+          quem: m.papel === "user" ? "você" : nomes.get(String(m.autor_chave)) ?? "Time",
+          texto: m.texto, em: m.created_at,
+        })),
+      };
+    }
+
+    case "escrever_copy": {
+      const p = await produtoDo(a, txt(x.produto));
+      const qtd = Math.min(10, Math.max(1, Number(x.qtd) || 3));
+      const { data, error } = await db.rpc("time_abrir_tarefa", {
+        p_user: a.user_id, p_conv: null,
+        t: { atalho: "copy_diaria", produto: p.codigo, qtd, instrucoes: txt(x.instrucoes).slice(0, 4000) },
+      });
+      if (error) throw new Error(error.message);
+      return { ok: true, tarefa: data, o_que_acontece: "Redator escreve, revisor aprova, remessa vai para o Doc no Drive do produto e as prévias dos aprovados entram na Edição. Acompanhe com listar_tarefas / meu_sistema." };
+    }
+
+    case "configurar_mineracao": {
+      const nichos = (Array.isArray(x.nichos) ? x.nichos : []).slice(0, 20).map((n: Json) => ({
+        nome: txt(n?.nome).slice(0, 60), ativo: true,
+        termos: (Array.isArray(n?.termos) ? n.termos : []).map(txt).filter(Boolean).slice(0, 15),
+      })).filter((n: Json) => n.nome && n.termos.length);
+      if (!nichos.length) throw new Recusa("Mande pelo menos um nicho com termos de busca.");
+      const paises = (Array.isArray(x.paises) && x.paises.length ? x.paises : ["BR"]).map((s: unknown) => txt(s).toUpperCase())
+        .filter((s: string) => /^[A-Z]{2}$/.test(s)).slice(0, 10);
+      const mineracao = {
+        ligado: false, nichos, paises: paises.length ? paises : ["BR"], proximo: 0,
+        min_ativos: Math.max(1, Number(x.min_ativos) || 15), por_dia: Math.min(100, Math.max(1, Number(x.por_dia) || 30)),
+      };
+      const { data: tem } = await db.from("ofertas_time_config").select("user_id").eq("user_id", a.user_id).maybeSingle();
+      const { error } = tem
+        ? await db.from("ofertas_time_config").update({ mineracao, atualizado_em: new Date().toISOString() }).eq("user_id", a.user_id)
+        : await db.from("ofertas_time_config").insert({ user_id: a.user_id, ligado: false, mineracao });
+      if (error) throw new Error(error.message);
+      return { ok: true, nichos: nichos.map((n: Json) => n.nome), paises: mineracao.paises, proximo_passo: "Use minerar_spy para rodar." };
+    }
+
+    case "minerar_spy": {
+      const { data: cfg } = await db.from("ofertas_time_config").select("mineracao").eq("user_id", a.user_id).maybeSingle();
+      if (!((cfg?.mineracao as Json)?.nichos ?? []).length) throw new Recusa("Configure os nichos antes com configurar_mineracao.");
+      const { data, error } = await db.rpc("time_abrir_tarefa", { p_user: a.user_id, p_conv: null, t: { atalho: "minerar_spy" } });
+      if (error) throw new Error(error.message);
+      return { ok: true, tarefa: data };
+    }
+
+    case "listar_spy": {
+      let q = db.from("lab_spy_achados").select("anunciante, page_id, ativos, nicho, categoria, status, produto_oferta, link_destino, rodando_desde")
+        .eq("user_id", a.user_id).is("removido_em", null);
+      if (txt(x.nicho)) q = q.ilike("nicho", `%${txt(x.nicho)}%`);
+      const { data } = await q.order("ativos", { ascending: false, nullsFirst: false }).limit(Math.min(200, Math.max(1, Number(x.limite) || 50)));
+      return data ?? [];
+    }
+
+    case "dissecar": {
+      const alvo = txt(x.link_ou_page_id);
+      if (!alvo) throw new Recusa("Mande o link da Biblioteca de Anúncios/página ou o page_id.");
+      const pageId = alvo.match(/(?:view_all_page_id=|page_id=|^)(\d{6,20})/)?.[1] ?? null;
+      const { data, error } = await db.rpc("time_abrir_tarefa", {
+        p_user: a.user_id, p_conv: null,
+        t: {
+          tipo: "dissecar_produto", titulo: `Dissecar ${txt(x.anunciante) || pageId || "oferta"} (pedido pelo MCP)`,
+          instrucoes: `Dissecação pedida pelo dono do workspace pelo MCP. ${txt(x.observacoes)}`.slice(0, 3000),
+          pedido: {
+            page_id: pageId, biblioteca: /^https?:/.test(alvo) ? alvo : null, anunciante: txt(x.anunciante) || null,
+            nicho: txt(x.nicho) || null, pais: (txt(x.pais) || "BR").toUpperCase().slice(0, 2), origem: "mcp",
+          },
+        },
+      });
+      if (error) throw new Error(error.message);
+      if (!data) throw new Recusa("O sistema não aceitou o pedido de dissecação.");
+      return { ok: true, tarefa: data };
+    }
+
+    case "ver_tarefa": {
+      const id = txt(x.id);
+      if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Recusa("id inválido.");
+      const { data: t } = await db.from("maquina_tarefas").select("id, tipo, titulo, estado, erro, resultado, criado_em, atualizado_em")
+        .eq("id", id).eq("user_id", a.user_id).maybeSingle();
+      if (!t) throw new Recusa("Tarefa não encontrada no seu sistema.");
+      const r = { ...((t.resultado ?? {}) as Json) };
+      delete r._raiox;
+      const rs = JSON.stringify(r);
+      return { ...t, resultado: rs.length > 60000 ? rs.slice(0, 60000) + "…(cortado)" : r };
+    }
+
     case "cancelar_tarefa": {
       const id = txt(x.id);
       if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Recusa("id inválido.");
@@ -415,12 +602,13 @@ async function responder(a: Acesso, m: Json): Promise<Json | null> {
       return ok({
         protocolVersion: m.params?.protocolVersion ?? "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "tg-sistema", version: "1.0.0" },
+        serverInfo: { name: "tg-sistema", version: "1.1.0" },
         instructions:
-          "Sistema do TG (Creative Lab). Você opera o sistema do usuário: pede criativos à máquina 24h (que edita com as " +
-          "skills do TG), acompanha, aprova ou pede ajustes, e pede mineração de takes. Fluxo: pedir_criativo → máquina " +
-          "monta a prévia → status 'conferir' → aprovar ou pedir_ajuste → render final → status 'editado' → aprovar. " +
-          "Comece por meu_sistema.",
+          "Sistema do TG. Você opera o sistema do usuário; quem executa é a máquina 24h do TG com as skills do TG. " +
+          "Ferramentas diretas: produtos, escrever_copy, pedir_criativo (edição com a copy dele), aprovar/pedir_ajuste, " +
+          "minerar_takes, configurar_mineracao/minerar_spy/listar_spy, dissecar, ver_tarefa. Para QUALQUER outra coisa que o " +
+          "sistema faz (funil, VSL, estudo de voz, remessa, estudo de formato, dúvidas), use falar_com_o_time e depois ler_conversa. " +
+          "Fluxo do criativo: prévia → status 'conferir' → aprovar ou pedir_ajuste → final → 'editado' → aprovar. Comece por meu_sistema.",
       });
     case "ping":
       return ok({});
