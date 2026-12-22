@@ -24,6 +24,11 @@
   `skills/compradas/copy-senior` (main, a máquina instala sozinha); `copy_diaria_instrucoes_redator` e `_revisor` passam a
   mandar a Ana e o Claudio usarem a copy-senior além da TG Copy (backups `*_backup_22_12`). Rotinas novas LIGADAS pelo
   Igor; "Lapidar" rodou em 22/12 17h05 (AD279/AD324/AD317), Claudio aprovou 2/6 e devolveu para a rodada 2.
+- **Chat rápido com Gemini (22/12, no ar, falta o 1º teste do Igor):** edge function `chat-time` (verify_jwt): dado →
+  banco na hora; conversa/pedido → Gemini Flash (chaves GOOGLE_API_KEY/GEMINI_API_KEY do ambiente) responde como o time e
+  abre tarefas (`time_chat_aplicar`); sem Gemini ou "na_maquina" → `chat_time_para_maquina`. Instruções extras em
+  `app_config.time_chat_instrucoes_rapido`. `conversa_mensagens` entrou no supabase_realtime; a tela assina as inserções.
+  Antes cada resposta levava 65 a 75 s (tudo na máquina).
 - A Gabi antiga (gestão da fila) virou **Gisele** em 22/12, para não confundir com a Gabi do mecanismo.
 
 # Ponto de partida para a próxima sessão (atualizado 01/12, ~14h de Brasília)
