@@ -42,6 +42,10 @@
   "Aprender com os resultados" (Otto, 6h30, SDA e DGO, tipo `aprender_resultados`) escreve `produto_manual` e lições
   (`ofertas_time_eventos` licao/copy); o gatilho `copy_diaria_manual_no_pedido` põe o manual na copy diária e na
   revisão. 1ª rodada 22/12: SDA 8 lições, DGO 7 (DGO: conta parada, só empata com CPA ≤ R$30).
+- **Ofertas novas por link (22/12):** pet (Dr. Douglas Bon…, 1 link do IG) e músicas de IA para casais/família (3 links do
+  IG), para remodelar no GLOBAL EM ESPANHOL. Tarefa do Téo 2837f4c0 (mapear_spy, `oferta_por_link`) acha a página;
+  gatilho `maquina_tarefa_oferta_por_link` grava em lab_ofertas (na_fila) → dissecação + esteira "escolhida".
+  `fila_ia_nasce_pausada` agora pausa só estudos diários; ofertas andam. Falta registrar "espanhol" na oferta da esteira.
 - **Ciclo da semana (22/12):** rotina `plano_semana` (seg 7h, SDA e DGO): Otto+Cleber relatório da semana (raiox 7d/30d,
   edições, CPA/CPM/CTR/gancho), Rafa plano com cotas (refinar/ângulo/avatar/formato) e distribui tarefas (Téo, Ravi, Nina,
   Kauã). Fica em `planos_semana`, entra no pedido da copy diária/revisão (gatilho `plano_semana_no_pedido`) e aparece em
