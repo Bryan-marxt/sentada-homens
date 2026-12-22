@@ -71,7 +71,9 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   Conferir para o Igor (revisor quer 1 pijama só; a troca vermelho/azul é o recurso "Ele diz × Tradução").
 - Fechamento 22/12 ~5h20: conjunto recomendado para subir (1 por body, todos com conferência final ok e tiras a 8 qps
   vistas pelo Claude nos takes novos): AD742, AD743, AD744 V2, AD745 (corrigido), AD746 V3 (1 sofá), AD747, AD748 V2, AD749,
-  AD750 V2, AD751 V2 (1 pijama, de lado na cama). Alternativas também aprovadas: AD746 V1, AD748 V1, AD750 V1 (corrigido).
+  AD750 V2, AD751 V2 (1 pijama, de lado na cama). Às 6h: AD742 V2 (varanda, 3/4 de frente) e AD745 V2 (quiz em 3 cenários) também
+  aprovados (8,3) e entram no lugar dos V1 = nenhum take de costas na cadeira no conjunto recomendado. Alternativas aprovadas:
+  AD742 V1, AD745 V1, AD746 V1, AD748 V1, AD750 V1 (corrigido).
   Descartar: AD744 V1, AD751 V1 e a prévia V4 do AD751 (parada em Conferir).
 - Regras novas: 37 do render_maquina_prompt (trilha instrumental, -16 LUFS), continuidade/áudio/motion control no
   app_config.copy_diaria_instrucoes_revisor_previa; contador de reprovações por card no trigger.
