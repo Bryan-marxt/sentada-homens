@@ -125,3 +125,7 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   removido_em vindo do espelho (aba PRODUTOS). Tirar produto de propósito: `set local lab.remover_produto = 'sim'` na
   mesma transação. CHR (Chronos) e SOB (Plano 72 Horas) restaurados.
   Fonte: `produtos-nao-somem.sql`.
+- Chronos (22/12): o histórico nunca entrou no Lab (só a aba "CHR Takes" sincronizou; Briefing/Remessas/Anúncios/Copys
+  não). Refeito em lab_anuncios, aba própria "Creative Lab (CHR)" (o espelho da planilha não mexe nela), AD001–AD010
+  R51 com status das edições + Meta (AD001/AD003 No ar; 002/004/005/006/008/009 Aprovado; 007/010 Editado), sem ângulo
+  e copy. Os cards AD005 V6 e AD007 que o Vitor tirou do quadro em 17/12 voltaram (produto = CHR).
