@@ -42,6 +42,10 @@
   "Aprender com os resultados" (Otto, 6h30, SDA e DGO, tipo `aprender_resultados`) escreve `produto_manual` e lições
   (`ofertas_time_eventos` licao/copy); o gatilho `copy_diaria_manual_no_pedido` põe o manual na copy diária e na
   revisão. 1ª rodada 22/12: SDA 8 lições, DGO 7 (DGO: conta parada, só empata com CPA ≤ R$30).
+- **Estudos no pedido (22/12):** gatilho `conhecimento_no_pedido` (antes de inserir tarefa) leva às tarefas copy_diaria/
+  revisar_copy as lições de `ofertas_conhecimento` (copy/criativos, nicho do produto, filtradas) + voz do público + dissecações
+  do nicho, e às produzir_criativo/revisar_previa as lições de edição + ficha do formato. Nichos em
+  `app_config.produto_nichos`. Faltam: voz do público do SDA e do DGO (não existem) e dissecações do nicho do SDA (0).
 - A Gabi antiga (gestão da fila) virou **Gisele** em 22/12, para não confundir com a Gabi do mecanismo.
 
 # Ponto de partida para a próxima sessão (atualizado 01/12, ~14h de Brasília)
