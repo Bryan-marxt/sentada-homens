@@ -29,6 +29,10 @@
   abre tarefas (`time_chat_aplicar`); sem Gemini ou "na_maquina" → `chat_time_para_maquina`. Instruções extras em
   `app_config.time_chat_instrucoes_rapido`. `conversa_mensagens` entrou no supabase_realtime; a tela assina as inserções.
   Antes cada resposta levava 65 a 75 s (tudo na máquina).
+- **Revisão do AD753 (R62, rotina Lapidar, 22/12):** nota 7 minha (tela branca no H1 aos 10 s; H2 sem a sentada no
+  quadro 0; tela de bloqueio "domingo, 22 de dezembro"; faixa de CTA fixa ~45 s). O Igor já tinha aprovado a prévia às
+  18h01 e o render final está rodando. A régua da `copy_diaria_instrucoes_revisor_previa` ganhou esses 4 itens (backup
+  `_backup_22_12`).
 - A Gabi antiga (gestão da fila) virou **Gisele** em 22/12, para não confundir com a Gabi do mecanismo.
 
 # Ponto de partida para a próxima sessão (atualizado 01/12, ~14h de Brasília)
