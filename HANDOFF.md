@@ -34,6 +34,9 @@
   tinha terminado (pode estar no Drive da R62); card em "refazer" com os 4 pedidos, tarefa de ajuste 3b641785 (volta
   para a prévia) rodando. A régua da `copy_diaria_instrucoes_revisor_previa` ganhou esses 4 itens (backup
   `_backup_22_12`).
+- **Rotina DanceGo (22/12):** DGO na copy diária, 5 bodies novos por dia às 21h07 (regras do DGO em
+  `ofertas_time_config.copy_diaria.produtos[DGO].instrucoes`, passadas pela `copy_diaria_agenda`). `lab_produtos` DGO
+  renomeado de "Zumba Fit" para "DanceGo". Liga/desliga da copy diária agora é por produto.
 - A Gabi antiga (gestão da fila) virou **Gisele** em 22/12, para não confundir com a Gabi do mecanismo.
 
 # Ponto de partida para a próxima sessão (atualizado 01/12, ~14h de Brasília)
