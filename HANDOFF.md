@@ -69,6 +69,10 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   (*corrigidos: trilha cantada/clipando) e V2 com take novo AD744 (perfil), AD746 (sofá 3/4), AD748 (selfie no espelho),
   AD750 (bola de pilates) = 36 vídeos. NÃO usar AD744 V1 (cabelo muda) nem AD751 V1 (quadro fantasma); AD751 V4 parado em
   Conferir para o Igor (revisor quer 1 pijama só; a troca vermelho/azul é o recurso "Ele diz × Tradução").
+- Fechamento 22/12 ~5h20: conjunto recomendado para subir (1 por body, todos com conferência final ok e tiras a 8 qps
+  vistas pelo Claude nos takes novos): AD742, AD743, AD744 V2, AD745 (corrigido), AD746 V3 (1 sofá), AD747, AD748 V2, AD749,
+  AD750 V2, AD751 V2 (1 pijama, de lado na cama). Alternativas também aprovadas: AD746 V1, AD748 V1, AD750 V1 (corrigido).
+  Descartar: AD744 V1, AD751 V1 e a prévia V4 do AD751 (parada em Conferir).
 - Regras novas: 37 do render_maquina_prompt (trilha instrumental, -16 LUFS), continuidade/áudio/motion control no
   app_config.copy_diaria_instrucoes_revisor_previa; contador de reprovações por card no trigger.
 - ElevenLabs gestorigormaia2 = plano Free: sem clone (o VANESSA_PODCAST O3MVHTm95qj4biYmO3fb existe e volta a funcionar no
