@@ -44,6 +44,9 @@ async function acessoDoPedido(req: Request): Promise<Acesso | null> {
   const { data } = await db.from("mcp_tokens").select("id, user_id, nome, limite_dia, prioridade")
     .eq("token_hash", await sha256(token)).is("revogado_em", null).maybeSingle();
   if (!data) return null;
+  // Igor 22/12: só com o módulo "mcp" liberado (tirar o módulo desliga a conexão na hora)
+  const { data: liberado } = await db.rpc("mcp_liberado", { p_owner: data.user_id });
+  if (liberado !== true) return null;
   await db.from("mcp_tokens").update({ usado_em: new Date().toISOString() }).eq("id", data.id);
   return data as Acesso;
 }
