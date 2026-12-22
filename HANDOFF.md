@@ -113,3 +113,11 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - Sessões curtas por assunto, partindo deste arquivo.
 - Trabalho braçal em assistentes no Sonnet.
 - Checagem da máquina só quando a tarefa termina.
+
+## No ar automático (22/12)
+- `lab_edicoes_conferir_no_ar()` (cron `lab-edicoes-no-ar`, 9h17 BRT), fonte em `no-ar-automatico.sql`, backups
+  `backup_22_12_no_ar*` no app_config. Olha Editados, Aprovados, Erro e "renderizar sem tarefa" (aprovado esperando
+  PC); casa prefixo do card (FLASH, SDA…; sem prefixo, o produto) + 1º AD do nome na Meta. Card em Erro de anúncio que
+  já tem card em No ar sai do quadro (removido_em).
+- Rodadas de 22/12: 24 + 31 cards (inclui AD294, que estava "aprovado esperando PC" com prévia feita no terminal, sem
+  tarefa da máquina; foi ao ar com o arquivo da prévia, SDA_AD294_PREVIA_V2). Sobraram 30 em Erro sem gasto na Meta.
