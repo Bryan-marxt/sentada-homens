@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="es-MX"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex, nofollow"/><title>¡Gracias! — Hora de Prosperar</title><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1151600007582237');</script><script>(function(){var K=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","sck","xcod"];try{var q=new URLSearchParams(location.search);K.forEach(function(k){var v=q.get(k);if(v&&!sessionStorage.getItem("utm:"+k))sessionStorage.setItem("utm:"+k,v)});var tc=q.get("test_event_code");if(tc)sessionStorage.setItem("fb_test_code",tc)}catch(e){}
+function ck(n){var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):""}
+function fbc(){var c=ck("_fbc");if(c)return c;var id=new URLSearchParams(location.search).get("fbclid")||sessionStorage.getItem("utm:fbclid");return id?"fb.1."+Date.now()+"."+id:""}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+function ev(name,data){var id=name+"-"+uid();try{fbq("track",name,data||{},{eventID:id})}catch(e){}
+var p=JSON.stringify({event_name:name,event_id:id,url:location.href,fbp:ck("_fbp"),fbc:fbc(),custom_data:data||undefined,test_event_code:sessionStorage.getItem("fb_test_code")||undefined});
+try{if(!(navigator.sendBeacon&&navigator.sendBeacon("/api/capi",new Blob([p],{type:"text/plain"}))))fetch("/api/capi",{method:"POST",body:p,keepalive:!0})}catch(e){}}
+window.__trk=ev;var last="";function pv(){if(location.pathname===last)return;var first=!last;last=location.pathname;if(first)ev("PageView");if(/^\/vsl/.test(location.pathname))ev("ViewContent",{content_name:"VSL Guion Divino"})}
+["pushState","replaceState"].forEach(function(m){var o=history[m];history[m]=function(){var r=o.apply(this,arguments);setTimeout(pv,0);return r}});addEventListener("popstate",pv);pv();
+function w(h){try{var u=new URL(h,location.href),q=new URLSearchParams(location.search);K.forEach(function(k){var v=q.get(k)||sessionStorage.getItem("utm:"+k);if(v)u.searchParams.set(k,v)});return u.toString()}catch(e){return h}}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="donate.stripe.com"],a[href*="buy.stripe.com"],a[href*="cakto.com.br"]');if(!a)return;e.preventDefault();e.stopPropagation();if(a.__go)return;a.__go=1;
+var m=(a.textContent||"").match(/\$\s?(\d+(?:[.,]\d+)?)/),val=m?parseFloat(m[1].replace(",",".")):0;ev("InitiateCheckout",{value:val,currency:"USD",content_name:"Guion Divino $"+val});
+setTimeout(function(){location.href=w(a.getAttribute("href"))},350)},true)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap"/>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;font-family:Poppins,system-ui,sans-serif;color:#f3ead7;background:radial-gradient(120% 80% at 50% 0%,#3a2a12 0%,#1a120a 55%,#0d0905 100%);display:flex;align-items:center;justify-content:center;padding:24px}
+.card{max-width:420px;width:100%;text-align:center}
+.logo{height:112px;width:auto;animation:b 4s ease-in-out infinite}@keyframes b{50%{transform:scale(1.04)}}
+h1{font-size:26px;line-height:1.2;margin:18px 0 8px;font-weight:800}
+.gold{color:#f5c542}.sep{width:64px;height:1px;background:rgba(245,197,66,.45);margin:14px auto}
+p{font-size:15px;line-height:1.55;margin:8px 0;opacity:.92}
+.box{margin-top:18px;border:1px solid rgba(245,197,66,.45);border-radius:14px;padding:16px;background:rgba(0,0,0,.35)}
+.btn{display:block;margin:14px 0 4px;padding:15px 18px;border-radius:12px;background:linear-gradient(180deg,#f7d368,#e0a91f);color:#1a120a;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 6px 20px rgba(245,197,66,.35)}.small{font-size:12px;opacity:.7;margin-top:14px}
+</style></head><body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1151600007582237&ev=PageView&noscript=1"/></noscript>
+<main class="card">
+<img class="logo" src="/__l5e/assets-v1/61720f14-3831-4f25-87f3-60373fa2d1a9/hora-de-prosperar-logo.png" alt="Hora de Prosperar" width="512" height="512"/>
+<h1 id="tt">¡Gracias por tu siembra!</h1>
+<p class="gold">Tu pago fue confirmado.</p>
+<div class="sep"></div>
+<div class="box"><p><b>Tu acceso ya está liberado.</b></p><p>Entra con el <b>mismo correo electrónico que usaste en el pago</b>.</p><a class="btn" href="https://entregavel-prosperidade.vercel.app/auth">Acceder a mi programa</a><p class="small" style="margin-top:10px">Guarda este enlace:<br>entregavel-prosperidade.vercel.app</p></div>
+<p class="small">Aportación única, sin cargos recurrentes.</p>
+</main>
+<script>(function(){try{var n=localStorage.getItem("quiz_name");if(n)document.getElementById("tt").textContent=n+", ¡gracias por tu siembra!"}catch(e){}
+var q=new URLSearchParams(location.search),sid=q.get("session_id")||"",v=parseFloat(q.get("v")||"0");
+if(!(v>0))return;if(!sid)sid=q.get("order_id")||q.get("id")||("v"+v+"-"+new Date().toISOString().slice(0,10));
+var key="fb_purchase_"+sid;try{if(localStorage.getItem(key))return;localStorage.setItem(key,"1")}catch(e){}
+var id="Purchase-"+sid,data={value:v,currency:"USD",content_name:"Guion Divino $"+v,content_type:"product",order_id:sid};
+try{fbq("track","Purchase",data,{eventID:id})}catch(e){}
+function ck(n){var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):""}
+var fbc=ck("_fbc");if(!fbc){var f=q.get("fbclid")||sessionStorage.getItem("utm:fbclid");if(f)fbc="fb.1."+Date.now()+"."+f}
+var p=JSON.stringify({event_name:"Purchase",event_id:id,url:location.href,fbp:ck("_fbp"),fbc:fbc,custom_data:data,test_event_code:sessionStorage.getItem("fb_test_code")||undefined});
+try{if(!(navigator.sendBeacon&&navigator.sendBeacon("/api/capi",new Blob([p],{type:"text/plain"}))))fetch("/api/capi",{method:"POST",body:p,keepalive:!0})}catch(e){}
+})();</script>
+</body></html>
