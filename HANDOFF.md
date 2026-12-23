@@ -61,7 +61,7 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
 - **Funções SQL:** `trafego_dias/campanhas/anuncios(produto, desde, ate)` e `trafego_sincronizar_regras()` (cron `:30`, põe na
   regra as campanhas vivas que casam com o padrão de nome da ficha).
 - **Regras smart:** SDA (`b84f6ffa`) e DGO (`74df6452`) ligadas em SIMULAÇÃO desde 23/12. Sugestão aberta: `target_roi` 1,9→1,52 e 1,8→1,45.
-- **Functions:** `trafego-afinar` v7 e `trafego-vigia` v8 publicadas do ramo `claude/trafego-fase0-1797977960` do tgtracker
+- **Functions:** `trafego-afinar` e `trafego-vigia` publicadas em 22/12 do ramo `claude/trafego-fase0-1797977960` do tgtracker
   (workflow deploy-esteira). Esse ramo tem o código que está NO AR; o `main` do tgtracker está atrás (não juntar às cegas).
 - **Cleber antigo** (`agente-trafego`) ainda chama a API paga e falha sem crédito; não usar, o relatório é da skill.
 - **Tarefa agendada:** "Trafego manha" (6h16 de Brasília, sessão nova). Falta o Igor adicionar na página dela o repositório
