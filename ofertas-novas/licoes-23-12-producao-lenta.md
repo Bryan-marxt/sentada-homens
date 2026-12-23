@@ -89,3 +89,11 @@ causa da copy. Abaixo, cada erro, o custo e a regra que evita repetir. Vários s
   na outra sessão; as tentativas pelo Git foram canceladas.
 - **Regra:** mudança de tela vai direto para a sessão que publica, com o commit pronto; ronda agendada sempre ativa
   para não depender da sessão ficar viva.
+
+## 13. Máquina sobrecarregada com whisper (carga 46 em 8 núcleos)
+- **O que houve:** várias tarefas rodando faster-whisper ao mesmo tempo (~70% de CPU cada), mais ffmpeg; a máquina
+  recusou tarefa nova 86 vezes em 20 min por carga alta. A autorrevisão que eu criei (whisper em cada hook) piorou.
+- **Regra (em produção desde 23/12 20h):** voz do ElevenLabs usa o alinhamento que já vem com o áudio (sem whisper);
+  whisper só quando não há alinhamento, um por vez (`flock /tmp/whisper.lock nice -n 15`, 2 threads, modelo small) e
+  só no trecho necessário; ffmpeg de conferência com nice e 2 threads. Toda regra nova que adiciona processamento
+  precisa medir a carga da máquina depois.
