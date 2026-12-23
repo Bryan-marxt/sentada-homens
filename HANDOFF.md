@@ -54,6 +54,19 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   engano e o Igor reprovou; não repetir. Abaixo de 8 não vai para o Igor.
 - **Nomes:** "DGO AD00X Hn V2.mp4" (V3 na próxima rodada). Reprovados vão para REPROVADOS.
 
+## Gestor de tráfego autônomo (23/12)
+- **Skill:** `.claude/skills/tg-trafego` (este repo, ramo `claude/beautiful-lovelace-1vvier`). Roda no Claude Code, sem API paga.
+- **Fichas:** `trafego_produtos` (SDA, DGO, ORA; todas `autonomia = sugerir`, `confirmado = false`). Produto novo = uma linha.
+- **Decisões:** `trafego_decisoes` (hipótese, proposta, estado, checagem 24h/72h). Relatório no chat do Cleber (`agente_mensagens`).
+- **Funções SQL:** `trafego_dias/campanhas/anuncios(produto, desde, ate)` e `trafego_sincronizar_regras()` (cron `:30`, põe na
+  regra as campanhas vivas que casam com o padrão de nome da ficha).
+- **Regras smart:** SDA (`b84f6ffa`) e DGO (`74df6452`) ligadas em SIMULAÇÃO desde 23/12. Sugestão aberta: `target_roi` 1,9→1,52 e 1,8→1,45.
+- **Functions:** `trafego-afinar` v7 e `trafego-vigia` v8 publicadas do ramo `claude/trafego-fase0-1797977960` do tgtracker
+  (workflow deploy-esteira). Esse ramo tem o código que está NO AR; o `main` do tgtracker está atrás (não juntar às cegas).
+- **Cleber antigo** (`agente-trafego`) ainda chama a API paga e falha sem crédito; não usar, o relatório é da skill.
+- **Tarefa agendada:** "Trafego manha" (6h16 de Brasília, sessão nova). Falta o Igor adicionar na página dela o repositório
+  sentada-homens e os conectores Supabase e Meta.
+
 ## Pendências
 1. Enxugar `render_maquina_prompt` (~44 mil para ~12 mil letras), sem tirar regra, só repetição. O Igor aprovou. Fazer
    backup antes.
