@@ -21,7 +21,9 @@ select * from trafego_campanhas('<produto_id>', current_date - 3, current_date -
 select * from trafego_campanhas('<produto_id>', current_date - 1, current_date - 1);  -- ontem
 select * from trafego_anuncios('<produto_id>', current_date - 7, current_date - 1) limit 30;
 ```
-`orcamento_dia` vem do snapshot já em BRL (conta em USD convertida). `status` é o da Meta no último dia do snapshot.
+`orcamento_dia` e `status` vêm do snapshot e NÃO são confiáveis para decidir: em 23/12 o snapshot dizia R$ 500 numa
+campanha com US$ 35,34 na Meta, e R$ 130 em campanhas de US$ 16,79. Antes de sugerir orçamento ou religar, leia o
+`daily_budget`, o `status` e o `effective_status` na Meta (`ads_get_ad_entities`, nível campaign, `object_ids`).
 
 ## Funil da VSL por anúncio (VTurb × Meta)
 ```sql

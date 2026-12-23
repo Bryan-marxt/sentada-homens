@@ -93,6 +93,9 @@ Toda decisão vira uma linha em `trafego_decisoes` (produto, rodada, tipo, alvo,
 - Ação na Meta só pelo MCP da Meta (`ads_update_entity` para orçamento/status, `ads_activate_entity` para religar),
   confirmando antes com `ads_get_ad_entities` o estado e o orçamento atual. Moeda da conta: o orçamento da Meta vem na
   moeda da conta (USD nas contas gringas); converta antes de comparar com a ficha (BRL).
+- Orçamento de campanha mexido pelo MCP fica em RASCUNHO (`is_draft=true`): confira o rascunho
+  (`object_state=draft`, `object_ids`) e publique só aquele objeto com `ads_activate_entity` + `object_ids`, sem
+  `publish_as_active`. Pausa (`{"status":"PAUSED"}`) vai direto ao ar. Sempre leia de volta no ar antes de dar como feito.
 - Depois de executar: `estado = 'executada'`, `executada_em`, e o que a Meta devolveu em `metricas.retorno`. Falhou →
   `estado = 'falhou'` com o erro, e avisa no relatório.
 
