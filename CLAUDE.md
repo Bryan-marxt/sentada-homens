@@ -89,6 +89,11 @@ Vitor: imagem ilimitada no Nano Banana Pro)
 - Vídeo de IA: Veo 3. Imagem de IA: Nano Banana Pro. No Google (Flow / Gemini) logado no Chrome da máquina 24h, sempre no
   modo "Lower priority" (ilimitado, sem crédito). Higgsfield só se o Google não fizer (ex.: lip sync), avisando o gasto.
 - Gravado em `app_config.render_maquina_prompt` e para os agentes (criativos, edicao, takes).
+- ElevenLabs = SÓ VOZ FALADA (Igor, 23/12: "NUNCA GERAR VIDEOS OU IMAGENS PELO ELEVEN LABS.. SOMENTE VOZ LA"). Em 23/12 a
+  máquina torrou ~574 mil créditos do ElevenLabs em Veo 3.1 e Nano Banana Pro pela plataforma deles. Proibido pelo
+  ElevenLabs: vídeo, imagem, música, efeito, dublagem, modelos de terceiros. Vídeo/imagem de IA só no Flow em Lower
+  priority; se o Flow não abrir, a tarefa PARA e avisa (nada de ferramenta paga alternativa: nem ElevenLabs, nem
+  Higgsfield, nem créditos do Flow). Nenhum gasto pago novo sem o Igor liberar.
 - Copy com personagens (novela): "Mari:", "(outra noite)", "CTA DO MEIO:" e placeholders são instrução, nunca vão pro áudio.
 
 ## Voz do público no Creative Lab; oferta no dossiê cria o produto sozinha (Igor, 30/11)
