@@ -54,6 +54,32 @@ Leia junto com o CLAUDE.md (as regras do Igor estão lá). Aqui fica só o estad
   engano e o Igor reprovou; não repetir. Abaixo de 8 não vai para o Igor.
 - **Nomes:** "DGO AD00X Hn V2.mp4" (V3 na próxima rodada). Reprovados vão para REPROVADOS.
 
+## Motor único: chat, WhatsApp e ligação (23/12)
+- Pedido do Igor: chat rápido e inteligente (relatório de tráfego), WhatsApp que faz tudo (subir campanha, otimizar,
+  remessa), ligar para o time como numa reunião, e um motor só com uma fonte da verdade.
+- Código no tgtracker, branch `claude/affectionate-wozniak-9f6kkl` (saiu do `paulorievrs/feat-saas-multitenant-isolation`):
+  - `_shared/motor.ts`: Gemini Flash sem raciocínio longo, com ferramentas em paralelo, e tetos por canal (voz: 4 rodadas
+    e 25 s; chat: 8 rodadas e 70 s; WhatsApp: 8 rodadas e 90 s). Grava a resposta e o diário em `conversa_mensagens`
+    (`contexto.via = motor`), lê as últimas falas do outro canal e mede cada resposta em `motor_execucoes`.
+  - `_shared/motor-ferramentas.ts`: olhos da frota (consultar, contar, números ao vivo), `relatorio_trafego` (SQL
+    `motor_relatorio_trafego`), `otimizar_por_id`, `otimizar_campanha`, quadro de tarefas, `abrir_tarefa_maquina`
+    (remessa, copy, edição, revisão, mineração, voz…), `mexer_na_fila`, e TODAS as ferramentas do tg-mcp e do tg-ads-mcp
+    chamadas por dentro (cabeçalho `x-tg-motor` com a chave de serviço + `x-tg-user`). `publicar` só passa com o "pode
+    subir" na mensagem atual.
+  - Canais: `chat-time` (chat), `whats-entrada` (WhatsApp; substituiu triagem + conversa-global, que dependiam da API
+    paga sem crédito), `tg-motor` (ligação, teste, `{diag:true}` mede os modelos, e repasse ao WhatsApp do que a máquina
+    termina, pelo gatilho `motor_repassar_whats`).
+  - Tela: botão de telefone no chat → `LigacaoComOTime` (fala em pt-BR do navegador, motor no canal voz, uma voz por
+    pessoa do time; a ligação fica no histórico como "📞 Ligação").
+  - Modelos em `app_config.motor_modelos` (padrão: 3.5-flash, 3.1-flash-lite, 2.5-flash) e instruções extras em
+    `motor_instrucoes_extra`, editáveis sem deploy.
+- Testes: `deno test --no-lock --node-modules-dir=none -A supabase/functions/_shared/motor.test.ts` (8 testes passando).
+- Publicar: workflow `deploy-otimizacao-conjunto.yml`, alvo `so-motor`, ref do branch acima. Ele aplica a migração
+  `20261223100000_motor_unico.sql`, publica tg-motor, tg-mcp, tg-ads-mcp, chat-time e whats-entrada, e publica a tela.
+  Depois, juntar o branch no `paulorievrs/...`.
+- Depois de publicar: rodar `{diag:true}` no tg-motor para escolher o modelo mais rápido e conferir os tempos em
+  `motor_execucoes` (meta: chat abaixo de 5 s nas perguntas de dado e voz abaixo de 3 s).
+
 ## Pendências
 1. Enxugar `render_maquina_prompt` (~44 mil para ~12 mil letras), sem tirar regra, só repetição. O Igor aprovou. Fazer
    backup antes.
