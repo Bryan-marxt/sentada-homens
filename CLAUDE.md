@@ -151,3 +151,16 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Produção de anúncios sem travar (lições de 23/12, ofertas-novas/licoes-23-12-producao-lenta.md)
+Igor, 23/12: "rodando desde ontem de madrugada e não finalizamos nada… anote cada erro… pra isso não se repetir".
+- Pré-voo antes de soltar lote: saldo ElevenLabs, Flow Lower priority nas contas Ultra (u/1 Julio, u/2 Novo Acesso),
+  HeyGen logado, disco. Falhou → avisa o Igor, não solta.
+- Caminho grátis falhou → a tarefa PARA e avisa; nunca ferramenta paga alternativa (ElevenLabs só voz, Higgsfield
+  parado, créditos do Flow nunca).
+- Tarefa "fazendo" sem andar: olhar os logs primeiro (edge 500, statement timeout) antes de devolver para a fila;
+  gatilho em maquina_tarefas nunca varre sem índice (id como uuid).
+- Antes de produzir, cada promessa da copy confere com o que o funil/produto entrega (nada de "antes de pagar" sem
+  prévia); sem placeholder na copy de produção.
+- Edição: lições das reprovações, autorrevisão com a lista do revisor e ajuste cirúrgico (só o trecho apontado).
+- Prazo pedido → decidir prioridade no começo (pausar o que não é foco).
