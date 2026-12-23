@@ -42,6 +42,12 @@
   "Aprender com os resultados" (Otto, 6h30, SDA e DGO, tipo `aprender_resultados`) escreve `produto_manual` e lições
   (`ofertas_time_eventos` licao/copy); o gatilho `copy_diaria_manual_no_pedido` põe o manual na copy diária e na
   revisão. 1ª rodada 22/12: SDA 8 lições, DGO 7 (DGO: conta parada, só empata com CPA ≤ R$30).
+- **Ofertas novas "pronta" (23/12 de manhã):** as 4 passaram por todas as etapas da esteira durante a noite. Produtos no
+  Creative Lab (2 usuários, 10 abas, pasta no Drive ao lado do ZUM-BR): PLB Plato Lobo 21 Días (Dr. Douglas), EST Estreno
+  Sorpresa (Crie Seu Video), TNH Tráiler de Nuestra Historia (AnimaVida), CSN Canta Su Nombre (Una Canción). O criar_produto
+  automático falha com a planilha desligada (creative-lab registrar recusa lab_produtos): cadastrar direto no banco.
+  plano.tipo = 'pagina' nas 4 (Igor: "nada vai ser x1, é tudo página") e producao.ligado = true em 23/12 08:30.
+  A sessão reiniciou de madrugada e as rondas pararam ~10 h: não depender de uma sessão só para tocar a esteira.
 - **Esteira das ofertas novas (noite de 22/12, meta do Igor: acordar com as ofertas prontas para subir):** time de ofertas
   liberado (4 simultâneas, meta 4/dia, 0h–24h, todos os dias). Dossiê lê a dissecação no formato novo
   (`dossie_da_dissecacao`); funil da oferta bloco a bloco (`oferta_funil_mapear` + `maquina_tarefa_funil_oferta`, botão
