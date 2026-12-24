@@ -1,21 +1,23 @@
 {
   "squad": "maquina-de-anuncios",
   "version": "2.0.0",
-  "product": null,
+  "product": "Sequência da Afrodite (SDA)",
   "campanha": {
-    "destino": null,
-    "plataformas": [],
+    "destino": "VSL (VSL2 - 3 OFFERS - L2 - SDA, transcrição em copy_referencias d5fe69e7)",
+    "plataformas": [
+      "META"
+    ],
     "formatos_disponiveis": [],
     "formatos_em_teste": [],
     "arquetipos": [],
-    "nicho": null
+    "nicho": "relacionamento/sexualidade feminina (adulto)"
   },
-  "modo_conservador": false,
+  "modo_conservador": true,
   "rodada_atual": 1,
   "rodadas": [
     {
       "numero": 1,
-      "status": "IDLE",
+      "status": "IN_PROGRESS",
       "outputs_dir": "output/rodada-01/",
       "pecas_entregues": 0,
       "arquetipos_em_teste": [],
@@ -31,10 +33,10 @@
     "descartados": 0
   },
   "pipeline": {
-    "current_step": null,
-    "current_agent": null,
-    "status": "IDLE",
-    "fase": null,
+    "current_step": "step-01-diagnostico-checkpoint",
+    "current_agent": "capitao",
+    "status": "WAITING_APPROVAL",
+    "fase": "FUNDACAO",
     "checkpoints_approved": [],
     "gates_log": []
   },
