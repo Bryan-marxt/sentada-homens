@@ -26,7 +26,7 @@
 
 ### R01-CIE-VAD-H01
 | 0:00-0:02 | Gancho visual: take sensual de sentada (banco SDA) | "Ele não enjoou de você." | — |
-| 0:02-0:06 | Vanessa | "O cérebro dele acostumou, e isso tem nome. Ele vira pro lado, diz que tá cansado, e você fica achando que o problema é você." | — |
+| 0:02-0:06 | Vanessa | "O cérebro dele acostumou. Ele vira pro lado, diz que tá cansado, e você fica achando que o problema é você." | — |
 
 ### R01-CIE-VAD-H04
 | 0:00-0:02 | Gancho visual (banco SDA) | "Não é outra mulher que tira ele de você." | — |

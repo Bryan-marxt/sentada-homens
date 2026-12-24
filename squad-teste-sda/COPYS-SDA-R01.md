@@ -10,7 +10,7 @@
 
 > *[visual: Gancho visual: take sensual de sentada (banco SDA)]*
 > "Ele não enjoou de você."
-> "O cérebro dele acostumou, e isso tem nome. Ele vira pro lado, diz que tá cansado, e você fica achando que o problema é você."
+> "O cérebro dele acostumou. Ele vira pro lado, diz que tá cansado, e você fica achando que o problema é você."
 > "Na sexologia isso tem nome: habituação. Quando a noite é sempre do mesmo jeito, o cérebro do homem para de reagir. Ele continua te amando, só parou de prestar atenção."
 > "Aí você compra lingerie, marca jantar, puxa conversa, e ele continua igual. Tudo isso acontece fora da cama, e foi lá que ele desligou."
 > "O que liga ele de novo é viver com você uma coisa que ele nunca viveu, na ordem certa. É isso que eu chamo de Sequência da Afrodite."
