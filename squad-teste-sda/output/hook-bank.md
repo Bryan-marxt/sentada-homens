@@ -114,12 +114,14 @@
 | H102 | Muita mulher acredita que homem esfria com o tempo e pronto. Os homens que eu ouvi contam outra história. | PM1 (Arq.1×CIE×talking head) | HOOK-CONTRARIAN | CAT-07 | CIE | 2 | statement | combinado | safe | novo | — | — |
 | H103 | O conselho mais repetido pra salvar casamento é conversar. Os homens que eu ouvi dizem outra coisa. | PM3 (Arq.2×CON×talking head) | HOOK-CONTRARIAN | CAT-05 | CON | 3 | statement | combinado | safe | novo | — | — |
 | H104 | Muita mulher tenta resolver na conversa o que só se resolve na cama. | PM3 (Arq.2×CON×talking head) | HOOK-CONTRARIAN | CAT-04 | CON | 3 | statement | combinado | safe | novo | — | — |
-| H105 | Antes de gastar com terapia de casal, vale ver uma aula gratuita. | PM3 (Arq.2×CON×talking head) | HOOK-CONTRARIAN | CAT-01 | CON | 3 | statement | combinado | safe | novo | — | — |
+| H105 | Antes de gastar com terapia de casal, vale ver uma aula gratuita. [descartado: contradiz o disclaimer — review v2] | PM3 (Arq.2×CON×talking head) | HOOK-CONTRARIAN | CAT-01 | CON | 3 | statement | combinado | safe | novo | — | — |
 | H106 | Mulher tímida, sem experiência e sem perna forte também consegue. Eu mostro como. | PM4 (Arq.7×MOB×demonstração) | HOOK-IDENT | CAT-03 | MOB | 2 | statement | combinado | safe | novo | — | — |
 | H107 | Pra ficar por cima sem cansar, ninguém precisa ser flexível igual bailarina. | PM4 (Arq.7×MOB×demonstração) | HOOK-CONTRARIAN | CAT-03 | MOB | 3 | statement | combinado | safe | novo | — | — |
 | H108 | Joelho doendo e câimbra por cima: são as queixas que eu mais escuto das alunas. | PM4 (Arq.7×MOB×demonstração) | HOOK-IDENT | CAT-06 | MOB | 2 | statement | emoção-pura | safe | novo | — | — |
 | H109 | Tem sentada feita pra não cansar. Eu mostro duas numa aula gratuita. | PM4 (Arq.7×MOB×demonstração) | HOOK-ONETHING | CAT-11 | MOB | 3 | statement | combinado | safe | novo | — | — |
-| H110 | Quase ninguém ensina a ordem das posições, e é a ordem que ele lembra. | PM5 (AD075×REP×talking head) | HOOK-CURIO | CAT-11 | REP | 3 | statement | combinado | safe | novo | — | — |
+| H110 | Quase ninguém ensina a ordem das posições, e é a ordem que ele lembra. [descartado: duplicata do H76 — review v2] | PM5 (AD075×REP×talking head) | HOOK-CURIO | CAT-11 | REP | 3 | statement | combinado | safe | novo | — | — |
+| H111 | Toda DR ensina o cérebro dele que estar junto dá trabalho. | PM3 (Arq.2×CON×talking head) | HOOK-CONTRARIAN | CAT-07 | CON | 3 | statement | combinado | safe | novo | — | — |
+| H112 | Boa de cama não é o mesmo que inesquecível. | PM5 (AD075×REP×talking head) | HOOK-CONTRARIAN | CAT-07 | REP | 3 | statement | combinado | safe | novo | — | — |
 
 ## Pares safe/intrigante sugeridos
 

@@ -69,3 +69,7 @@
 - Efeito Coolidge sai; entra "habituação", dito pela Vanessa, sem número e sem tela de matéria.
 - Depoimentos só os 2 reais da VSL2, com "relato real de aluna" + print; personagem do podcast com "cena dramatizada".
 - Disclaimer em 100%: "Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico."
+
+## Régua de revisão (comandante, 24/12, após o ciclo 2)
+- Para o teste da skill vale SÓ a régua da skill: ≥7/10 em cada critério (quality-criteria-ads.md) = APPROVE; lote
+  aprovado com ≥80% APPROVE + regras duras ok. A regra do dono "nota < 8 não vai para produção" NÃO se aplica a este teste.
