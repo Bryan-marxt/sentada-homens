@@ -73,3 +73,24 @@
 ## Régua de revisão (comandante, 24/12, após o ciclo 2)
 - Para o teste da skill vale SÓ a régua da skill: ≥7/10 em cada critério (quality-criteria-ads.md) = APPROVE; lote
   aprovado com ≥80% APPROVE + regras duras ok. A regra do dono "nota < 8 não vai para produção" NÃO se aplica a este teste.
+
+## Ciclo 4 — adaptação da skill ao nicho SDA (comandante, 24/12)
+Base: ganchos do ciclo 1 (com a pegada direta dos validados) + ângulos novos da skill + processo da skill, cortando só
+os erros reais apontados pela Vera (cara de IA, Coolidge, claim sem fonte, prova inventada, promessa fora da aula).
+
+**Regras adaptadas (substituem o modo conservador genérico da skill para este nicho):**
+- 2ª pessoa liberada como nos validados (AD075 "Você senta assim, né?"), sem xingar nem humilhar a leitora.
+- Ganchos intrigantes liberados na R01 (os validados da SDA rodam intrigantes no Meta).
+- Continua proibido: descrever ato sexual na fala/texto, número sem fonte, depoimento inventado, resultado com prazo
+  fora da garantia da página, autoridade anônima. Aviso "conteúdo para adultas" pequeno no CTA (barato, mantém).
+- Gancho VISUAL obrigatório nos 0-2 s, modelado dos validados: take sensual de sentada do banco SDA (o mesmo tipo de
+  cena que os validados já rodam: sensual, sem nudez, "não escroto"), depois a expert/personagem.
+
+**Estrutura do CTA (modelada do AD075 e do AD060, adaptada a cada ângulo — nunca copiada):**
+1. O que ela vai VER na aula: na prática, com modelos reais, passo a passo, sem teoria ("pra não ter dúvida na hora").
+2. Comando claro: clica no botão Saiba mais aqui embaixo.
+3. Ação imediata: assiste agora e aplica hoje à noite.
+4. Volta/prova de expectativa: "depois me conta" / "você vai entender o que eu tô falando".
+5. Imagem do resultado NELE, específica do ângulo (CIE: ele reagindo de novo; MAE: ele te olhando como mulher;
+   CON: ele te procurando sem você pedir; MOB: você por cima sem cansar e ele sem entender; REP: ele lembrando no dia seguinte).
+6. Escassez com lastro nos materiais da SDA: "essa aula já foi derrubada várias vezes" (briefing, 55 materiais).

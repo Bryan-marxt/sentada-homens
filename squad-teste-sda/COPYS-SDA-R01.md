@@ -1,206 +1,226 @@
-# Copys da SDA — Rodada 01 (ciclo 3) · para leitura
+# Copys da SDA — Rodada 01 (ciclo 4) · para leitura
 
 > Teste do squad "Máquina de ADS Milionários" (Antoni). Cada anúncio = gancho + corpo, como vai ser falado.
-> Em todo vídeo, no CTA, aparece na tela: "Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico."
+> Ciclo 4: ganchos do ciclo 1 + CTA na estrutura do AD075/AD060 + gancho visual dos validados. No CTA, pequeno: "Conteúdo para adultas".
 > Rascunho para avaliar a skill; entrega real seria remessa no Creative Lab.
 
-## C1 — CIE · habituação (≈45 s)
+## C1 — CIE · habituação (≈50 s)
 
-### R01-CIE-VAD-H99
+### R01-CIE-VAD-H01
 
-> "Quando ele dorme logo depois, o motivo quase nunca é o sono."
-> "Há mais de quinze anos eu ouço isso de homem casado."
-> "Na sexologia isso tem nome: habituação. Quando a noite é sempre do mesmo jeito, o cérebro do homem para de reagir a ela. O amor continua lá."
-> "Por isso muita mulher tenta lingerie nova, jantar fora, conversa, e ele continua igual. Só que nada disso acontece na cama, que é onde ele desligou."
-> "O que faz ele reagir de novo é viver com você uma coisa que ele nunca viveu, na ordem certa. É o que eu ensino na Sequência da Afrodite."
-> "Uma aluna, casada há dez anos, me escreveu: 'ele me olhou de um jeito que eu não via há anos'."
-> "Cada noite igual reforça o costume dele. A aula gratuita está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
+> *[visual: Gancho visual: take sensual de sentada (banco SDA)]*
+> "Ele não enjoou de você."
+> "O cérebro dele acostumou, e isso tem nome. Ele vira pro lado, diz que tá cansado, e você fica achando que o problema é você."
+> "Na sexologia isso tem nome: habituação. Quando a noite é sempre do mesmo jeito, o cérebro do homem para de reagir. Ele continua te amando, só parou de prestar atenção."
+> "Aí você compra lingerie, marca jantar, puxa conversa, e ele continua igual. Tudo isso acontece fora da cama, e foi lá que ele desligou."
+> "O que liga ele de novo é viver com você uma coisa que ele nunca viveu, na ordem certa. É isso que eu chamo de Sequência da Afrodite."
+> "Uma aluna casada há dez anos me escreveu: 'ele me olhou de um jeito que eu não via há anos'."
+> "Eu tenho uma aula gratuita que te mostra a sequência na prática, com modelos reais, passo a passo, sem teoria, pra você não ter dúvida na hora. Clica no botão Saiba mais aqui embaixo, assiste e aplica hoje à noite. Depois você me conta a cara dele quando perceber que aquela noite não foi igual às outras. Corre, porque essa aula já foi derrubada várias vezes."
 
-### R01-CIE-VAD-H100
+### R01-CIE-VAD-H04
 
-> "Sexóloga há mais de quinze anos explica por que o marido apaixonado esfria com os anos."
-> "E por que isso tem volta."
-> "Na sexologia isso tem nome: habituação. Quando a noite é sempre do mesmo jeito, o cérebro do homem para de reagir a ela. O amor continua lá."
-> "Por isso muita mulher tenta lingerie nova, jantar fora, conversa, e ele continua igual. Só que nada disso acontece na cama, que é onde ele desligou."
-> "O que faz ele reagir de novo é viver com você uma coisa que ele nunca viveu, na ordem certa. É o que eu ensino na Sequência da Afrodite."
-> "Uma aluna, casada há dez anos, me escreveu: 'ele me olhou de um jeito que eu não via há anos'."
-> "Cada noite igual reforça o costume dele. A aula gratuita está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
+> *[visual: Gancho visual (banco SDA)]*
+> "Não é outra mulher que tira ele de você."
+> "É a mesma noite, repetida. Você vigia quem curte a foto dele, quando o que afasta ele está dentro do seu quarto."
+> "Na sexologia isso tem nome: habituação. Quando a noite é sempre do mesmo jeito, o cérebro do homem para de reagir. Ele continua te amando, só parou de prestar atenção."
+> "Aí você compra lingerie, marca jantar, puxa conversa, e ele continua igual. Tudo isso acontece fora da cama, e foi lá que ele desligou."
+> "O que liga ele de novo é viver com você uma coisa que ele nunca viveu, na ordem certa. É isso que eu chamo de Sequência da Afrodite."
+> "Uma aluna casada há dez anos me escreveu: 'ele me olhou de um jeito que eu não via há anos'."
+> "Eu tenho uma aula gratuita que te mostra a sequência na prática, com modelos reais, passo a passo, sem teoria, pra você não ter dúvida na hora. Clica no botão Saiba mais aqui embaixo, assiste e aplica hoje à noite. Depois você me conta a cara dele quando perceber que aquela noite não foi igual às outras. Corre, porque essa aula já foi derrubada várias vezes."
 
-### R01-CIE-VAD-H101
+### R01-CIE-VAD-H101 (substitui H12 — Coolidge saiu)
 
-> "Existe um nome na sexologia pro homem que esfria dentro de casa."
-> "E não tem nada a ver com falta de amor."
-> "Na sexologia isso tem nome: habituação. Quando a noite é sempre do mesmo jeito, o cérebro do homem para de reagir a ela. O amor continua lá."
-> "Por isso muita mulher tenta lingerie nova, jantar fora, conversa, e ele continua igual. Só que nada disso acontece na cama, que é onde ele desligou."
-> "O que faz ele reagir de novo é viver com você uma coisa que ele nunca viveu, na ordem certa. É o que eu ensino na Sequência da Afrodite."
-> "Uma aluna, casada há dez anos, me escreveu: 'ele me olhou de um jeito que eu não via há anos'."
-> "Cada noite igual reforça o costume dele. A aula gratuita está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
+> *[visual: Gancho visual (banco SDA)]*
+> "Existe um nome pro homem que esfria dentro de casa."
+> "E quase toda mulher reage do jeito que piora: tentando conversar."
+> "Na sexologia isso tem nome: habituação. Quando a noite é sempre do mesmo jeito, o cérebro do homem para de reagir. Ele continua te amando, só parou de prestar atenção."
+> "Aí você compra lingerie, marca jantar, puxa conversa, e ele continua igual. Tudo isso acontece fora da cama, e foi lá que ele desligou."
+> "O que liga ele de novo é viver com você uma coisa que ele nunca viveu, na ordem certa. É isso que eu chamo de Sequência da Afrodite."
+> "Uma aluna casada há dez anos me escreveu: 'ele me olhou de um jeito que eu não via há anos'."
+> "Eu tenho uma aula gratuita que te mostra a sequência na prática, com modelos reais, passo a passo, sem teoria, pra você não ter dúvida na hora. Clica no botão Saiba mais aqui embaixo, assiste e aplica hoje à noite. Depois você me conta a cara dele quando perceber que aquela noite não foi igual às outras. Corre, porque essa aula já foi derrubada várias vezes."
 
-### R01-CIE-VAD-H102
+### R01-CIE-VAD-H15
 
-> "Muita mulher acredita que homem esfria com o tempo e pronto. Os homens que eu ouvi contam outra história."
-> "Eles contam o que acontece na cabeça deles."
-> "Na sexologia isso tem nome: habituação. Quando a noite é sempre do mesmo jeito, o cérebro do homem para de reagir a ela. O amor continua lá."
-> "Por isso muita mulher tenta lingerie nova, jantar fora, conversa, e ele continua igual. Só que nada disso acontece na cama, que é onde ele desligou."
-> "O que faz ele reagir de novo é viver com você uma coisa que ele nunca viveu, na ordem certa. É o que eu ensino na Sequência da Afrodite."
-> "Uma aluna, casada há dez anos, me escreveu: 'ele me olhou de um jeito que eu não via há anos'."
-> "Cada noite igual reforça o costume dele. A aula gratuita está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
+> *[visual: Gancho visual (banco SDA) → homem dormindo de costas (take real)]*
+> "Se ele dorme logo depois, o problema não é o sono dele."
+> "Eu sou sexóloga há mais de quinze anos e ouvi isso de muito homem, longe da esposa."
+> "Na sexologia isso tem nome: habituação. Quando a noite é sempre do mesmo jeito, o cérebro do homem para de reagir. Ele continua te amando, só parou de prestar atenção."
+> "Aí você compra lingerie, marca jantar, puxa conversa, e ele continua igual. Tudo isso acontece fora da cama, e foi lá que ele desligou."
+> "O que liga ele de novo é viver com você uma coisa que ele nunca viveu, na ordem certa. É isso que eu chamo de Sequência da Afrodite."
+> "Uma aluna casada há dez anos me escreveu: 'ele me olhou de um jeito que eu não via há anos'."
+> "Eu tenho uma aula gratuita que te mostra a sequência na prática, com modelos reais, passo a passo, sem teoria, pra você não ter dúvida na hora. Clica no botão Saiba mais aqui embaixo, assiste e aplica hoje à noite. Depois você me conta a cara dele quando perceber que aquela noite não foi igual às outras. Corre, porque essa aula já foi derrubada várias vezes."
 
-## C2 — MAE · podcast de 2 amigas (≈50 s) · CENA DRAMATIZADA
+## C2 — MAE · podcast de 2 amigas (≈52 s) · "Cena dramatizada" no canto o vídeo inteiro
 
-### R01-MAE-POD-H18 (as duas no quadro; B fala para A)
+### R01-MAE-UGC-H18
 
-> B: "Você é mãe, é esposa… e quando foi a última vez que ele te tratou como mulher?"
-> A: "Nem lembro."
-> A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada mudava em casa."
-> A: "Aí eu vi uma aula da Vanessa de Oliveira, uma sexóloga. Ela explica que o desejo dele não acabou: ele passou a me ver só como a mãe dos filhos dele."
-> B: "E o que muda isso?" A: "Ela ensina uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite, e não precisa de corpo novo."
+> *[visual: Gancho visual (banco SDA)]*
+> B (off): "Você é mãe, é esposa…"
+> B: "…e quando foi a última vez que ele te tratou como mulher?" A: "Nem lembro."
+> A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada."
+> A: "Aí eu vi a aula da Vanessa de Oliveira, a sexóloga que foi no Jô. Ela fala que ele não perdeu o desejo: ele passou a te ver só como a mãe dos filhos dele."
+> B: "E o que muda isso?" A: "Uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite. Ela mostra na prática, com modelos reais, passo a passo, sem enrolação."
 > A: "Olha o que uma aluna dela escreveu: 'ele me olhou de um jeito que eu não via há anos'."
-> B: "Produção, coloca o link dessa aula aí embaixo. Dá pra aplicar ainda hoje."
-> A: "É gratuita. Assiste hoje." (conversa continua)
+> B: "Produção, coloca o botão da aula aí embaixo." A: "É de graça, gente. Clica em Saiba mais, assiste hoje e aplica de noite. Depois me conta se ele não te olhou diferente. Corre, que essa aula já caiu um monte de vez."
 
-### R01-MAE-POD-H20
+### R01-MAE-UGC-H23
 
-> A: "Eu cuidava de tudo: filho, casa, conta. Só não cuidava da mulher que ele escolheu."
-> B: "Quanta mulher vive isso."
-> A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada mudava em casa."
-> A: "Aí eu vi uma aula da Vanessa de Oliveira, uma sexóloga. Ela explica que o desejo dele não acabou: ele passou a me ver só como a mãe dos filhos dele."
-> B: "E o que muda isso?" A: "Ela ensina uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite, e não precisa de corpo novo."
+> *[visual: Gancho visual (banco SDA)]*
+> A (off): "Tem mãe que vira ex-mulher sem nunca ter se separado."
+> A: "Era eu. A gente dividia a casa, a conta, os meninos. Só isso."
+> A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada."
+> A: "Aí eu vi a aula da Vanessa de Oliveira, a sexóloga que foi no Jô. Ela fala que ele não perdeu o desejo: ele passou a te ver só como a mãe dos filhos dele."
+> B: "E o que muda isso?" A: "Uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite. Ela mostra na prática, com modelos reais, passo a passo, sem enrolação."
 > A: "Olha o que uma aluna dela escreveu: 'ele me olhou de um jeito que eu não via há anos'."
-> B: "Produção, coloca o link dessa aula aí embaixo. Dá pra aplicar ainda hoje."
-> A: "É gratuita. Assiste hoje." (conversa continua)
+> B: "Produção, coloca o botão da aula aí embaixo." A: "É de graça, gente. Clica em Saiba mais, assiste hoje e aplica de noite. Depois me conta se ele não te olhou diferente. Corre, que essa aula já caiu um monte de vez."
 
-### R01-MAE-POD-H24
+### R01-MAE-UGC-H24
 
-> A: "Dez anos de casada, dois filhos, e eu me sentia invisível dentro da minha própria casa."
-> B: "Isso dói mais do que briga."
-> A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada mudava em casa."
-> A: "Aí eu vi uma aula da Vanessa de Oliveira, uma sexóloga. Ela explica que o desejo dele não acabou: ele passou a me ver só como a mãe dos filhos dele."
-> B: "E o que muda isso?" A: "Ela ensina uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite, e não precisa de corpo novo."
+> *[visual: Gancho visual (banco SDA)]*
+> A (off): "Dez anos de casada, dois filhos…"
+> A: "…e eu me sentia invisível dentro da minha própria casa." B: "Isso dói mais do que briga."
+> A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada."
+> A: "Aí eu vi a aula da Vanessa de Oliveira, a sexóloga que foi no Jô. Ela fala que ele não perdeu o desejo: ele passou a te ver só como a mãe dos filhos dele."
+> B: "E o que muda isso?" A: "Uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite. Ela mostra na prática, com modelos reais, passo a passo, sem enrolação."
 > A: "Olha o que uma aluna dela escreveu: 'ele me olhou de um jeito que eu não via há anos'."
-> B: "Produção, coloca o link dessa aula aí embaixo. Dá pra aplicar ainda hoje."
-> A: "É gratuita. Assiste hoje." (conversa continua)
+> B: "Produção, coloca o botão da aula aí embaixo." A: "É de graça, gente. Clica em Saiba mais, assiste hoje e aplica de noite. Depois me conta se ele não te olhou diferente. Corre, que essa aula já caiu um monte de vez."
 
-### R01-MAE-POD-H33
+### R01-MAE-UGC-H29
 
-> A: "A gente aprende a ser boa mãe e boa esposa. Ninguém ensina o resto."
-> B: "O resto é o que eu quero saber."
-> A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada mudava em casa."
-> A: "Aí eu vi uma aula da Vanessa de Oliveira, uma sexóloga. Ela explica que o desejo dele não acabou: ele passou a me ver só como a mãe dos filhos dele."
-> B: "E o que muda isso?" A: "Ela ensina uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite, e não precisa de corpo novo."
+> *[visual: Gancho visual (banco SDA)]*
+> A (off): "Ele elogia minha comida, minha casa, meus filhos."
+> A: "Eu, não." B: "Quando foi a última vez?" A: "Nem sei."
+> A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada."
+> A: "Aí eu vi a aula da Vanessa de Oliveira, a sexóloga que foi no Jô. Ela fala que ele não perdeu o desejo: ele passou a te ver só como a mãe dos filhos dele."
+> B: "E o que muda isso?" A: "Uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite. Ela mostra na prática, com modelos reais, passo a passo, sem enrolação."
 > A: "Olha o que uma aluna dela escreveu: 'ele me olhou de um jeito que eu não via há anos'."
-> B: "Produção, coloca o link dessa aula aí embaixo. Dá pra aplicar ainda hoje."
-> A: "É gratuita. Assiste hoje." (conversa continua)
+> B: "Produção, coloca o botão da aula aí embaixo." A: "É de graça, gente. Clica em Saiba mais, assiste hoje e aplica de noite. Depois me conta se ele não te olhou diferente. Corre, que essa aula já caiu um monte de vez."
 
-## C3 — CON · o conselho de sempre (≈48 s) · 3ª pessoa
+## C3 — CON · pare de conversar (≈50 s)
+
+### R01-CON-VAD-H36
+
+> *[visual: Gancho visual (banco SDA)]*
+> "Pare de puxar DR."
+> "Cada conversa ensina pra ele que estar com você dá trabalho. Ele ouve, concorda, e no dia seguinte tudo igual."
+> "Você quer que ele te procure sem você pedir. E tenta do jeito que todo mundo manda: conversando, dando carinho, se dedicando mais."
+> "Só que quanto mais você corre atrás, mais ele se afasta. Eu ouvi centenas de homens longe das esposas: desejo não volta por argumento."
+> "Volta quando ele vive com você uma coisa que nunca viveu. Isso tem nome, Sequência da Afrodite, e é feita na cama, na ordem certa."
+> "Uma aluna me escreveu: 'ele viajou quinhentos quilômetros só pra me ver. Foi o que eu gravei no cérebro dele.'"
+> "Eu mostro essa sequência numa aula gratuita, na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Depois você me conta quando foi a última vez que precisou pedir atenção. Corre, que essa aula já foi derrubada várias vezes."
+
+### R01-CON-VAD-H37
+
+> *[visual: Gancho visual (banco SDA)]*
+> "O pior conselho que você recebeu sobre o seu casamento…"
+> "…foi 'conversa com ele'. Amiga dá, a internet inteira dá, e ele continua frio."
+> "Você quer que ele te procure sem você pedir. E tenta do jeito que todo mundo manda: conversando, dando carinho, se dedicando mais."
+> "Só que quanto mais você corre atrás, mais ele se afasta. Eu ouvi centenas de homens longe das esposas: desejo não volta por argumento."
+> "Volta quando ele vive com você uma coisa que nunca viveu. Isso tem nome, Sequência da Afrodite, e é feita na cama, na ordem certa."
+> "Uma aluna me escreveu: 'ele viajou quinhentos quilômetros só pra me ver. Foi o que eu gravei no cérebro dele.'"
+> "Eu mostro essa sequência numa aula gratuita, na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Depois você me conta quando foi a última vez que precisou pedir atenção. Corre, que essa aula já foi derrubada várias vezes."
 
 ### R01-CON-VAD-H44
 
-> "Ouvi centenas de homens casados longe das esposas. Nenhum disse que o problema era falta de conversa."
-> "O que eu mais ouvia era: virou rotina."
-> "O conselho de sempre é conversar, ter paciência, dar carinho. Muita mulher faz isso direitinho, e o marido continua frio."
-> "Eu ouvi centenas de homens longe das esposas. Desejo não volta por argumento. Volta quando ele vive uma coisa que nunca viveu."
-> "É o que eu ensino na Sequência da Afrodite: uma sequência feita na cama, na ordem certa, mesmo pra quem nunca fez nada parecido."
+> *[visual: Gancho visual (banco SDA)]*
+> "Ouvi centenas de homens casados longe das esposas."
+> "Nenhum disse que o problema era falta de conversa. O que eles diziam era: virou rotina."
+> "Você quer que ele te procure sem você pedir. E tenta do jeito que todo mundo manda: conversando, dando carinho, se dedicando mais."
+> "Só que quanto mais você corre atrás, mais ele se afasta. Eu ouvi centenas de homens longe das esposas: desejo não volta por argumento."
+> "Volta quando ele vive com você uma coisa que nunca viveu. Isso tem nome, Sequência da Afrodite, e é feita na cama, na ordem certa."
 > "Uma aluna me escreveu: 'ele viajou quinhentos quilômetros só pra me ver. Foi o que eu gravei no cérebro dele.'"
-> "Cada conversa a mais reforça o costume dele. Se você quer que ele te procure sem você pedir, a aula gratuita está no ar: dá pra aplicar ainda hoje. Toca em Saiba mais."
+> "Eu mostro essa sequência numa aula gratuita, na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Depois você me conta quando foi a última vez que precisou pedir atenção. Corre, que essa aula já foi derrubada várias vezes."
 
-### R01-CON-VAD-H103
+### R01-CON-VAD-H47
 
-> "O conselho mais repetido pra salvar casamento é conversar. Os homens que eu ouvi dizem outra coisa."
-> "O conselho de sempre é conversar, ter paciência, dar carinho. Muita mulher faz isso direitinho, e o marido continua frio."
-> "Eu ouvi centenas de homens longe das esposas. Desejo não volta por argumento. Volta quando ele vive uma coisa que nunca viveu."
-> "É o que eu ensino na Sequência da Afrodite: uma sequência feita na cama, na ordem certa, mesmo pra quem nunca fez nada parecido."
+> *[visual: Gancho visual (banco SDA)]*
+> "A conversa que você está ensaiando pra hoje à noite vai piorar tudo."
+> "Antes de falar qualquer coisa, entende o que traz ele de volta."
+> "Você quer que ele te procure sem você pedir. E tenta do jeito que todo mundo manda: conversando, dando carinho, se dedicando mais."
+> "Só que quanto mais você corre atrás, mais ele se afasta. Eu ouvi centenas de homens longe das esposas: desejo não volta por argumento."
+> "Volta quando ele vive com você uma coisa que nunca viveu. Isso tem nome, Sequência da Afrodite, e é feita na cama, na ordem certa."
 > "Uma aluna me escreveu: 'ele viajou quinhentos quilômetros só pra me ver. Foi o que eu gravei no cérebro dele.'"
-> "Cada conversa a mais reforça o costume dele. Se você quer que ele te procure sem você pedir, a aula gratuita está no ar: dá pra aplicar ainda hoje. Toca em Saiba mais."
+> "Eu mostro essa sequência numa aula gratuita, na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Depois você me conta quando foi a última vez que precisou pedir atenção. Corre, que essa aula já foi derrubada várias vezes."
 
-### R01-CON-VAD-H104
+## C4 — MOB · sentadas feitas pra não cansar (≈48 s)
 
-> "Muita mulher tenta resolver na conversa o que só se resolve na cama."
-> "E se cansa tentando."
-> "O conselho de sempre é conversar, ter paciência, dar carinho. Muita mulher faz isso direitinho, e o marido continua frio."
-> "Eu ouvi centenas de homens longe das esposas. Desejo não volta por argumento. Volta quando ele vive uma coisa que nunca viveu."
-> "É o que eu ensino na Sequência da Afrodite: uma sequência feita na cama, na ordem certa, mesmo pra quem nunca fez nada parecido."
-> "Uma aluna me escreveu: 'ele viajou quinhentos quilômetros só pra me ver. Foi o que eu gravei no cérebro dele.'"
-> "Cada conversa a mais reforça o costume dele. Se você quer que ele te procure sem você pedir, a aula gratuita está no ar: dá pra aplicar ainda hoje. Toca em Saiba mais."
+### R01-MOB-VAD-H55
 
-### R01-CON-VAD-H111 (substitui H105)
+> *[visual: Gancho visual (banco SDA)]*
+> "Você não é ruim por cima."
+> "Seu quadril é que está travado. E ninguém te avisou isso."
+> "Quem cansa por cima quase sempre está usando a coxa e o joelho no lugar errado. Academia não resolve isso, e perna forte também não."
+> "Na Sequência da Afrodite tem uma sentada de movimento pequenininho, que não cansa, e outra com uma perna apoiada, pro joelho descansar enquanto você continua."
+> "Foi pensada pra mulher que nunca fez nada parecido, até pra quem nunca aguentou um minuto por cima."
+> "Eu mostro essas duas sentadas numa aula gratuita, na prática, com modelos reais, passo a passo. Clica em Saiba mais aqui embaixo, assiste e testa hoje à noite. Depois me conta a cara dele vendo você por cima sem cansar. Corre, que essa aula já foi derrubada várias vezes."
 
-> "Toda DR ensina o cérebro dele que estar junto dá trabalho."
-> "Eu explico."
-> "O conselho de sempre é conversar, ter paciência, dar carinho. Muita mulher faz isso direitinho, e o marido continua frio."
-> "Eu ouvi centenas de homens longe das esposas. Desejo não volta por argumento. Volta quando ele vive uma coisa que nunca viveu."
-> "É o que eu ensino na Sequência da Afrodite: uma sequência feita na cama, na ordem certa, mesmo pra quem nunca fez nada parecido."
-> "Uma aluna me escreveu: 'ele viajou quinhentos quilômetros só pra me ver. Foi o que eu gravei no cérebro dele.'"
-> "Cada conversa a mais reforça o costume dele. Se você quer que ele te procure sem você pedir, a aula gratuita está no ar: dá pra aplicar ainda hoje. Toca em Saiba mais."
+### R01-MOB-VAD-H56
 
-## C4 — MOB · sentadas feitas pra não cansar (≈45 s)
+> *[visual: Gancho visual (banco SDA)]*
+> "Você cansa em dois minutos por cima…"
+> "…e a culpa não é da sua perna. Eu vou te mostrar o que é."
+> "Quem cansa por cima quase sempre está usando a coxa e o joelho no lugar errado. Academia não resolve isso, e perna forte também não."
+> "Na Sequência da Afrodite tem uma sentada de movimento pequenininho, que não cansa, e outra com uma perna apoiada, pro joelho descansar enquanto você continua."
+> "Foi pensada pra mulher que nunca fez nada parecido, até pra quem nunca aguentou um minuto por cima."
+> "Eu mostro essas duas sentadas numa aula gratuita, na prática, com modelos reais, passo a passo. Clica em Saiba mais aqui embaixo, assiste e testa hoje à noite. Depois me conta a cara dele vendo você por cima sem cansar. Corre, que essa aula já foi derrubada várias vezes."
 
-### R01-MOB-DEM-H106
+### R01-MOB-VAD-H59
 
-> "Mulher tímida e sem perna forte também consegue ficar por cima sem cansar."
-> "A maioria das alunas acha que precisa de academia ou de perna forte. Quem cansa por cima quase sempre está usando a coxa e o joelho no lugar errado."
-> "Na Sequência da Afrodite tem sentada de movimento pequeno, que não cansa, e sentada com uma perna apoiada, pro joelho descansar."
-> "Vale até pra tímida e pra quem nunca fez nada parecido."
-> "Eu mostro essas duas sentadas na prática numa aula gratuita. Está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
+> *[visual: Gancho visual (banco SDA)]*
+> "Nunca fez academia? Melhor."
+> "Você não vai precisar. O que importa aqui é outra coisa."
+> "Quem cansa por cima quase sempre está usando a coxa e o joelho no lugar errado. Academia não resolve isso, e perna forte também não."
+> "Na Sequência da Afrodite tem uma sentada de movimento pequenininho, que não cansa, e outra com uma perna apoiada, pro joelho descansar enquanto você continua."
+> "Foi pensada pra mulher que nunca fez nada parecido, até pra quem nunca aguentou um minuto por cima."
+> "Eu mostro essas duas sentadas numa aula gratuita, na prática, com modelos reais, passo a passo. Clica em Saiba mais aqui embaixo, assiste e testa hoje à noite. Depois me conta a cara dele vendo você por cima sem cansar. Corre, que essa aula já foi derrubada várias vezes."
 
-### R01-MOB-DEM-H107
+### R01-MOB-VAD-H69 (reescrito: sem resultado atribuído a aluna sem fonte)
 
-> "Pra ficar por cima sem cansar, ninguém precisa ser flexível igual bailarina."
-> "A maioria das alunas acha que precisa de academia ou de perna forte. Quem cansa por cima quase sempre está usando a coxa e o joelho no lugar errado."
-> "Na Sequência da Afrodite tem sentada de movimento pequeno, que não cansa, e sentada com uma perna apoiada, pro joelho descansar."
-> "Vale até pra tímida e pra quem nunca fez nada parecido."
-> "Eu mostro essas duas sentadas na prática numa aula gratuita. Está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
+> *[visual: Gancho visual (banco SDA)]*
+> "Dois filhos, joelho ruim, nunca fez academia…"
+> "…e mesmo assim dá pra ficar por cima sem cansar. Não é milagre, é jeito de sentar."
+> "Quem cansa por cima quase sempre está usando a coxa e o joelho no lugar errado. Academia não resolve isso, e perna forte também não."
+> "Na Sequência da Afrodite tem uma sentada de movimento pequenininho, que não cansa, e outra com uma perna apoiada, pro joelho descansar enquanto você continua."
+> "Foi pensada pra mulher que nunca fez nada parecido, até pra quem nunca aguentou um minuto por cima."
+> "Eu mostro essas duas sentadas numa aula gratuita, na prática, com modelos reais, passo a passo. Clica em Saiba mais aqui embaixo, assiste e testa hoje à noite. Depois me conta a cara dele vendo você por cima sem cansar. Corre, que essa aula já foi derrubada várias vezes."
 
-### R01-MOB-DEM-H108
+## C5 — REP · pra quem já sabe (≈42 s) · esqueleto AD075, formato "arrume-se comigo"
 
-> "Joelho doendo e cansaço por cima: são as queixas que eu mais escuto das alunas."
-> "A maioria das alunas acha que precisa de academia ou de perna forte. Quem cansa por cima quase sempre está usando a coxa e o joelho no lugar errado."
-> "Na Sequência da Afrodite tem sentada de movimento pequeno, que não cansa, e sentada com uma perna apoiada, pro joelho descansar."
-> "Vale até pra tímida e pra quem nunca fez nada parecido."
-> "Eu mostro essas duas sentadas na prática numa aula gratuita. Está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
+### R01-REP-VAD-H72
 
-### R01-MOB-DEM-H109
+> *[visual: Gancho visual (banco SDA)]*
+> "Se você já faz tudo que as revistas ensinam…"
+> "…é exatamente por isso que ele não lembra. Todas fazem igual."
+> "Deixa eu te contar uma coisinha. Mulher que sabe muito também é esquecida, porque repertório sem ordem vira mais uma noite boa."
+> "O que grava você na mente dele é a sequência certa, no ritmo certo. Sou sexóloga há mais de quinze anos e chamo isso de Sequência da Afrodite."
+> "Eu tenho uma aula gratuita mostrando a sequência na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Amanhã você me conta se ele não passou o dia pensando em você. Corre, que essa aula já foi derrubada várias vezes."
 
-> "Tem sentada feita pra não cansar. Eu mostro duas numa aula gratuita."
-> "A maioria das alunas acha que precisa de academia ou de perna forte. Quem cansa por cima quase sempre está usando a coxa e o joelho no lugar errado."
-> "Na Sequência da Afrodite tem sentada de movimento pequeno, que não cansa, e sentada com uma perna apoiada, pro joelho descansar."
-> "Vale até pra tímida e pra quem nunca fez nada parecido."
-> "Eu mostro essas duas sentadas na prática numa aula gratuita. Está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
+### R01-REP-VAD-H73
 
-## C5 — REP · pra quem já sabe (≈40 s) · esqueleto AD075
+> *[visual: Gancho visual (banco SDA)]*
+> "Você é boa de cama. Ele concorda."
+> "E amanhã ele nem lembra. Boa é diferente de inesquecível."
+> "Deixa eu te contar uma coisinha. Mulher que sabe muito também é esquecida, porque repertório sem ordem vira mais uma noite boa."
+> "O que grava você na mente dele é a sequência certa, no ritmo certo. Sou sexóloga há mais de quinze anos e chamo isso de Sequência da Afrodite."
+> "Eu tenho uma aula gratuita mostrando a sequência na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Amanhã você me conta se ele não passou o dia pensando em você. Corre, que essa aula já foi derrubada várias vezes."
 
-### R01-REP-VAD-H75
+### R01-REP-VAD-H74
 
-> "Quem já faz tudo que as revistas ensinam é justamente quem ele esquece."
-> "Mulher experiente também é esquecida. Repertório grande, sem ordem, vira mais uma noite boa."
-> "O que fica gravado nele é a sequência certa, no ritmo certo, com a intenção certa. É isso que grava você na mente dele."
-> "Sou sexóloga há mais de quinze anos, e chamo isso de Sequência da Afrodite."
-> "Eu mostro na prática numa aula gratuita. Está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
+> *[visual: Gancho visual (banco SDA)]*
+> "Isso aqui não é pra iniciante."
+> "É pra você que já sabe o básico e quer fazer o que nenhuma outra faz com ele."
+> "Deixa eu te contar uma coisinha. Mulher que sabe muito também é esquecida, porque repertório sem ordem vira mais uma noite boa."
+> "O que grava você na mente dele é a sequência certa, no ritmo certo. Sou sexóloga há mais de quinze anos e chamo isso de Sequência da Afrodite."
+> "Eu tenho uma aula gratuita mostrando a sequência na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Amanhã você me conta se ele não passou o dia pensando em você. Corre, que essa aula já foi derrubada várias vezes."
 
 ### R01-REP-VAD-H76
 
-> "Você conhece as posições. Ninguém te ensinou a ordem."
-> "E é a ordem que ele lembra."
-> "Mulher experiente também é esquecida. Repertório grande, sem ordem, vira mais uma noite boa."
-> "O que fica gravado nele é a sequência certa, no ritmo certo, com a intenção certa. É isso que grava você na mente dele."
-> "Sou sexóloga há mais de quinze anos, e chamo isso de Sequência da Afrodite."
-> "Eu mostro na prática numa aula gratuita. Está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
-
-### R01-REP-VAD-H84
-
-> "Você sabe fazer ele gostar. Agora aprende a fazer ele não esquecer."
-> "Mulher experiente também é esquecida. Repertório grande, sem ordem, vira mais uma noite boa."
-> "O que fica gravado nele é a sequência certa, no ritmo certo, com a intenção certa. É isso que grava você na mente dele."
-> "Sou sexóloga há mais de quinze anos, e chamo isso de Sequência da Afrodite."
-> "Eu mostro na prática numa aula gratuita. Está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
-
-### R01-REP-VAD-H112 (substitui H110)
-
-> "Boa de cama não é o mesmo que inesquecível."
-> "Mulher experiente também é esquecida. Repertório grande, sem ordem, vira mais uma noite boa."
-> "O que fica gravado nele é a sequência certa, no ritmo certo, com a intenção certa. É isso que grava você na mente dele."
-> "Sou sexóloga há mais de quinze anos, e chamo isso de Sequência da Afrodite."
-> "Eu mostro na prática numa aula gratuita. Está no ar, e dá pra aplicar ainda hoje. Toca em Saiba mais."
+> *[visual: Gancho visual (banco SDA)]*
+> "Você conhece as posições."
+> "Ninguém te ensinou a ordem. E é a ordem que ele lembra."
+> "Deixa eu te contar uma coisinha. Mulher que sabe muito também é esquecida, porque repertório sem ordem vira mais uma noite boa."
+> "O que grava você na mente dele é a sequência certa, no ritmo certo. Sou sexóloga há mais de quinze anos e chamo isso de Sequência da Afrodite."
+> "Eu tenho uma aula gratuita mostrando a sequência na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Amanhã você me conta se ele não passou o dia pensando em você. Corre, que essa aula já foi derrubada várias vezes."
 
 ---
 
@@ -208,9 +228,9 @@
 
 ## R01-CIE-IMG-H05 — "Quando o marido esfria"
 
-**Headline:** Quando o marido esfria, isso tem nome  
+**Headline:** Ele não enjoou de você  
 
-**Texto:** Na sexologia chama habituação: quando a noite é sempre igual, o cérebro do homem para de reagir. A sexóloga Vanessa de Oliveira ensina a Sequência da Afrodite, que muda isso na cama. Assiste hoje a aula gratuita. Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
+**Texto:** Ele esfriou e você acha que o problema é você. Na sexologia isso tem nome: habituação, o cérebro dele acostumou com a mesma noite. A sexóloga Vanessa de Oliveira mostra numa aula gratuita, na prática e com modelos reais, a Sequência da Afrodite. Clica em Saiba mais, assiste e aplica hoje à noite. Essa aula já foi derrubada várias vezes. Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
 
 ## R01-CIE-CAR-H08 — "O que não mexe nele" (4 cards, fotos reais)
 
@@ -218,15 +238,15 @@
 
 **Texto:**  Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
 
-## R01-MAE-IMG-H34 — "Quando a rotina apaga a mulher"
+## R01-MAE-IMG-H34 — "Mãe, esposa… e mulher?"
 
-**Headline:** Quando a rotina apaga a mulher  
+**Headline:** Mãe, esposa… e mulher?  
 
-**Texto:** Muita mulher vira mãe e dona da casa, e deixa de ser vista como mulher. A sexóloga Vanessa de Oliveira ensina a Sequência da Afrodite numa aula gratuita. Assiste hoje. Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
+**Texto:** Você cuida da casa, dos filhos, das contas, e ele passou a te ver só como a mãe dos filhos dele. A sexóloga Vanessa de Oliveira explica por que isso acontece e mostra a Sequência da Afrodite numa aula gratuita, na prática. Clica em Saiba mais, assiste hoje e vê ele te olhar de novo como mulher. Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
 
 ## R01-MAE-CAR-H31 — "Primeira a acordar, última a deitar" (4 cards, fotos reais)
 
-**Headline:** A primeira a acordar e a última a deitar  
+**Headline:** Ela acorda às 5h50 e é a última a deitar  
 
 **Texto:**  Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
 
@@ -234,19 +254,19 @@
 
 **Headline:** Ele te procurando sem você pedir  
 
-**Texto:** É isso que muita mulher quer e não consegue com conversa. A sexóloga Vanessa de Oliveira ensina a Sequência da Afrodite numa aula gratuita. Assiste hoje. Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
+**Texto:** Conversa não traz isso. Eu ouvi centenas de homens longe das esposas, e desejo não volta por argumento. Na aula gratuita eu mostro na prática, com modelos reais, a Sequência da Afrodite. Clica em Saiba mais, assiste e aplica hoje à noite. Depois me conta. — Vanessa de Oliveira, sexóloga Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
 
 ## R01-CON-CAR-H39 — "3 conselhos que afastam" (4 cards, fotos reais)
 
-**Headline:** 3 conselhos que afastam o marido  
+**Headline:** 3 conselhos que afastam o seu marido  
 
 **Texto:**  Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
 
-## R01-MOB-IMG-H63 — "Muita mulher trava por cima"
+## R01-MOB-IMG-H63 — "Você não é ruim por cima"
 
-**Headline:** Muita mulher cansa por cima  
+**Headline:** Você não é ruim por cima  
 
-**Texto:** Quase sempre é a coxa e o joelho trabalhando no lugar errado. Na Sequência da Afrodite tem sentada feita pra não cansar, e a sexóloga Vanessa de Oliveira mostra duas numa aula gratuita. Assiste hoje. Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
+**Texto:** Você cansa porque usa a coxa e o joelho no lugar errado. Na Sequência da Afrodite tem sentada de movimento pequenininho, que não cansa, e a sexóloga Vanessa de Oliveira mostra duas na prática numa aula gratuita. Clica em Saiba mais e testa hoje à noite. Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
 
 ## R01-MOB-CAR-H65 — "A mulher que não cansa" (3 cards, fotos reais)
 
@@ -256,9 +276,9 @@
 
 ## R01-REP-IMG-H81 — "Pra quem já sabe o básico"
 
-**Headline:** Pra quem já sabe o básico  
+**Headline:** Isso não é pra iniciante  
 
-**Texto:** Mais técnica não resolve. A Sequência da Afrodite tem ordem, e é a ordem que ele lembra. A sexóloga Vanessa de Oliveira mostra numa aula gratuita. Assiste hoje. Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
+**Texto:** Você já faz o que as revistas ensinam, e é por isso que ele não lembra. A Sequência da Afrodite tem ordem, e a sexóloga Vanessa de Oliveira mostra duas sentadas, na ordem, numa aula gratuita com modelos reais. Clica em Saiba mais e aplica hoje à noite. Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico.
 
 ## R01-REP-CAR-H98 — "Outra sequência" (4 cards, fotos reais)
 
