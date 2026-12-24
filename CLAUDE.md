@@ -178,7 +178,6 @@ pedir à máquina pra gerar, deixar isso explícito." / "Pode ser só 1… o tak
   case (Igor, 24/12).
 - Formato orgânico (story, selfie, carro, UGC nativo): edição mínima, só a expert, legenda e o que é nativo do formato;
   sem takes de apoio, efeitos ou música, a não ser que a referência tenha (Igor, 24/12).
-- Estudo de viabilidade no briefing, não regra engessada (Igor, 24/12): para cada anúncio, ver cena por cena com o que
-  sai (take existente, banco, IA e qual ferramenta, montagem), se o avatar escolhido faz o que a fala pede, e o custo
-  (grátis ou créditos). Cada produto produz de um jeito. Na SDA a Vanessa entra por DreamFace (sem gesto novo) e
-  movimento dela pede Higgsfield; o gasto vai nos hooks e o body fica simples com inserts do banco (AD349).
+- Briefing com só os apontamentos de produção que precisam (Igor, 24/12): o editor lê a copy e escolhe os takes; o
+  briefing aponta só o que ele não resolveria sozinho (ex.: gerar a cena da Vanessa fazendo o movimento, no Higgsfield).
+  O foco é escrever melhor.
