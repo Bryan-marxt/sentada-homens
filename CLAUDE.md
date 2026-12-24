@@ -156,3 +156,7 @@ pra eu ler, uma do lado da outra." / "Os concorrentes usam pessoas reais [reagin
   nunca persona de IA; o nosso filme entra em cima (tela dividida). Menor de idade não se minera: reação de criança só
   com vídeo autorizado que o Igor mandar.
 - Anúncio novo do mesmo produto entra na remessa aberta quando o Igor pedir ("não é R3… é na própria R2").
+- História do anúncio (TNH e afins) é de gente comum, do cotidiano, como um cliente contaria (Igor, 24/12: "não viaja
+  muito na história… são pessoas comuns que vão contar suas histórias"): nada de fábula, farol, super-herói ou
+  roteiro de cinema. No react, o hook já começa na história do casal (eles já estão vendo o filme). Ao revisar por
+  comentário, mexer só no que foi comentado.
