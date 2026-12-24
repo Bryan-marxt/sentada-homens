@@ -178,3 +178,7 @@ pedir à máquina pra gerar, deixar isso explícito." / "Pode ser só 1… o tak
   case (Igor, 24/12).
 - Formato orgânico (story, selfie, carro, UGC nativo): edição mínima, só a expert, legenda e o que é nativo do formato;
   sem takes de apoio, efeitos ou música, a não ser que a referência tenha (Igor, 24/12).
+- Viabilidade do briefing (Igor, 24/12): a expert entra por DreamFace em cima de take existente, então nenhum gesto,
+  objeto ou cenário que o take não tenha. Demonstração: take do banco primeiro; movimento de pessoa gerado = Higgsfield
+  (créditos), só com o Igor confirmando; Veo 3 / Nano Banana Pro para cena sem pessoa em movimento. Na dúvida, expert
+  falando + insert do banco.
