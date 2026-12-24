@@ -27,12 +27,24 @@
   "body": "Sério, minha linda, vou ser sincera. Essa aula não é pra mulher que ainda acha que uma conversa séria na cozinha vai trazer o tesão dele de volta. Não traz. Também não é pra quem quer uma dica rápida pra fazer uma vez e esquecer. A Sequência da Afrodite são sentadas numa ordem certa, com começo, meio e fim, e funciona porque segura ele no limite toda vez. E não é pra quem tem vergonha de ver, porque eu mostro tudo com modelos reais, sem filtro. Agora, essa aula é pra você que já entendeu que conversa não resolve. Que quer uma coisa pra repetir toda noite. E que tem coragem de ver ele perder o controle embaixo de você. Que quer sentir o que uma aluna casada há 10 anos me contou: \"Ele me olhou de um jeito que eu não via há anos.\" Se você se viu aqui, a aula é gratuita e pode sair do ar a qualquer momento. Clica em Saiba mais e testa hoje. Só não vem dizer que eu não te avisei."
  },
  "D": {
-  "base": 200,
+  "base": 227,
   "hooks": [
-   "Por que ele não te procura mais na cama? Porque ele acha que já conhece tudo de você.",
-   "Ele não perdeu o tesão por você de uma vez. Ele foi perdendo em fases.",
-   "Homem casado me conta o que nunca conta pra esposa. E é sempre a mesma coisa."
+   "Consigo fazer meu marido voltar a me procurar na cama, depois de anos de casada, usando a Sequência da Afrodite?",
+   "Consigo reacender um casamento que esfriou de vez na cama só mudando o jeito de sentar?",
+   "Consigo fazer ele me desejar de novo, mesmo sem o corpo que eu tinha, só mudando o jeito de sentar?"
   ],
-  "body": "Eu sou a Vanessa, sexóloga há mais de 15 anos, e já conversei com centenas de homens casados longe das esposas. O que eles contam vem sempre na mesma ordem. Primeiro, o sexo fica previsível. Depois, fica rápido e mecânico: ele vira pro lado e dorme. E aí ele vai procurar no celular, no corpo de outra, a novidade que não tem mais em casa. A culpa não é sua, minha linda. É da rotina, e ela tem conserto. O erro de quase toda mulher é tentar resolver com conversa e carinho, quando o que acorda um homem é o corpo dele ser surpreendido. A Sequência da Afrodite quebra o \"eu já sei como termina\": cada sentada vem na hora certa, e quando ele acha que vai acabar, você muda e começa de novo. Eu mostro isso numa aula gratuita, na prática, com modelos reais e sem teoria. Toca em Saiba mais, assiste e aplica ainda hoje, antes que a rotina leve a última fase embora. Clica no botão."
+  "body": "Consegue, minha linda, e mais: ele vai voltar a te olhar do jeito que olhava no começo. Sou sexóloga há mais de 15 anos, já ouvi centenas de homens casados, e te digo: o que acorda um homem é ele viver na cama uma coisa que nunca viveu. É isso que a Sequência da Afrodite faz, e aí é ele que vai te procurar, sem você precisar pedir nada. E sabe o que muda? Quando ele sente isso, ele começa a pensar em você no meio do dia. Ele volta a reparar em você, no seu cheiro, no seu jeito. É nessa hora que ele percebe a mulher que tem em casa. E vai te desejar ainda mais do que no começo, quando vocês não se largavam. Porque apesar dos anos, da rotina, dos filhos, minha linda, o desejo não acabou! Ele só ficou parado. Fazendo as sentadas na ordem certa, e principalmente a sentada parafuso, você segura ele no limite, ele perde o controle embaixo de você e vai querer repetir toda noite. Eu gravei uma aula gratuita mostrando a sentada parafuso com modelos reais. Toca em Saiba mais, assiste e aplica hoje, porque ela já foi derrubada várias vezes.",
+  "meta": {
+   "modo_tarefa": "modelar",
+   "angulo": "objeção respondida (a dúvida dela em forma de pergunta)",
+   "formato": "talking head no carro",
+   "referencia": {
+    "tipo": "mesmo_nicho",
+    "fonte": "Dri Martini",
+    "anuncio_id": "1027589650141058",
+    "numeros": "187.000 a 334.900 impressões (régua 24/12), 161 dias no ar, 5 cópias",
+    "dissecacao": "dissecagens:5c987693-aa32-4f29-ab0f-249a911017ca"
+   }
+  }
  }
 }
