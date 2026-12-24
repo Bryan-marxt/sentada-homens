@@ -3,6 +3,7 @@
 > Persistente entre rodadas. Numeração Hnn eterna — nunca reciclar ID.
 > Status: novo | em-teste | vencedor | perdedor | descartado
 > Última atualização: 24/12/2026 · Rodada: 1 · Curador: Gustavo Gancho 🪝
+> Ciclo 2 (pós-review v1): H99-H110 são reescritas safe; os intrigantes favoritos do C3 ficam "reservado R02" (CONS-05).
 > Modo conservador (GA-05): nenhum hook descreve ato sexual; "garota de programa" fora da abertura.
 
 ## Banco
@@ -107,6 +108,18 @@
 | H96 | Daqui a um ano vocês vão estar mais perto ou mais longe? Depende do que você fizer agora. | PM2 (Arq.3×MAE×podcast) | HOOK-IDENT | CAT-12 | MAE | 2 | pergunta-headline | emoção-pura | safe | novo | — | — |
 | H97 | Ele não te deixou de amar. Te deixou de desejar, e isso não se resolve conversando. | PM3 (Arq.2×CON×talking head) | HOOK-CONTRARIAN | CAT-08 | CON | 2 | statement | emoção-pura | intrigante | novo | — | — |
 | H98 | Você não precisa de outra posição. Precisa de outra sequência. | PM5 (AD075×REP×talking head) | HOOK-CONTRARIAN | CAT-02 | REP | 3 | statement | combinado | safe | novo | — | — |
+| H99 | Quando ele dorme logo depois, o motivo quase nunca é o sono. | PM1 (Arq.1×CIE×talking head) | HOOK-CURIO | CAT-06 | CIE | 2 | statement | emoção-pura | safe | novo | — | — |
+| H100 | Sexóloga há mais de 15 anos explica por que o marido apaixonado esfria com os anos. | PM1 (Arq.1×CIE×talking head) | HOOK-CURIO | CAT-08 | CIE | 2 | statement | combinado | safe | novo | — | — |
+| H101 | Existe um nome na sexologia pro homem que esfria dentro de casa. | PM1 (Arq.1×CIE×talking head) | HOOK-CURIO | CAT-11 | CIE | 3 | statement | combinado | safe | novo | — | — |
+| H102 | Muita mulher acredita que homem esfria com o tempo e pronto. Os homens que eu ouvi contam outra história. | PM1 (Arq.1×CIE×talking head) | HOOK-CONTRARIAN | CAT-07 | CIE | 2 | statement | combinado | safe | novo | — | — |
+| H103 | O conselho mais repetido pra salvar casamento é conversar. Os homens que eu ouvi dizem outra coisa. | PM3 (Arq.2×CON×talking head) | HOOK-CONTRARIAN | CAT-05 | CON | 3 | statement | combinado | safe | novo | — | — |
+| H104 | Muita mulher tenta resolver na conversa o que só se resolve na cama. | PM3 (Arq.2×CON×talking head) | HOOK-CONTRARIAN | CAT-04 | CON | 3 | statement | combinado | safe | novo | — | — |
+| H105 | Antes de gastar com terapia de casal, vale ver uma aula gratuita. | PM3 (Arq.2×CON×talking head) | HOOK-CONTRARIAN | CAT-01 | CON | 3 | statement | combinado | safe | novo | — | — |
+| H106 | Mulher tímida, sem experiência e sem perna forte também consegue. Eu mostro como. | PM4 (Arq.7×MOB×demonstração) | HOOK-IDENT | CAT-03 | MOB | 2 | statement | combinado | safe | novo | — | — |
+| H107 | Pra ficar por cima sem cansar, ninguém precisa ser flexível igual bailarina. | PM4 (Arq.7×MOB×demonstração) | HOOK-CONTRARIAN | CAT-03 | MOB | 3 | statement | combinado | safe | novo | — | — |
+| H108 | Joelho doendo e câimbra por cima: são as queixas que eu mais escuto das alunas. | PM4 (Arq.7×MOB×demonstração) | HOOK-IDENT | CAT-06 | MOB | 2 | statement | emoção-pura | safe | novo | — | — |
+| H109 | Tem sentada feita pra não cansar. Eu mostro duas numa aula gratuita. | PM4 (Arq.7×MOB×demonstração) | HOOK-ONETHING | CAT-11 | MOB | 3 | statement | combinado | safe | novo | — | — |
+| H110 | Quase ninguém ensina a ordem das posições, e é a ordem que ele lembra. | PM5 (AD075×REP×talking head) | HOOK-CURIO | CAT-11 | REP | 3 | statement | combinado | safe | novo | — | — |
 
 ## Pares safe/intrigante sugeridos
 

@@ -1,177 +1,167 @@
-# Scripts de Vídeo — Rodada 01 · SDA (DIVERSIFICAR)
+# Scripts de Vídeo — Rodada 01 · ciclo 2 · SDA (DIVERSIFICAR)
 
-> Autor: Vitor Vídeo 🎬 · 5 corpos fixos × 4 hooks = 20 anúncios · Meta Reels/Stories 9:16 (master), Feed 4:5
-> Modo de CTA: TEASE ("assista a aula gratuita", botão Saiba mais). Produto, pacotes e preço NÃO aparecem.
-> Regras de produção da casa: legenda só na montagem, posição fixa (faixa central-baixa); Veo/Nano Banana sem texto;
-> o que a fala cita de concreto aparece REAL (take do banco SDA ou minerado); expert = gravação da Vanessa ou avatar da
-> expert do Creative Lab (voz clonada da própria Vanessa). Nada de cena explícita: sugestão (casal de roupa, mãos,
-> lençol, olhar), dentro do que os validados da SDA já rodam.
-> Nomenclatura: R01-{ÂNGULO}-{FORMATO}-H{NN}. Formatos: VAD (vídeo-ad modular talking head), POD (podcast), DEM (demonstração).
+> Autor: Vitor Vídeo 🎬 · 5 corpos × 4 hooks = 20 anúncios · Meta Reels/Stories 9:16 (master), Feed 4:5
+> Ciclo 2 após o review v1 (review-vera-v1.md). Decisão do comandante: modo conservador da skill + meio-termo no CONS-01
+> ("você" só para desejo, identificação neutra e CTA; problema em 3ª pessoa ou na voz da Vanessa/personagem).
+> R01 = 100% SAFE (CONS-05). Os intrigantes aprovados no C3 ficam reservados para a R02.
+> CTA tease: "assiste hoje a aula gratuita", botão Saiba mais. Sem preço, pacote ou "curso".
+> Em TODO vídeo, no CTA, texto on-screen: "Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico." (CONS-06)
+> Crédito on-screen na 1ª aparição da expert: "Vanessa de Oliveira · sexóloga há mais de 15 anos" (CONS-10).
+> Produção: legenda só na montagem, posição fixa; Veo/Nano Banana sem texto; objeto concreto citado = take real.
 
 ---
 
-## CORPO C1 — CIE · habituação → experiência nova (≈45 s)
-- **Peça-mãe:** PM1 — CIE × Arq. 1 × talking head/notícia | **Estrutura:** beats 2-9 do blueprint
-- **Mecanismo (igual ao destino):** "o que quebra a rotina no cérebro masculino é experiência física inédita" (VSL2)
-- **Provas:** Vanessa sexóloga 15+ anos e TV (VSL2); depoimento casada 10 anos (VSL2); Efeito Coolidge [VERIFICAR fonte — usar só o nome, sem número]
-- **4 invariantes:** ✅ hook contrarian · ✅ invalidação (0:12) · ✅ MUP/MSOL nomeados (0:18 / 0:30) · ✅ prova + justificativa (VVN)
+## CORPO C1 — CIE · habituação (≈45 s)
+- **Peça-mãe:** PM1 — CIE × Arq. 1 × talking head (sem tela de matéria)
+- **Mecanismo:** "o que quebra a rotina no cérebro masculino não é emocional, é 1 experiência física, inédita" (VSL2)
+- **Provas:** credencial da Vanessa (VSL2); depoimento real de aluna, casada 10 anos (print VSL2)
+- **Invariantes:** hook curiosidade · invalidação 0:14 · MUP "habituação" 0:08 / MSOL "Sequência da Afrodite" 0:28 · prova 0:36
 
 | Tempo | Vídeo | Fala | Texto on-screen |
 |---|---|---|---|
-| 0:08-0:12 | Vanessa de frente, close; corte para casal real deitado de costas um pro outro (take banco SDA) | "E não é falta de amor. Não é o seu corpo. Não é a sua idade." | não é falta de amor |
-| 0:12-0:18 | Vanessa | "Tem um nome pra isso. Pesquisadores chamam de efeito Coolidge: o cérebro do homem vai desligando o que ele já conhece." | efeito Coolidge |
-| 0:18-0:24 | B-roll: homem no celular no sofá, rindo (take real) | "A mesma noite, do mesmo jeito, vira paisagem. Ele continua te amando, mas o cérebro dele parou de prestar atenção." | o cérebro dele parou de prestar atenção |
-| 0:24-0:30 | Vanessa, gesto de "não" | "Por isso conversa não resolve, lingerie nova não resolve. Isso mexe na cabeça dele, não no que desligou." | — |
-| 0:30-0:38 | Vanessa se inclina para a câmera | "O que liga de novo é uma experiência que ele nunca teve com você. Na ordem certa. É isso que eu chamo de Sequência da Afrodite." | Sequência da Afrodite |
-| 0:38-0:44 | Print do depoimento (VSL2) na tela | "Uma aluna, dez anos de casada, me escreveu: 'ele me olhou de um jeito que eu não via há anos'." | (print real) |
-| 0:44-0:52 | Vanessa | "Eu mostro a sequência na prática numa aula gratuita. Toca em Saiba mais e assiste hoje." | Aula gratuita · Saiba mais |
+| 0:06-0:14 | Vanessa, close | "Na sexologia isso tem nome: habituação. Quando a noite é sempre do mesmo jeito, o cérebro do homem para de reagir a ela. O amor continua lá." | habituação |
+| 0:14-0:22 | B-roll real: homem rindo no celular no sofá | "Por isso muita mulher tenta conversa, jantar fora, lingerie nova, e ele continua igual. Tudo isso acontece longe de onde o desejo desligou." | — |
+| 0:22-0:30 | Vanessa se inclina | "O que faz ele reagir de novo é viver com você uma coisa que ele nunca viveu, na ordem certa. É isso que eu ensino na Sequência da Afrodite." | Sequência da Afrodite |
+| 0:30-0:38 | Print real do depoimento (VSL2), selo "relato real de aluna" | "Uma aluna, casada há dez anos, me escreveu: 'ele me olhou de um jeito que eu não via há anos'." | relato real de aluna |
+| 0:38-0:46 | Vanessa | "Eu mostro a sequência na prática numa aula gratuita. Ela está no ar hoje: toca em Saiba mais e assiste." | Aula gratuita · Saiba mais + disclaimer |
 
-### R01-CIE-VAD-H01 — "Ele não enjoou de você" (intrigante · par: R01-CIE-IMG-H05)
-| 0:00-0:03 | Vanessa, close, olhando direto; zoom-in seco | "Ele não enjoou de você. O cérebro dele acostumou, e isso tem nome." | ele não enjoou de você |
-| 0:03-0:08 | Casal real na cama, ele vira pro lado | "Ele vira pro lado, diz que tá cansado, e você fica achando que o problema é você." | — |
-| 0:08+ | → CORPO C1 | | |
+### R01-CIE-VAD-H99 — "o motivo quase nunca é o sono"
+| 0:00-0:03 | Homem dormindo de costas, abajur aceso (take real) | "Quando ele dorme logo depois, o motivo quase nunca é o sono." | — |
+| 0:03-0:06 | Vanessa (crédito) | "Eu ouço isso de homem casado há mais de quinze anos." | crédito |
 
-### R01-CIE-VAD-H04 — "A mesma noite, repetida" (intrigante · par: R01-CIE-IMG-H05)
-| 0:00-0:03 | Mulher sozinha olhando o celular no quarto escuro (take real) → corte para Vanessa | "Não é outra mulher que tira ele de você. É a mesma noite, repetida." | a mesma noite, repetida |
-| 0:03-0:08 | Vanessa | "Você fica vigiando quem curte a foto dele, quando o que afasta ele está dentro do seu quarto." | — |
-| 0:08+ | → CORPO C1 | | |
+### R01-CIE-VAD-H100 — "por que o marido apaixonado esfria"
+| 0:00-0:03 | Vanessa (crédito) | "Sexóloga há mais de quinze anos explica por que o marido apaixonado esfria com os anos." | crédito |
+| 0:03-0:06 | Foto de casamento num porta-retrato, cozinha ao fundo (take real) | "E por que isso tem volta." | — |
 
-### R01-CIE-VAD-H12 — "Efeito Coolidge" (intrigante · par: R01-CIE-CAR-H08) · variante "notícia"
-| 0:00-0:03 | Tela de matéria (montagem, título "Efeito Coolidge") → Vanessa entra em tela cheia | "Pesquisadores chamam de efeito Coolidge. Você conhece como 'ele esfriou'." | efeito Coolidge |
-| 0:03-0:08 | Vanessa | "E quase toda mulher reage do mesmo jeito: tenta conversar, e ele esfria mais." | — |
-| 0:08+ | → CORPO C1 (cortar a 1ª frase de 0:12, já dita) | | |
+### R01-CIE-VAD-H101 — "um nome na sexologia"
+| 0:00-0:03 | Vanessa (crédito) | "Existe um nome na sexologia pro homem que esfria dentro de casa." | crédito |
+| 0:03-0:06 | Casal jantando em silêncio (take real) | "E quase nenhuma mulher ouviu falar dele." | — |
 
-### R01-CIE-VAD-H15 — "Não é o sono dele" (safe · par de H01/H04/H12)
-| 0:00-0:03 | Homem dormindo de costas, abajur aceso (take real) | "Se ele dorme logo depois, o problema não é o sono dele." | o problema não é o sono dele |
-| 0:03-0:08 | Vanessa | "Eu sou sexóloga há quinze anos e ouvi isso de muito homem, longe da esposa." | Vanessa de Oliveira · sexóloga |
-| 0:08+ | → CORPO C1 | | |
+### R01-CIE-VAD-H102 — "os homens contam outra história"
+| 0:00-0:04 | Vanessa (crédito) | "Muita mulher acredita que homem esfria com o tempo e pronto. Os homens que eu ouvi contam outra história." | crédito |
+| 0:04-0:06 | Vanessa | "Eles contam o que acontece na cabeça deles." | — |
 
 ---
 
-## CORPO C2 — MAE · podcast de 2 amigas (≈50 s)
-- **Peça-mãe:** PM2 — MAE × Arq. 3 × podcast BR | **Formato:** 2 mulheres 35-45 anos num estúdio de podcast caseiro
-  (avatar IA no Veo 3, sem texto na cena; voz ElevenLabs), microfones reais na cena. Amiga A conta, amiga B pergunta.
-- **Mecanismo:** a rotina apaga o papel de mulher; o que devolve é na cama, na ordem certa (beat 5 com nome — corrige o ⚠️ do blueprint)
-- **Provas:** Vanessa na TV (Jô, Ratinho — VSL2); 300 mil mulheres (VSL2). Amiga A é personagem encenada → Vera checa.
-- **4 invariantes:** ✅ ✅ ✅ (beat 5 nomeia a Sequência) ✅ VVN
+## CORPO C2 — MAE · podcast de 2 amigas (≈48 s) · CENA DRAMATIZADA
+- **Peça-mãe:** PM2 — MAE × Arq. 3 × podcast BR | avatar IA (Veo 3, sem texto na cena) + vozes ElevenLabs
+- **On-screen do 0:00 ao fim:** "Cena dramatizada" (canto superior, fixo)
+- **Mecanismo:** a rotina apaga o papel de mulher; o que devolve é uma sequência feita na cama, na ordem certa
+- **Provas:** credencial da Vanessa (sem citar TV até a Rita arquivar o trecho)
+- As falas em 1ª pessoa são da personagem A, não de aluna; nenhuma promete resultado com prazo (CONS-02).
 
 | Tempo | Vídeo | Fala | Texto |
 |---|---|---|---|
-| 0:08-0:16 | A, rindo sem graça | A: "Eu achava que era cansaço do trabalho. Tentei jantar fora, viagem, até terapia de casal." B: "E nada?" A: "Nada. Tudo isso era por fora." | — |
-| 0:16-0:26 | A sério | A: "Aí eu vi uma aula da Vanessa de Oliveira, a sexóloga que foi no Jô. Ela fala que ele não perdeu o desejo, ele só passou a te ver como a mãe dos filhos dele." | Vanessa de Oliveira |
-| 0:26-0:36 | B curiosa | B: "E o que muda isso?" A: "Ela mostra uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite. Sem precisar de corpo novo, sem lingerie cara." | — |
-| 0:36-0:42 | A rindo | A: "Na mesma semana ele chegou mais cedo. Eu fiquei olhando pra ele tipo: quem é você?" | — |
-| 0:42-0:48 | B olha para fora do quadro | B: "Produção, coloca o link da aula aí embaixo, porque eu vou assistir hoje." | (botão Saiba mais na interface, não na arte) |
-| 0:48-0:52 | as duas rindo, conversa continua | A: "É de graça, gente. Só assiste sozinha." | — |
+| 0:06-0:14 | A, rindo sem graça | A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, até terapia de casal." B: "E nada?" A: "Tudo isso mexia por fora." | — |
+| 0:14-0:24 | A sério | A: "Aí eu vi uma aula da Vanessa de Oliveira, uma sexóloga. Ela explica que o desejo dele não acabou: ele passou a me ver só como a mãe dos filhos dele." | Vanessa de Oliveira · sexóloga |
+| 0:24-0:34 | B curiosa | B: "E o que muda isso?" A: "Ela ensina uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite. Não precisa de corpo novo nem de lingerie cara." | — |
+| 0:34-0:42 | B olha para fora do quadro | B: "Produção, coloca o link dessa aula aí embaixo, que eu vou assistir hoje." | — |
+| 0:42-0:48 | as duas | A: "É gratuita, gente. Assiste hoje, sozinha." (conversa continua) | Saiba mais + disclaimer |
 
-### R01-MAE-POD-H18 — "Mãe, esposa… e mulher?" (safe · par de H23/H29)
-| 0:00-0:04 | B para A, direto | "Você é mãe, é esposa… e quando foi a última vez que ele te tratou como mulher?" | e como mulher? |
-| 0:04-0:08 | A suspira | A: "Amiga… faz tanto tempo que eu nem lembro." | — |
+### R01-MAE-POD-H18 — "e mulher?" (B pergunta para A, não para a leitora)
+| 0:00-0:04 | B para A | B: "Você é mãe, é esposa… e quando foi a última vez que ele te tratou como mulher?" | — |
+| 0:04-0:06 | A suspira | A: "Nem lembro." | — |
 
-### R01-MAE-POD-H23 — "Ex-mulher sem se separar" (intrigante · par: R01-MAE-POD-H18)
-| 0:00-0:04 | A, olhando pra B | "Tem mãe que vira ex-mulher sem nunca ter se separado." B: "Nossa." | ex-mulher sem se separar |
-| 0:04-0:08 | A | "Era eu. A gente dividia a casa, a conta, os meninos. Só isso." | — |
+### R01-MAE-POD-H20 — "só não cuidava de mim"
+| 0:00-0:04 | A | A: "Eu cuidava de tudo: filho, casa, conta. Só não cuidava da mulher que ele escolheu." | — |
+| 0:04-0:06 | B | B: "Quanta mulher vive isso." | — |
 
-### R01-MAE-POD-H24 — "Invisível" (safe · par de H23/H29)
-| 0:00-0:04 | A, voz baixa | "Dez anos de casada, dois filhos, e eu me sentia invisível dentro da minha própria casa." | invisível na própria casa |
-| 0:04-0:08 | B segura a mão de A | B: "Isso dói mais do que briga, né?" A: "Muito mais." | — |
+### R01-MAE-POD-H24 — "invisível"
+| 0:00-0:04 | A, voz baixa | A: "Dez anos de casada, dois filhos, e eu me sentia invisível dentro da minha própria casa." | — |
+| 0:04-0:06 | B segura a mão de A | B: "Isso dói mais do que briga." | — |
 
-### R01-MAE-POD-H29 — "Você, não" (intrigante · par: R01-MAE-POD-H24)
-| 0:00-0:04 | A, cortando B | "Ele elogia minha comida, minha casa, meus filhos. Eu, não." | eu, não |
-| 0:04-0:08 | B | B: "Quando foi a última vez?" A: "Nem sei." | — |
+### R01-MAE-POD-H33 — "ninguém ensina o resto"
+| 0:00-0:04 | A | A: "A gente aprende a ser boa mãe, boa esposa, boa dona de casa. Ninguém ensina o resto." | — |
+| 0:04-0:06 | B ri | B: "O resto é o que eu quero saber." | — |
 
 ---
 
-## CORPO C3 — CON · pare de conversar (≈50 s)
-- **Peça-mãe:** PM3 — CON × Arq. 2 × talking head da expert (insider que ouviu os homens)
-- **Mecanismo:** "o erro fatal das mulheres é tentar resolver isso com conversa… o que quebra a rotina não é emocional, é físico" (VSL2)
-- **Provas:** 15 anos, ouviu centenas de homens (VSL2); depoimento do namorado que voltou após 6 meses (VSL2)
-- **4 invariantes:** ✅ (Arq. 2 completo; escassez conceitual, sem "vai sair do ar")
+## CORPO C3 — CON · o conselho de sempre (≈48 s) · em 3ª pessoa
+- **Peça-mãe:** PM3 — CON × Arq. 2 × talking head | **Inimigo:** o conselho "conversa com ele" (nunca a leitora)
+- **Mecanismo:** VSL2: "o erro fatal das mulheres é tentar resolver isso com conversa"; "não é emocional, é físico"
+- **Provas:** credencial; depoimento real do namorado que voltou (print VSL2: "Ele viajou 500 quilômetros só pra me ver")
 
 | Tempo | Vídeo | Fala | Texto |
 |---|---|---|---|
-| 0:08-0:16 | Vanessa sentada, tom de conselho | "Você quer que ele te procure sem você pedir. Que olhe pra você de novo. E toda vez você tenta do mesmo jeito: conversando, dando espaço, mandando indireta." | — |
-| 0:16-0:22 | B-roll: mulher digitando mensagem longa, apaga (take real, mãos) | "Quanto mais você corre atrás, mais ele se afasta. Não é joguinho. É como o desejo dele funciona." | quanto mais você corre atrás… |
-| 0:22-0:30 | Vanessa | "Eu ouvi centenas de homens longe das esposas. Desejo não volta por argumento. Volta quando ele vive com você uma coisa que nunca viveu." | — |
-| 0:30-0:38 | Vanessa | "É uma sequência que eu ensino, feita na cama, na ordem certa: a Sequência da Afrodite. Não depende de corpo, de idade, nem de experiência." | Sequência da Afrodite |
-| 0:38-0:44 | Print do depoimento (VSL2) | "Uma aluna terminou com o namorado. Seis meses depois ele viajou quinhentos quilômetros pra ver ela." | (print real) |
-| 0:44-0:50 | Vanessa | "Você pode puxar mais uma conversa hoje, ou pode assistir a aula gratuita onde eu mostro a sequência. Toca em Saiba mais." | Aula gratuita · Saiba mais |
+| 0:06-0:14 | Vanessa | "Amiga manda conversar. A internet manda dar espaço. Muita mulher faz tudo isso direitinho, e o marido continua frio." | — |
+| 0:14-0:22 | Mãos digitando uma mensagem longa e apagando (take real) | "Eu ouvi centenas de homens longe das esposas. Desejo não volta por argumento. Volta quando ele vive uma coisa que nunca viveu." | — |
+| 0:22-0:30 | Vanessa | "É isso que eu ensino na Sequência da Afrodite: uma sequência feita na cama, na ordem certa, pra qualquer corpo e qualquer idade." | Sequência da Afrodite |
+| 0:30-0:38 | Print real (VSL2), selo "relato real de aluna" | "Uma aluna terminou com o namorado. Meses depois, ele viajou quinhentos quilômetros só pra ver ela." | relato real de aluna |
+| 0:38-0:48 | Vanessa | "Se você quer que ele te procure sem você pedir, assiste hoje a aula gratuita. Toca em Saiba mais." | Saiba mais + disclaimer |
 
-### R01-CON-VAD-H36 — "Pare de puxar DR" (intrigante · par: R01-CON-IMG-H51)
-| 0:00-0:03 | Vanessa, mão levantada "pare" | "Pare de puxar DR. Cada conversa ensina pra ele que estar com você dá trabalho." | pare de puxar DR |
-| 0:03-0:08 | Casal sentado no sofá, ele olhando o celular enquanto ela fala (take real) | "Ele ouve, concorda, e no dia seguinte tudo igual." | — |
+### R01-CON-VAD-H44 — "nenhum falou de conversa"
+| 0:00-0:04 | Vanessa (crédito) | "Ouvi centenas de homens casados longe das esposas. Nenhum disse que o problema era falta de conversa." | crédito |
+| 0:04-0:06 | Vanessa | "Eles diziam: é sempre igual." | — |
 
-### R01-CON-VAD-H37 — "O pior conselho" (intrigante · par: R01-CON-CAR-H39)
-| 0:00-0:03 | Vanessa | "O pior conselho que você recebeu sobre o seu casamento: 'conversa com ele'." | "conversa com ele" ✗ |
-| 0:03-0:08 | Vanessa | "Amiga dá, psicólogo dá, a internet inteira dá. E ele continua frio." | — |
+### R01-CON-VAD-H103 — "o conselho mais repetido"
+| 0:00-0:04 | Vanessa (crédito) | "O conselho mais repetido pra salvar casamento é conversar. Os homens que eu ouvi dizem outra coisa." | crédito |
+| 0:04-0:06 | Casal no sofá, ele no celular (take real) | — | — |
 
-### R01-CON-VAD-H44 — "Nenhum falou de conversa" (intrigante · par: R01-CON-IMG-H51)
-| 0:00-0:04 | Vanessa | "Ouvi centenas de homens casados longe das esposas. Nenhum disse que o problema era falta de conversa." | nenhum falou de conversa |
-| 0:04-0:08 | Vanessa | "Sabe o que eles diziam? 'É sempre igual'." | "é sempre igual" |
+### R01-CON-VAD-H104 — "na conversa o que se resolve na cama"
+| 0:00-0:03 | Vanessa (crédito) | "Muita mulher tenta resolver na conversa o que só se resolve na cama." | crédito |
+| 0:03-0:06 | Vanessa | "E se cansa tentando." | — |
 
-### R01-CON-VAD-H47 — "A conversa de hoje à noite" (intrigante · par: R01-CON-CAR-H39)
-| 0:00-0:03 | Mulher se olhando no espelho, ensaiando (take real) → Vanessa | "A conversa que você está ensaiando pra hoje à noite vai piorar tudo." | — |
-| 0:03-0:08 | Vanessa | "Antes de falar qualquer coisa, entende o que realmente traz ele de volta." | — |
+### R01-CON-VAD-H105 — "antes da terapia de casal"
+| 0:00-0:03 | Vanessa (crédito) | "Antes de gastar com terapia de casal, vale ver uma aula gratuita." | crédito |
+| 0:03-0:06 | Vanessa | "Vou explicar por quê." | — |
 
 ---
 
-## CORPO C4 — MOB · quadril travado (≈45 s)
-- **Peça-mãe:** PM4 — MOB × Arq. 7 × demonstração | **Takes:** mobilidade de quadril REAL (mulher comum, roupa de
-  academia, tapete na sala) — minerar se o banco SDA não tiver (vai para Minerados, aprovação do Igor).
-- **Mecanismo:** mobilidade de quadril + estratégia do pêndulo (VSL2: "alternar força e descanso sem que ele perceba")
-- **Invalidação inserida (corrige ⚠️):** "não é academia, não é perna forte" (0:08)
-- **4 invariantes:** ✅
+## CORPO C4 — MOB · sentadas feitas pra não cansar (≈45 s)
+- **Peça-mãe:** PM4 — MOB × Arq. 7 × demonstração (re-angulado para o que a AULA mostra — corrige GA-06 v1)
+- **Sustentação no destino (VSL2):** sentada parafuso = "movimentos pequenininhos que não vão te cansar muito";
+  canguru perneta = uma perna apoiada "vai servir pra você melhorar a sua movimentação… enquanto seu outro joelho vai ser o seu apoio"
+- **Takes:** mulher comum de legging no tapete da sala, apoio de joelho (real; minerar se faltar → Minerados)
+- **Invalidação:** "não depende de academia nem de perna forte" · **Prova:** credencial + queixa das alunas
 
 | Tempo | Vídeo | Fala | Texto |
 |---|---|---|---|
-| 0:08-0:14 | Vanessa | "E não adianta academia, agachamento, perna forte. A mulher que aguenta não tem mais força. Ela tem o quadril solto." | não é perna forte |
-| 0:14-0:22 | Take real: mulher fazendo rotação de quadril no tapete | "Quadril travado faz você usar coxa e joelho. Aí cansa em dois minutos, dá câimbra, e você desiste." | — |
-| 0:22-0:30 | Vanessa | "Eu ensino a destravar e uma coisa que eu chamo de pêndulo: alternar força e descanso, sem ele perceber." | estratégia do pêndulo |
-| 0:30-0:38 | Vanessa | "É assim que funciona a Sequência da Afrodite: tímida, sem experiência, com quarenta, com cinquenta, dá pra fazer." | — |
-| 0:38-0:45 | Vanessa | "Eu mostro tudo na prática numa aula gratuita. Toca em Saiba mais." | Aula gratuita · Saiba mais |
+| 0:06-0:14 | Vanessa | "A maioria das alunas acha que precisa de academia ou de perna forte. Quem cansa por cima quase sempre está usando a coxa e o joelho no lugar errado." | — |
+| 0:14-0:24 | Take real: apoio de um joelho no tapete, movimento curto | "Na Sequência da Afrodite tem sentada feita de movimento pequeno, que não cansa, e sentada com uma perna apoiada, pra o joelho descansar." | Sequência da Afrodite |
+| 0:24-0:34 | Vanessa | "Tímida, sem experiência, com quarenta ou cinquenta anos: as alunas aprendem do mesmo jeito, na ordem certa." | — |
+| 0:34-0:45 | Vanessa | "Eu mostro duas dessas sentadas na prática numa aula gratuita. Assiste hoje: toca em Saiba mais." | Saiba mais + disclaimer |
 
-### R01-MOB-DEM-H55 — "Seu quadril é que está travado" (intrigante · par: R01-MOB-IMG-H63)
-| 0:00-0:03 | Vanessa, mão no quadril | "Você não é ruim por cima. Seu quadril é que está travado." | quadril travado |
-| 0:03-0:08 | Take real: mulher tentando rotação, trava | "E ninguém te avisou isso." | — |
+### R01-MOB-DEM-H106 — "também consegue"
+| 0:00-0:04 | Vanessa (crédito) | "Mulher tímida, sem experiência e sem perna forte também consegue. Eu mostro como." | crédito |
+| 0:04-0:06 | Take real do tapete | — | — |
 
-### R01-MOB-DEM-H56 — "Não é da sua perna" (intrigante · par: R01-MOB-CAR-H65)
-| 0:00-0:03 | Mulher sentada na cama massageando o joelho (take real) | "Você cansa em dois minutos por cima e a culpa não é da sua perna." | — |
-| 0:03-0:08 | Vanessa | "Eu vou te mostrar o que é." | — |
+### R01-MOB-DEM-H107 — "flexível igual bailarina"
+| 0:00-0:04 | Take real: bailarina se alongando → corte para mulher comum no tapete | "Pra ficar por cima sem cansar, ninguém precisa ser flexível igual bailarina." | — |
+| 0:04-0:06 | Vanessa (crédito) | — | crédito |
 
-### R01-MOB-DEM-H59 — "Nunca fez academia? Melhor." (intrigante · par: R01-MOB-IMG-H63)
-| 0:00-0:03 | Vanessa sorrindo | "Nunca fez academia? Melhor. Você não vai precisar." | — |
-| 0:03-0:08 | Take real de mobilidade | "O que importa aqui é outra coisa." | — |
+### R01-MOB-DEM-H108 — "as queixas que eu mais escuto"
+| 0:00-0:04 | Mulher sentada na cama, mão no joelho (take real) | "Joelho doendo e câimbra por cima: são as queixas que eu mais escuto das alunas." | — |
+| 0:04-0:06 | Vanessa (crédito) | — | crédito |
 
-### R01-MOB-DEM-H69 — "Quarenta anos, joelho ruim" (intrigante · par: R01-MOB-CAR-H65)
-| 0:00-0:04 | Mulher 40+ no tapete da sala (take real) | "Quarenta anos, dois filhos, joelho ruim, e mesmo assim sem cansar por cima." | — |
-| 0:04-0:08 | Vanessa | "Não é milagre. É técnica." | — |
+### R01-MOB-DEM-H109 — "duas numa aula gratuita"
+| 0:00-0:04 | Vanessa (crédito) | "Tem sentada feita pra não cansar. Eu mostro duas numa aula gratuita." | crédito |
+| 0:04-0:06 | Take real do tapete | — | — |
 
 ---
 
-## CORPO C5 — REP · pra quem já sabe (≈40 s) — esqueleto AD075
-- **Peça-mãe:** PM5 — REP × SDA-AD075 × talking head (formato validado "arrume-se comigo": Vanessa de vermelho, batom)
-- **Mecanismo:** sequência, ritmo e intenção certos (AD075 literal)
-- **4 invariantes:** ✅ (herdados do AD075)
+## CORPO C5 — REP · pra quem já sabe (≈40 s) · esqueleto AD075
+- **Peça-mãe:** PM5 — REP × SDA-AD075 × "arrume-se comigo" (Vanessa de vermelho, batom — formato validado)
+- **Prova (corrige GA-09 v1):** credencial 0:00-0:03 + "eu ensino isso há mais de quinze anos"
 
 | Tempo | Vídeo | Fala | Texto |
 |---|---|---|---|
-| 0:08-0:14 | Vanessa passando batom | "Deixa eu te contar uma coisinha. Mulher que sabe muito também é esquecida. Porque repertório sem ordem é só mais uma noite boa." | — |
-| 0:14-0:22 | Vanessa | "Não é ser a mais bonita, não é fazer mais. É fazer na sequência certa, no ritmo certo, com a intenção certa." | sequência · ritmo · intenção |
-| 0:22-0:30 | Vanessa vira para a câmera | "É isso que grava você na mente dele. Ele pensa em você no meio do trabalho e te procura no dia seguinte." | — |
-| 0:30-0:40 | Vanessa | "A Sequência da Afrodite eu mostro na prática, numa aula gratuita. Toca em Saiba mais e assiste hoje." | Aula gratuita · Saiba mais |
+| 0:06-0:14 | Vanessa passando batom | "Mulher experiente também é esquecida. Repertório grande, sem ordem, vira mais uma noite boa." | — |
+| 0:14-0:22 | Vanessa | "O que fica gravado nele é a sequência certa, no ritmo certo, com a intenção certa. É isso que grava você na mente dele." | — |
+| 0:22-0:30 | Vanessa | "Eu ensino isso há mais de quinze anos, e chamo de Sequência da Afrodite." | Sequência da Afrodite |
+| 0:30-0:40 | Vanessa vira para a câmera | "Eu mostro na prática numa aula gratuita. Assiste hoje: toca em Saiba mais." | Saiba mais + disclaimer |
 
-### R01-REP-VAD-H72 — "Tudo que as revistas ensinam" (intrigante · par: R01-REP-IMG-H81)
-| 0:00-0:04 | Vanessa com o pincel parado | "Se você já faz tudo que as revistas ensinam, é exatamente por isso que ele não lembra." | — |
-| 0:04-0:08 | Vanessa | "Porque todas fazem igual." | — |
+### R01-REP-VAD-H75 — "o que nenhuma outra faz"
+| 0:00-0:04 | Vanessa com o batom (crédito) | "Pra mulher que já sabe o básico e quer o que nenhuma outra faz." | crédito |
+| 0:04-0:06 | Vanessa | — | — |
 
-### R01-REP-VAD-H73 — "Ele concorda" (intrigante · par: R01-REP-CAR-H98)
-| 0:00-0:04 | Vanessa | "Você é boa de cama. Ele concorda. E amanhã ele nem lembra." | — |
-| 0:04-0:08 | Vanessa | "Boa não é o mesmo que inesquecível." | — |
+### R01-REP-VAD-H76 — "ninguém te ensinou a ordem"
+| 0:00-0:04 | Vanessa (crédito) | "Você conhece as posições. Ninguém te ensinou a ordem." | crédito |
+| 0:04-0:06 | Vanessa | "E é a ordem que ele lembra." | — |
 
-### R01-REP-VAD-H74 — "Não é pra iniciante" (intrigante · par: R01-REP-IMG-H81)
-| 0:00-0:02 | Vanessa, olhar firme | "Isso aqui não é pra iniciante." | não é pra iniciante |
-| 0:02-0:08 | Vanessa | "É pra você que já sabe o básico e quer o que nenhuma outra faz com ele." | — |
+### R01-REP-VAD-H84 — "não esquecer"
+| 0:00-0:04 | Vanessa (crédito) | "Você sabe fazer ele gostar. Agora aprende a fazer ele não esquecer." | crédito |
+| 0:04-0:06 | Vanessa fecha o batom | — | — |
 
-### R01-REP-VAD-H76 — "Ninguém te ensinou a ordem" (intrigante · par: R01-REP-CAR-H98)
-| 0:00-0:04 | Vanessa | "Você conhece as posições. Ninguém te ensinou a ordem." | a ordem |
-| 0:04-0:08 | Vanessa | "E é a ordem que faz ele não esquecer." | — |
+### R01-REP-VAD-H110 — "quase ninguém ensina a ordem"
+| 0:00-0:04 | Vanessa (crédito) | "Quase ninguém ensina a ordem das posições, e é a ordem que ele lembra." | crédito |
+| 0:04-0:06 | Vanessa | — | — |

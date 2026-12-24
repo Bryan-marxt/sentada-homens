@@ -60,3 +60,12 @@
 - AGENTES: todos os 9.
 - STEPS: 01-12; RTE cortado.
 - GATES EM MODO ESPECIAL: GA-05 conservador; GA-01 com ressalva (sem URL da página, material = transcrição).
+
+## Decisão do comandante após o review v1 (24/12)
+- Seguir o modo conservador da skill (CONS-02..CONS-10 como estão; R01 100% safe, intrigantes para a R02).
+- CONS-01 com MEIO-TERMO (os validados da SDA rodam em 2ª pessoa): "você" permitido para desejo, identificação neutra
+  e CTA ("você quer que ele te procure", "você conhece as posições", "assiste hoje"); problema/defeito sempre em 3ª pessoa,
+  na voz da Vanessa ou de personagem ("muita mulher trava por cima", "eu me sentia invisível"); nunca acusar a leitora.
+- Efeito Coolidge sai; entra "habituação", dito pela Vanessa, sem número e sem tela de matéria.
+- Depoimentos só os 2 reais da VSL2, com "relato real de aluna" + print; personagem do podcast com "cena dramatizada".
+- Disclaimer em 100%: "Conteúdo educativo para adultas. Não substitui acompanhamento terapêutico."
