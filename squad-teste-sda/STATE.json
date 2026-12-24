@@ -51,9 +51,9 @@
     "descartados": 0
   },
   "pipeline": {
-    "current_step": "step-07-08-reescrita (ciclo 3)",
+    "current_step": "step-09 escalado (decisão do comandante)",
     "current_agent": "capitao",
-    "status": "BLOCKED_BY_GATE",
+    "status": "WAITING_APPROVAL",
     "fase": "PRODUCAO",
     "checkpoints_approved": [
       "C1",
@@ -90,6 +90,12 @@
         "step": "09 ciclo 2",
         "resultado": "FALHA — lote devolvido",
         "detalhe": "8 APPROVE / 21 FIX / 1 KILL; nota média 7,1 (v1 6,2); anti-IA 33%; GA-09 e GA-10 PASS; nenhuma ≥ 8"
+      },
+      {
+        "gate": "GA-04/05/06/09/10",
+        "step": "09 ciclo 3",
+        "resultado": "ESCALATE ao Capitão",
+        "detalhe": "20 APPROVE / 10 FIX / 0 KILL (66,7% < 80%); nota média 7,5; os 5 gates PASS (anti-IA 13%)"
       }
     ]
   },
