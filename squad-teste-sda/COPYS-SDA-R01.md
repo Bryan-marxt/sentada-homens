@@ -1,7 +1,7 @@
 # Copys da SDA — Rodada 01 (ciclo 4) · para leitura
 
 > Teste do squad "Máquina de ADS Milionários" (Antoni). Cada anúncio = gancho + corpo, como vai ser falado.
-> Ciclo 4: ganchos do ciclo 1 + CTA na estrutura do AD075/AD060 + gancho visual dos validados. No CTA, pequeno: "Conteúdo para adultas".
+> Ciclo 4: ganchos do ciclo 1 + CTA na estrutura do AD075/AD060 + gancho visual dos validados. Prova variada por corpo. No CTA, pequeno: "Conteúdo para adultas".
 > Rascunho para avaliar a skill; entrega real seria remessa no Creative Lab.
 
 ## C1 — CIE · habituação (≈50 s)
@@ -60,7 +60,7 @@
 > A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada."
 > A: "Aí eu vi a aula da Vanessa de Oliveira, a sexóloga que foi no Jô. Ela fala que ele não perdeu o desejo: ele passou a te ver só como a mãe dos filhos dele."
 > B: "E o que muda isso?" A: "Uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite. Ela mostra na prática, com modelos reais, passo a passo, sem enrolação."
-> A: "Olha o que uma aluna dela escreveu: 'ele me olhou de um jeito que eu não via há anos'."
+> A: "E ela fala que já ouviu essa mesma história de mais de trezentas mil mulheres. Não era só comigo." B: "Meu Deus, sou eu também."
 > B: "Produção, coloca o botão da aula aí embaixo." A: "É de graça, gente. Clica em Saiba mais, assiste hoje e aplica de noite. Depois me conta se ele não te olhou diferente. Corre, que essa aula já caiu um monte de vez."
 
 ### R01-MAE-UGC-H23
@@ -71,7 +71,7 @@
 > A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada."
 > A: "Aí eu vi a aula da Vanessa de Oliveira, a sexóloga que foi no Jô. Ela fala que ele não perdeu o desejo: ele passou a te ver só como a mãe dos filhos dele."
 > B: "E o que muda isso?" A: "Uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite. Ela mostra na prática, com modelos reais, passo a passo, sem enrolação."
-> A: "Olha o que uma aluna dela escreveu: 'ele me olhou de um jeito que eu não via há anos'."
+> A: "E ela fala que já ouviu essa mesma história de mais de trezentas mil mulheres. Não era só comigo." B: "Meu Deus, sou eu também."
 > B: "Produção, coloca o botão da aula aí embaixo." A: "É de graça, gente. Clica em Saiba mais, assiste hoje e aplica de noite. Depois me conta se ele não te olhou diferente. Corre, que essa aula já caiu um monte de vez."
 
 ### R01-MAE-UGC-H24
@@ -82,7 +82,7 @@
 > A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada."
 > A: "Aí eu vi a aula da Vanessa de Oliveira, a sexóloga que foi no Jô. Ela fala que ele não perdeu o desejo: ele passou a te ver só como a mãe dos filhos dele."
 > B: "E o que muda isso?" A: "Uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite. Ela mostra na prática, com modelos reais, passo a passo, sem enrolação."
-> A: "Olha o que uma aluna dela escreveu: 'ele me olhou de um jeito que eu não via há anos'."
+> A: "E ela fala que já ouviu essa mesma história de mais de trezentas mil mulheres. Não era só comigo." B: "Meu Deus, sou eu também."
 > B: "Produção, coloca o botão da aula aí embaixo." A: "É de graça, gente. Clica em Saiba mais, assiste hoje e aplica de noite. Depois me conta se ele não te olhou diferente. Corre, que essa aula já caiu um monte de vez."
 
 ### R01-MAE-UGC-H29
@@ -93,7 +93,7 @@
 > A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada."
 > A: "Aí eu vi a aula da Vanessa de Oliveira, a sexóloga que foi no Jô. Ela fala que ele não perdeu o desejo: ele passou a te ver só como a mãe dos filhos dele."
 > B: "E o que muda isso?" A: "Uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite. Ela mostra na prática, com modelos reais, passo a passo, sem enrolação."
-> A: "Olha o que uma aluna dela escreveu: 'ele me olhou de um jeito que eu não via há anos'."
+> A: "E ela fala que já ouviu essa mesma história de mais de trezentas mil mulheres. Não era só comigo." B: "Meu Deus, sou eu também."
 > B: "Produção, coloca o botão da aula aí embaixo." A: "É de graça, gente. Clica em Saiba mais, assiste hoje e aplica de noite. Depois me conta se ele não te olhou diferente. Corre, que essa aula já caiu um monte de vez."
 
 ## C3 — CON · pare de conversar (≈50 s)
@@ -184,7 +184,7 @@
 > "Foi pensada pra mulher que nunca fez nada parecido, até pra quem nunca aguentou um minuto por cima."
 > "Eu mostro essas duas sentadas numa aula gratuita, na prática, com modelos reais, passo a passo. Clica em Saiba mais aqui embaixo, assiste e testa hoje à noite. Depois me conta a cara dele vendo você por cima sem cansar. Corre, que essa aula já foi derrubada várias vezes."
 
-## C5 — REP · pra quem já sabe (≈42 s) · esqueleto AD075, formato "arrume-se comigo"
+## C5 — REP · pra quem já sabe (≈46 s) · esqueleto AD075, formato "arrume-se comigo"
 
 ### R01-REP-VAD-H72
 
@@ -193,6 +193,7 @@
 > "…é exatamente por isso que ele não lembra. Todas fazem igual."
 > "Deixa eu te contar uma coisinha. Mulher que sabe muito também é esquecida, porque repertório sem ordem vira mais uma noite boa."
 > "O que grava você na mente dele é a sequência certa, no ritmo certo. Sou sexóloga há mais de quinze anos e chamo isso de Sequência da Afrodite."
+> "Uma aluna me contou que o ex saiu com outras mulheres depois dela, e confessou que nenhuma chegou perto do que ela fazia."
 > "Eu tenho uma aula gratuita mostrando a sequência na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Amanhã você me conta se ele não passou o dia pensando em você. Corre, que essa aula já foi derrubada várias vezes."
 
 ### R01-REP-VAD-H73
@@ -202,6 +203,7 @@
 > "E amanhã ele nem lembra. Boa é diferente de inesquecível."
 > "Deixa eu te contar uma coisinha. Mulher que sabe muito também é esquecida, porque repertório sem ordem vira mais uma noite boa."
 > "O que grava você na mente dele é a sequência certa, no ritmo certo. Sou sexóloga há mais de quinze anos e chamo isso de Sequência da Afrodite."
+> "Uma aluna me contou que o ex saiu com outras mulheres depois dela, e confessou que nenhuma chegou perto do que ela fazia."
 > "Eu tenho uma aula gratuita mostrando a sequência na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Amanhã você me conta se ele não passou o dia pensando em você. Corre, que essa aula já foi derrubada várias vezes."
 
 ### R01-REP-VAD-H74
@@ -211,6 +213,7 @@
 > "É pra você que já sabe o básico e quer fazer o que nenhuma outra faz com ele."
 > "Deixa eu te contar uma coisinha. Mulher que sabe muito também é esquecida, porque repertório sem ordem vira mais uma noite boa."
 > "O que grava você na mente dele é a sequência certa, no ritmo certo. Sou sexóloga há mais de quinze anos e chamo isso de Sequência da Afrodite."
+> "Uma aluna me contou que o ex saiu com outras mulheres depois dela, e confessou que nenhuma chegou perto do que ela fazia."
 > "Eu tenho uma aula gratuita mostrando a sequência na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Amanhã você me conta se ele não passou o dia pensando em você. Corre, que essa aula já foi derrubada várias vezes."
 
 ### R01-REP-VAD-H76
@@ -220,6 +223,7 @@
 > "Ninguém te ensinou a ordem. E é a ordem que ele lembra."
 > "Deixa eu te contar uma coisinha. Mulher que sabe muito também é esquecida, porque repertório sem ordem vira mais uma noite boa."
 > "O que grava você na mente dele é a sequência certa, no ritmo certo. Sou sexóloga há mais de quinze anos e chamo isso de Sequência da Afrodite."
+> "Uma aluna me contou que o ex saiu com outras mulheres depois dela, e confessou que nenhuma chegou perto do que ela fazia."
 > "Eu tenho uma aula gratuita mostrando a sequência na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Amanhã você me conta se ele não passou o dia pensando em você. Corre, que essa aula já foi derrubada várias vezes."
 
 ---

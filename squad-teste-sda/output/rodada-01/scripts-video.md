@@ -44,7 +44,7 @@
 
 ## CORPO C2 — MAE · podcast de 2 amigas (≈52 s) · "Cena dramatizada" no canto o vídeo inteiro
 - **Peça-mãe:** PM2 — MAE × Arq. 3 × podcast BR (avatar IA Veo 3 sem texto + vozes ElevenLabs) · **Modo:** VVN
-- **Mecanismo nomeado:** 0:22 · **Prova:** print real da aluna (VSL2) mostrado no celular · CTA disfarçado (Arq. 3) +
+- **Mecanismo nomeado:** 0:22 · **Prova:** autoridade da Vanessa (VSL2: "eu ouvi essa história mais de 300000 vezes") · CTA disfarçado (Arq. 3) +
   estrutura AD075 na boca da personagem
 
 | Tempo | Vídeo | Fala | Texto |
@@ -52,7 +52,7 @@
 | 0:06-0:14 | A, rindo sem graça | A: "Eu achava que era cansaço do trabalho dele. Tentei jantar fora, viagem, lingerie nova." B: "E nada?" A: "Nada." | — |
 | 0:14-0:22 | A sério | A: "Aí eu vi a aula da Vanessa de Oliveira, a sexóloga que foi no Jô. Ela fala que ele não perdeu o desejo: ele passou a te ver só como a mãe dos filhos dele." | — |
 | 0:22-0:32 | B curiosa | B: "E o que muda isso?" A: "Uma sequência pra fazer na cama, na ordem certa. Chama Sequência da Afrodite. Ela mostra na prática, com modelos reais, passo a passo, sem enrolação." | — |
-| 0:32-0:40 | A vira o celular para B → print em tela cheia | A: "Olha o que uma aluna dela escreveu: 'ele me olhou de um jeito que eu não via há anos'." | relato real de aluna |
+| 0:32-0:40 | B arregala os olhos | A: "E ela fala que já ouviu essa mesma história de mais de trezentas mil mulheres. Não era só comigo." B: "Meu Deus, sou eu também." | — |
 | 0:40-0:52 | B olha para fora do quadro | B: "Produção, coloca o botão da aula aí embaixo." A: "É de graça, gente. Clica em Saiba mais, assiste hoje e aplica de noite. Depois me conta se ele não te olhou diferente. Corre, que essa aula já caiu um monte de vez." | Saiba mais · conteúdo para adultas |
 
 ### R01-MAE-UGC-H18
@@ -133,14 +133,15 @@
 
 ---
 
-## CORPO C5 — REP · pra quem já sabe (≈42 s) · esqueleto AD075, formato "arrume-se comigo"
-- **Peça-mãe:** PM5 — REP × SDA-AD075 · **Mecanismo:** sequência, ritmo, intenção (AD075) · **Prova:** credencial
+## CORPO C5 — REP · pra quem já sabe (≈46 s) · esqueleto AD075, formato "arrume-se comigo"
+- **Peça-mãe:** PM5 — REP × SDA-AD075 · **Mecanismo:** sequência, ritmo, intenção (AD075) · **Prova:** credencial + print real da 2ª aluna (VSL2: "nenhuma chegou perto do que eu fazia")
 
 | Tempo | Vídeo | Fala | Texto |
 |---|---|---|---|
 | 0:06-0:14 | Vanessa passando batom | "Deixa eu te contar uma coisinha. Mulher que sabe muito também é esquecida, porque repertório sem ordem vira mais uma noite boa." | — |
 | 0:14-0:22 | Vanessa | "O que grava você na mente dele é a sequência certa, no ritmo certo. Sou sexóloga há mais de quinze anos e chamo isso de Sequência da Afrodite." | Sequência da Afrodite |
-| 0:22-0:42 | Vanessa vira para a câmera | "Eu tenho uma aula gratuita mostrando a sequência na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Amanhã você me conta se ele não passou o dia pensando em você. Corre, que essa aula já foi derrubada várias vezes." | Saiba mais · conteúdo para adultas |
+| 0:22-0:28 | Print real (VSL2), selo "relato real de aluna" | "Uma aluna me contou que o ex saiu com outras mulheres depois dela, e confessou que nenhuma chegou perto do que ela fazia." | relato real de aluna |
+| 0:28-0:46 | Vanessa vira para a câmera | "Eu tenho uma aula gratuita mostrando a sequência na prática, com modelos reais, sem teoria. Clica em Saiba mais aqui embaixo, assiste e aplica hoje à noite. Amanhã você me conta se ele não passou o dia pensando em você. Corre, que essa aula já foi derrubada várias vezes." | Saiba mais · conteúdo para adultas |
 
 ### R01-REP-VAD-H72
 | 0:00-0:02 | Gancho visual (banco SDA) | "Se você já faz tudo que as revistas ensinam…" | — |
