@@ -144,3 +144,15 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Copy em outro idioma: idioma do país + português lado a lado; react é real (Igor, 24/12)
+"Quando a copy não é em português, para rodar o produto lá fora, você deve pôr a copy no idioma escolhido e em português
+pra eu ler, uma do lado da outra." / "Os concorrentes usam pessoas reais [reagindo]… a filha de IA não vai ficar tão bom."
+
+- Todo bloco da remessa (H1-H3, BODY, CTA) de produto que não roda em PT leva `copy_local` (idioma do país, vai pro
+  vídeo) e `copy` (PT fiel); no documento, colunas EDIÇÃO | COPY (ES/EN) | TRADUÇÃO PT-BR. Perfil provisório (produto
+  fora do config.json) também leva `idioma_local`; o `enviar_documento.py` da criativos-sda barra o envio sem as duas.
+- Formato de reação (casal/família no sofá, gente vendo a TV ou o celular): a reação é TAKE REAL do TikTok/Instagram,
+  nunca persona de IA; o nosso filme entra em cima (tela dividida). Menor de idade não se minera: reação de criança só
+  com vídeo autorizado que o Igor mandar.
+- Anúncio novo do mesmo produto entra na remessa aberta quando o Igor pedir ("não é R3… é na própria R2").
