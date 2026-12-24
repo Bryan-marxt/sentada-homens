@@ -151,7 +151,9 @@ C, que vc usou um ângulo novo, vc tem que usar esse ângulo do início ao fim, 
 
 - Modelar (concorrente, outro nicho, orgânico) exige a dissecação quadro a quadro do ANÚNCIO de referência (ID da
   Biblioteca, de maior faixa de impressões): estrutura invisível, formato, ritmo, gancho visual e o que aparece na tela.
-  A dissecação da oferta e a legenda do post não servem. Sem ela, pedir à máquina e seguir com o resto do lote.
+  A dissecação da oferta e a legenda do post não servem. A dissecação é a COMPLETA, a mesma dos Validados e do Spy no
+  Creative Lab (Gemini, 17 campos): sem ela, enviar o anúncio ao Spy do produto (`spy:envio:<COD>:<id>`) e seguir com o
+  resto do lote.
   Cartão do Radar aprovado com `anuncio_id` dispara a dissecação sozinho (`lab_radar_disseca_aprovado`); o validador
   da TG Copy barra modelar sem `meta.referencia.anuncio_id` + `meta.referencia.dissecacao`.
 - Explorar com ângulo novo: o ângulo conduz CADA bloco (abertura, dor, mecanismo, prova, oferta, CTA) no movimento que a
