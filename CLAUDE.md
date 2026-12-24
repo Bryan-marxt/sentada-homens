@@ -160,3 +160,11 @@ pra eu ler, uma do lado da outra." / "Os concorrentes usam pessoas reais [reagin
   muito na história… são pessoas comuns que vão contar suas histórias"): nada de fábula, farol, super-herói ou
   roteiro de cinema. No react, o hook já começa na história do casal (eles já estão vendo o filme). Ao revisar por
   comentário, mexer só no que foi comentado.
+
+## Tarefa de edição mandada pelo terminal leva o link da pasta da REMESSA (Igor, 24/12)
+"Aprovei o AD014, o link do drive no card dele tá mandando pro criativo, não a pasta com os ads aprovados."
+
+- Tarefa `produzir_criativo` inserida à mão (sem `lab_edicao_nova`) leva `pedido.pasta_drive` = link COMPLETO da pasta
+  da remessa (`https://drive.google.com/drive/folders/<id da R<n>>`), nunca o id solto nem a pasta do produto
+  (`lab_produtos.pasta_drive`). Sem `http`, o card fica sem `links.pasta` e a aprovação não move nada para `Aprovados`.
+- Depois de inserir, confira que o card em `lab_edicoes` tem `links.pasta` apontando para a remessa.
