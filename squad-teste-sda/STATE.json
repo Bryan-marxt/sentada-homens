@@ -23,7 +23,12 @@
       "Arq7",
       "SDA-AD075"
     ],
-    "nicho": "relacionamento/sexualidade feminina (adulto)"
+    "nicho": "relacionamento/sexualidade feminina (adulto)",
+    "matriz": {
+      "pecas": 30,
+      "budget_brl": 3000,
+      "estrutura": "5 angulos x (4 videos 1 corpo x 4 hooks + 2 estaticos)"
+    }
   },
   "modo_conservador": true,
   "rodada_atual": 1,
@@ -40,18 +45,19 @@
     }
   ],
   "hook_bank": {
-    "total": 0,
+    "total": 98,
     "testados": 0,
     "vencedores": [],
     "descartados": 0
   },
   "pipeline": {
-    "current_step": "step-04-aprovar-estrategia",
+    "current_step": "step-06-aprovar-hooks",
     "current_agent": "capitao",
     "status": "WAITING_APPROVAL",
-    "fase": "FUNDACAO",
+    "fase": "PRODUCAO",
     "checkpoints_approved": [
-      "C1"
+      "C1",
+      "C2"
     ],
     "gates_log": [
       {
@@ -59,6 +65,12 @@
         "step": "02",
         "resultado": "PASS com ressalva GA-01-A",
         "detalhe": "5 campos preenchidos a partir da transcrição completa; URL da página pendente"
+      },
+      {
+        "gate": "GA-02",
+        "step": "05",
+        "resultado": "PASS",
+        "detalhe": "98 hooks, 12 categorias, menor CAT-01/CAT-09 = 5, maior CAT-07 = 17%, awareness 2: 43 / 3: 55, 0 duplicatas"
       }
     ]
   },
