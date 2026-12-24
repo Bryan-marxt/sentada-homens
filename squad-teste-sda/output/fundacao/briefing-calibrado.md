@@ -1,5 +1,5 @@
 # Briefing Calibrado — Sequência da Afrodite (SDA) · teste do squad
-> Gerado em: 24/12/2026 | Checkpoint C1: AGUARDANDO APROVAÇÃO | Rodada: R01
+> Gerado em: 24/12/2026 | Checkpoint C1: APROVADO (comandante, 24/12) | Rodada: R01
 
 ## 1. Missão
 - TIPO: DIVERSIFICAR
@@ -38,10 +38,13 @@
 - MÉTRICAS: não entregues → Dante não marca vencedor.
 
 ## 7. Economia do Teste
-- BUDGET DE TESTE: PENDENTE (comandante)
-- META (CPA/CPL): PENDENTE (ticket não informado; helper = ticket × margem × 0,3)
+- BUDGET DE TESTE: R$ 100 por criativo (regra do comandante); total = nº de conceitos × variações × R$ 100
+- META (CPA): R$ 30
 - CPC ESTIMADO: R$ 1,80 — mediana benchmarks-ads.yaml §cpc_medianas_br (meta/info_educacao)
-- CLIQUES ESPERADOS / TETO DE DECISÕES: calcular quando o budget chegar (cliques ÷ 800)
+- CLIQUES POR CRIATIVO: ~55 (R$ 100 ÷ R$ 1,80) → não chega à régua de 800 cliques por peça
+- RÉGUA DE DECISÃO: ANDROMEDA (leitura-de-metricas.md): CONCEITO novo morre por GASTO — conceito com 3,5-4× CPA
+  (R$ 105-120) sem venda = KILL. R$ 100/criativo ≈ 3,3× CPA: cada criativo é lido como 1 conceito.
+  Peça/variação de conceito vencedor só é julgada por amostra quando escalar.
 
 ## 8. Compliance
 - NICHO SENSÍVEL: SIM (conteúdo adulto/sexual no Meta) | HISTÓRICO DE BLOQUEIO: a confirmar

@@ -8,8 +8,21 @@
       "META"
     ],
     "formatos_disponiveis": [],
-    "formatos_em_teste": [],
-    "arquetipos": [],
+    "formatos_em_teste": [
+      "talking head",
+      "podcast BR",
+      "demonstração",
+      "notícia",
+      "IMG",
+      "CAR"
+    ],
+    "arquetipos": [
+      "Arq1",
+      "Arq2",
+      "Arq3",
+      "Arq7",
+      "SDA-AD075"
+    ],
     "nicho": "relacionamento/sexualidade feminina (adulto)"
   },
   "modo_conservador": true,
@@ -33,16 +46,30 @@
     "descartados": 0
   },
   "pipeline": {
-    "current_step": "step-01-diagnostico-checkpoint",
+    "current_step": "step-04-aprovar-estrategia",
     "current_agent": "capitao",
     "status": "WAITING_APPROVAL",
     "fase": "FUNDACAO",
-    "checkpoints_approved": [],
-    "gates_log": []
+    "checkpoints_approved": [
+      "C1"
+    ],
+    "gates_log": [
+      {
+        "gate": "GA-01",
+        "step": "02",
+        "resultado": "PASS com ressalva GA-01-A",
+        "detalhe": "5 campos preenchidos a partir da transcrição completa; URL da página pendente"
+      }
+    ]
   },
   "session": {
     "started_at": null,
     "last_action_at": null,
     "is_active": false
+  },
+  "regras_teste": {
+    "budget_por_criativo_brl": 100,
+    "cpa_alvo_brl": 30,
+    "regua": "ANDROMEDA conceito por gasto"
   }
 }
