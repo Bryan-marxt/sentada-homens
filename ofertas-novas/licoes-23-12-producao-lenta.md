@@ -97,3 +97,15 @@ causa da copy. Abaixo, cada erro, o custo e a regra que evita repetir. Vários s
   whisper só quando não há alinhamento, um por vez (`flock /tmp/whisper.lock nice -n 15`, 2 threads, modelo small) e
   só no trecho necessário; ffmpeg de conferência com nice e 2 threads. Toda regra nova que adiciona processamento
   precisa medir a carga da máquina depois.
+
+## 14. Modelagem sobre 1 transcrição (24/12)
+- **O que aconteceu:** a esteira modelou a copy do Tráiler a partir da fala de 1 anúncio só por concorrente: os outros 10
+  do top não tinham vídeo baixado. A estrutura dos nossos criativos saiu diferente da dos concorrentes.
+- **Regra:** análise de anúncios só com a dissecação completa dos 10 melhores por impressões (ver CLAUDE.md). R2 do
+  Tráiler (AD011–AD020) refeita assim em 24/12: 20 dissecações (AnimaVida + Crie Seu Video) na aba TNH Spy.
+
+## 15. Render automático e pausas que viram status errado (24/12)
+- **O que aconteceu:** o revisor automático aprovava e o card ia direto para o render sem o Igor ver. Ao pausar os
+  renders, os cards ficaram "pausado: esperando o Igor" e o editor não abria.
+- **Regra:** aprovação do revisor não renderiza (fica em Conferir). Para segurar um render, cancelar a tarefa e voltar o
+  card para Conferir com a etapa certa, nunca deixar tarefa "pausado" ligada ao card.

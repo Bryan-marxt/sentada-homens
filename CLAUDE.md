@@ -164,3 +164,25 @@ Igor, 23/12: "rodando desde ontem de madrugada e não finalizamos nada… anote 
   prévia); sem placeholder na copy de produção.
 - Edição: lições das reprovações, autorrevisão com a lista do revisor e ajuste cirúrgico (só o trecho apontado).
 - Prazo pedido → decidir prioridade no começo (pausar o que não é foco).
+
+## Análise de anúncios = dissecação completa dos 10 melhores; ofertas irmãs viram um produto (Igor, 24/12)
+"Você fez as cópias dos produtos sem fazer a dissecação completa que é feita pelo Gemini… os 10 melhores anúncios
+com base no número de impressão… tem que ter a dissecação completa, igual a gente faz em Spy e validados."
+
+- A etapa Análise de anúncios da esteira só fica pronta com os 10 melhores anúncios da oferta (posicao_impressoes 1–10)
+  dissecados no padrão do Spy (Gemini, references/dissecagem.md, 17 campos) e gravados em `dissecagens`. Transcrição
+  da fala de 1–3 anúncios não conta. Faltou vídeo: a máquina baixa da Biblioteca antes. Mínimo 8 se a oferta não tiver 10.
+- Ofertas da aba Ofertas que vendem o mesmo produto (ex.: AnimaVida e Crie Seu Video) viram UM produto nosso; a análise
+  junta os anúncios das duas e a modelagem comparativa com 3 do nicho usa essas dissecações.
+- Os anúncios dissecados ficam mapeados na aba "<COD> Spy" do Creative Lab (cards ligados à dissecação).
+- Cada anúncio da remessa nomeia o anúncio dissecado que modela e segue a estrutura dele (gancho visual, cenas,
+  formato, duração, CTA), mudando só o que é nosso.
+- Gravado para os agentes (`ofertas_time_eventos` pedido_do_dono: analise, anuncios, criativos, copy, nicho,
+  estrategia, edicao). Pendente: o código da esteira (esteira-material `materialDosAnuncios`) ainda aceita a etapa só
+  com transcrição; travar e disparar as dissecações pela máquina (tarefa mapear_spy) com o Igor.
+
+## Render só com aprovação do Igor; Drive abre a pasta da remessa (Igor, 24/12)
+- A revisão automática dá a nota e devolve para ajuste quando reprova, mas quando aprova o card fica em Conferir
+  ("Revisor automático aprovou (nota X): falta você aprovar"). Render final só quando o Igor aprova
+  (função `copy_diaria_encadear`).
+- "Abrir no Drive" do card abre a PASTA da remessa (chave "Pasta da remessa <COD> R<n>" em lab_edicoes.links), nunca o H1.
