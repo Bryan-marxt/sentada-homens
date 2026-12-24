@@ -173,3 +173,8 @@ pedir à máquina pra gerar, deixar isso explícito." / "Pode ser só 1… o tak
 - Avatar: 1 take por criativo. Take validado explícito demais (ex.: TAKE 091) entra só como referência para a IA.
 - Antes de mostrar copy no chat, rodar o validar_payload.py (sobreposição com o validado, aspas, tamanho, avatar),
   não só a revisão independente.
+- Take do hook ≠ take do corpo quando o formato pede: take de demonstração (ex.: Vanessa na cadeira, TAKE 075) fica nos
+  hooks com as cenas de IA, e o body vai com a expert de frente para a câmera, no mesmo cenário ou num talking head que
+  case (Igor, 24/12).
+- Formato orgânico (story, selfie, carro, UGC nativo): edição mínima, só a expert, legenda e o que é nativo do formato;
+  sem takes de apoio, efeitos ou música, a não ser que a referência tenha (Igor, 24/12).
