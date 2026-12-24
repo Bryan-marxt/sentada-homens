@@ -144,3 +144,18 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Modelar só com a dissecação do anúncio; ângulo novo do início ao fim (Igor, 24/12)
+"Não dá pra modelar sem a dissecagem do anúncio, porque você tem que copiar estrutura, ver formato, ritmo…" / "o anúncio
+C, que vc usou um ângulo novo, vc tem que usar esse ângulo do início ao fim, porque isso dita o ritmo, edição."
+
+- Modelar (concorrente, outro nicho, orgânico) exige a dissecação quadro a quadro do ANÚNCIO de referência (ID da
+  Biblioteca, de maior faixa de impressões): estrutura invisível, formato, ritmo, gancho visual e o que aparece na tela.
+  A dissecação da oferta e a legenda do post não servem. Sem ela, pedir à máquina e seguir com o resto do lote.
+  Cartão do Radar aprovado com `anuncio_id` dispara a dissecação sozinho (`lab_radar_disseca_aprovado`); o validador
+  da TG Copy barra modelar sem `meta.referencia.anuncio_id` + `meta.referencia.dissecacao`.
+- Explorar com ângulo novo: o ângulo conduz CADA bloco (abertura, dor, mecanismo, prova, oferta, CTA) no movimento que a
+  Biblioteca de Ângulos define, com as nossas palavras; hook e fecho no ângulo com o meio no argumento de sempre é
+  reprovado (critério 3 da revisão). Anotar em `meta.angulo_blocos`.
+- Vencedor para escalar = lucro no Creative Lab (ângulo/formato do Detalhamento Anúncios + números da aba Anúncios,
+  ação `resultados_produto`), nunca os rótulos do histórico da skill nem a tabela `creatives`.
