@@ -37,7 +37,7 @@
       "numero": 1,
       "status": "IN_PROGRESS",
       "outputs_dir": "output/rodada-01/",
-      "pecas_entregues": 0,
+      "pecas_entregues": 30,
       "arquetipos_em_teste": [],
       "formatos_em_teste": [],
       "metricas_importadas": false,
@@ -51,13 +51,14 @@
     "descartados": 0
   },
   "pipeline": {
-    "current_step": "step-06-aprovar-hooks",
-    "current_agent": "capitao",
-    "status": "WAITING_APPROVAL",
+    "current_step": "step-09-review-lote",
+    "current_agent": "reviewer",
+    "status": "IN_PROGRESS",
     "fase": "PRODUCAO",
     "checkpoints_approved": [
       "C1",
-      "C2"
+      "C2",
+      "C3"
     ],
     "gates_log": [
       {
@@ -71,6 +72,12 @@
         "step": "05",
         "resultado": "PASS",
         "detalhe": "98 hooks, 12 categorias, menor CAT-01/CAT-09 = 5, maior CAT-07 = 17%, awareness 2: 43 / 3: 55, 0 duplicatas"
+      },
+      {
+        "gate": "GA-03",
+        "step": "07-08",
+        "resultado": "PASS",
+        "detalhe": "30 peças (20 vídeo + 10 estático), 5 ângulos, 4 hooks por corpo, 20 intrigantes com par safe"
       }
     ]
   },
