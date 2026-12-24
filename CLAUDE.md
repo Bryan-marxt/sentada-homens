@@ -161,3 +161,15 @@ C, que vc usou um ângulo novo, vc tem que usar esse ângulo do início ao fim, 
   reprovado (critério 3 da revisão). Anotar em `meta.angulo_blocos`.
 - Vencedor para escalar = lucro no Creative Lab (ângulo/formato do Detalhamento Anúncios + números da aba Anúncios,
   ação `resultados_produto`), nunca os rótulos do histórico da skill nem a tabela `creatives`.
+
+## Demonstração explícita na edição; 1 take por criativo (Igor, 24/12)
+"O avatar escolhido da Vanessa às vezes não tá fazendo esses movimentos… tem que inserir isso como take no criativo ou
+pedir à máquina pra gerar, deixar isso explícito." / "Pode ser só 1… o take 091 do AD075 não dá pra usar daquele jeito,
+é muito black, só se for usar de referência pra IA gerar um outro."
+
+- Fala de demonstração ("você senta assim", "faz assim", "essa sentada…") leva na edição a fonte do movimento: take do
+  banco (código TK, status pronto, nunca "NÃO USAR") ou GERAR COM IA (Nano Banana Pro / Veo 3, sem texto na imagem, no
+  nível do Meta). Nunca fica por conta do take da expert.
+- Avatar: 1 take por criativo. Take validado explícito demais (ex.: TAKE 091) entra só como referência para a IA.
+- Antes de mostrar copy no chat, rodar o validar_payload.py (sobreposição com o validado, aspas, tamanho, avatar),
+  não só a revisão independente.
