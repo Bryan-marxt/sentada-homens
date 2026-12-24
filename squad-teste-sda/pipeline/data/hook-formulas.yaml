@@ -1,0 +1,693 @@
+# hook-formulas.yaml
+# Propósito: Banco de fórmulas de hook (lead/micro-lead) extraídas dos métodos
+# (RMBC), (6 em 7) e .
+# Cada hook é selecionável por estágio de sofisticação (Schwartz 1-5),
+# tipo de oferta e nicho. Use para gerar variações testáveis (>=30 micro-leads).
+# Usado por: Gustavo Gancho (hook-master), Vitor Vídeo (video-scripter), Sofia Estática (static-creator).
+# Quando consumir: no step-05-hook-bank (montagem do hook-bank de 80+ hooks em output/hook-bank.md)
+# e nos steps 07/08 (scripts de vídeo e ads de imagem de cada rodada).
+# NOTA: números de exemplo são ilustrativos — em peça real, todo número passa pelo claims-map (GA-05).
+
+version: "1.1"
+total_formulas: 35
+language: "pt-BR"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# REFERÊNCIA: Estágios de Sofisticação (Eugene Schwartz)
+# ─────────────────────────────────────────────────────────────────────────────
+sophistication_stages:
+ stage_1: "Mercado virgem — promessa direta funciona"
+ stage_2: "Promessa amplificada (mais, melhor, mais rápido)"
+ stage_3: "Mecanismo único entra em cena (Magic Mechanism)"
+ stage_4: "Mecanismo amplificado (versão melhorada)"
+ stage_5: "Identificação + experiência (Big Idea / contrarian)"
+
+# ATENÇÃO — DOIS EIXOS DE SCHWARTZ, NÃO CONFUNDIR [padrao-de-mercado]:
+# - SOFISTICAÇÃO (stage_1..stage_5, acima): quantas promessas/mecanismos o MERCADO
+#   já viu. É o seletor when_to_use das fórmulas HK — vem do recon do mercado.
+# - AWARENESS (1-5, Unaware→Most Aware): quanto o LEAD sabe do problema/solução/
+#   produto. É a coluna Awareness do hook-bank — vem do awareness alvo do
+#   brief-de-criativos.
+# Um mercado stage_5 pode receber hooks para awareness 2: a fórmula se escolhe
+# pela sofisticação, a etiqueta se dá pelo awareness.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# HOOKS
+# ─────────────────────────────────────────────────────────────────────────────
+hooks:
+
+ - id: HK-001
+   hook_type: Magic Mechanism
+   description: "Apresenta um mecanismo único e nomeado que explica o resultado"
+   when_to_use: [stage_3, stage_4]
+   template: "Descobri um {mecanismo nomeado} que faz {resultado} sem {dor comum}."
+   example: "Descobri o 'Método 4-Camadas' que faz copy converter 3x mais — sem precisar escrever uma linha."
+   source: " — RMBC Module 04"
+   fk_score_target: 6.0
+   scroll_stop_estimate: "alta (35-50%)"
+
+ - id: HK-002
+   hook_type: STUYN (Something They Need)
+   description: "Pega algo que o lead precisa fazer e revela o atalho"
+   when_to_use: [stage_2, stage_3]
+   template: "Se você tem {situação}, precisa ver isso antes de {ação que iam tomar}."
+   example: "Se você roda anúncio na Meta, precisa ver isso antes de subir mais uma campanha."
+   source: " — Million Dollar Hooks"
+   fk_score_target: 5.5
+   scroll_stop_estimate: "média-alta (25-40%)"
+
+ - id: HK-003
+   hook_type: Outrage
+   description: "Indignação contra um vilão (sistema, indústria, status quo)"
+   when_to_use: [stage_4, stage_5]
+   template: "{Vilão} não quer que você saiba disso — mas eu vou contar mesmo assim."
+   example: "Os gurus de marketing não querem que você saiba — mas IA já matou o copywriter caro."
+   source: " — Outrage Lead Framework"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "muito alta (40-55%)"
+
+ - id: HK-004
+   hook_type: Direct
+   description: "Promessa direta, sem rodeio — funciona em mercado virgem"
+   when_to_use: [stage_1]
+   template: "{Resultado específico} em {tempo}, mesmo {condição que parece impossível}."
+   example: "VSL pronta em 4 horas, mesmo se você nunca escreveu copy antes."
+   source: " — Big Idea S01"
+   fk_score_target: 4.5
+   scroll_stop_estimate: "média (20-30%)"
+
+ - id: HK-005
+   hook_type: Curiosity Loop
+   description: "Abre um loop que precisa ser fechado assistindo o resto"
+   when_to_use: [stage_2, stage_3, stage_4]
+   template: "Tem uma coisa que mudou em {ano/mês recente} que ninguém tá falando — e que muda tudo pra quem {atividade}."
+   example: "Tem uma coisa que mudou em janeiro que ninguém tá falando — e que muda tudo pra quem vende online."
+   source: " — Curiosity Lead Framework"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-006
+   hook_type: Social Proof Lead
+   description: "Abre com prova social massiva e tangível"
+   when_to_use: [stage_2, stage_3]
+   template: "{Número X} pessoas já {resultado} usando esse {método/atalho/sistema}."
+   example: "1.847 donos de pequeno negócio já triplicaram o faturamento usando esse atalho de IA."
+   source: " — Framework"
+   fk_score_target: 5.5
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-007
+   hook_type: Authority Reveal
+   description: "Conexão a uma autoridade ou instituição reconhecida"
+   when_to_use: [stage_3, stage_4]
+   template: "O que {autoridade reconhecida} faz nos bastidores — e que ninguém ensina."
+   example: "O que copywriter de R$ 50 mil/mês faz nos bastidores com IA — e que ninguém ensina nos cursos."
+   source: " — Authority Lead"
+   fk_score_target: 5.5
+   scroll_stop_estimate: "média-alta (25-40%)"
+
+ - id: HK-008
+   hook_type: Big Idea
+   description: "Uma ideia única, simples e emocional — o coração de toda VSL"
+   when_to_use: [stage_5]
+   template: "E se {premissa contra-intuitiva}? Parece maluquice, mas..."
+   example: "E se a maioria das suas vendas perdidas não fosse culpa do produto, mas da ordem das palavras?"
+   source: " — Big Idea Framework"
+   fk_score_target: 5.5
+   scroll_stop_estimate: "muito alta (35-55%)"
+
+ - id: HK-009
+   hook_type: Symptom Lead
+   description: "Identifica um sintoma específico que o lead vive AGORA"
+   when_to_use: [stage_1, stage_2]
+   template: "Se você sente {sintoma 1}, {sintoma 2} ou {sintoma 3}, o problema não é {causa óbvia}."
+   example: "Se você fica horas escrevendo copy e mesmo assim não converte, o problema não é talento."
+   source: " — Symptom-Lead Framework"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-010
+   hook_type: Contrarian
+   description: "Vai contra o senso comum do nicho"
+   when_to_use: [stage_4, stage_5]
+   template: "Tudo o que te ensinaram sobre {tópico} tá errado. E aqui tá o porquê."
+   example: "Tudo o que te ensinaram sobre VSL tá errado. E aqui tá o porquê."
+   source: " — Contrarian Lead"
+   fk_score_target: 4.5
+   scroll_stop_estimate: "muito alta (40-55%)"
+
+ - id: HK-011
+   hook_type: Story Hook
+   description: "Inicia com uma história específica e pessoal"
+   when_to_use: [stage_3, stage_4, stage_5]
+   template: "Era {data específica} quando {evento concreto}. Foi aí que percebi {insight}."
+   example: "Era 14 de março quando recebi um e-mail que mudou tudo. Foi aí que percebi o que tava errado em todas as minhas VSLs."
+   source: " — Story Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "média-alta (25-40%)"
+
+ - id: HK-012
+   hook_type: Question Lead
+   description: "Abre com pergunta que força auto-reflexão"
+   when_to_use: [stage_2, stage_3]
+   template: "Por que {grupo X} consegue {resultado} enquanto a maioria não passa de {patamar baixo}?"
+   example: "Por que uns vendem R$ 100 mil por mês com IA enquanto a maioria não passa de R$ 5 mil?"
+   source: " — Question Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "média (20-35%)"
+
+ - id: HK-013
+   hook_type: Number Tease
+   description: "Número específico, estranho, com promessa atrelada"
+   when_to_use: [stage_2, stage_3]
+   template: "{Número incomum} {coisas/passos/segundos} entre você e {resultado}."
+   example: "11 minutos entre você e a VSL pronta — não é piada."
+   source: " — Number Lead"
+   fk_score_target: 4.5
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-014
+   hook_type: Insider Reveal
+   description: "Revela informação privilegiada de quem está dentro"
+   when_to_use: [stage_3, stage_4]
+   template: "Eu trabalhei {tempo} dentro de {lugar/empresa} e vi uma coisa que vou contar agora."
+   example: "Eu trabalhei 4 anos dentro de uma agência de R$ 2 milhões/mês e vi uma coisa que vou contar agora."
+   source: " — Insider Hook"
+   fk_score_target: 5.5
+   scroll_stop_estimate: "muito alta (35-50%)"
+
+ - id: HK-015
+   hook_type: Warning Lead
+   description: "Aviso urgente sobre algo iminente"
+   when_to_use: [stage_3, stage_4]
+   template: "Atenção: se você {ação comum}, pare agora e leia isso."
+   example: "Atenção: se você ainda escreve copy do zero em 2026, pare agora e leia isso."
+   source: " — Warning Hook"
+   fk_score_target: 4.5
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-016
+   hook_type: Mistake Lead
+   description: "Identifica um erro específico que a maioria comete"
+   when_to_use: [stage_2, stage_3]
+   template: "{Número} erros que {público} comete em {atividade} — e que custam {custo concreto}."
+   example: "3 erros que copywriter iniciante comete na lead — e que custam 80% das vendas."
+   source: " — Mistake Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "média-alta (25-40%)"
+
+ - id: HK-017
+   hook_type: Result Lead
+   description: "Mostra o resultado primeiro, prova depois"
+   when_to_use: [stage_1, stage_2]
+   template: "Saí de {ponto A baixo} pra {ponto B alto} em {tempo curto} — e o que fiz cabe em {unidade simples}."
+   example: "Saí de R$ 0 pra R$ 47 mil/mês em 90 dias — e o que fiz cabe em uma página."
+   source: " — Result-First Hook"
+   fk_score_target: 5.5
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-018
+   hook_type: News Lead
+   description: "Notícia recente que muda o jogo"
+   when_to_use: [stage_3, stage_4]
+   template: "Saiu agora: {notícia/atualização} muda completamente como {atividade}."
+   example: "Saiu agora: a atualização do GPT-5 muda completamente como copy converte."
+   source: " — News Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-019
+   hook_type: Forbidden Lead
+   description: "Algo que parece proibido ou polêmico"
+   when_to_use: [stage_4, stage_5]
+   template: "O que ninguém quer que você faça em {nicho} — porque destrói o modelo deles."
+   example: "O que nenhum guru quer que você faça com IA — porque destrói o modelo deles."
+   source: " — Forbidden Hook"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "muito alta (35-55%)"
+
+ - id: HK-020
+   hook_type: Discovery Lead
+   description: "Apresenta uma descoberta recente, científica ou técnica"
+   when_to_use: [stage_3, stage_4]
+   template: "{Pesquisador/instituto} descobriu {fato concreto} que muda tudo pra quem {atividade}."
+   example: "Pesquisadores de {instituto — fonte real no claims-map} descobriram {fato} que muda tudo pra quem {atividade}."
+   source: " — Discovery Lead"
+   fk_score_target: 5.5
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-021
+   hook_type: Problem-Agitate Lead
+   description: "Define problema, agita a dor, antes de qualquer promessa"
+   when_to_use: [stage_2, stage_3]
+   template: "{Problema concreto} é a razão de {consequência}. E só piora com o tempo."
+   example: "Copy genérica é a razão de 9 em cada 10 lançamentos não baterem meta. E só piora com o tempo."
+   source: " — PAS Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "média (20-35%)"
+
+ - id: HK-022
+   hook_type: Counterintuitive Lead
+   description: "Afirmação que vai contra a lógica esperada"
+   when_to_use: [stage_4, stage_5]
+   template: "Quanto {menos/mais} {ação esperada}, {melhor/pior} {resultado}."
+   example: "Quanto menos você escreve, mais sua VSL converte. Sério."
+   source: " — Counterintuitive Lead"
+   fk_score_target: 4.5
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-023
+   hook_type: Calendar Lead
+   description: "Marca temporal específica + promessa"
+   when_to_use: [stage_2, stage_3]
+   template: "Até {data específica}, você pode {resultado} — depois disso a janela fecha."
+   example: "Até sexta, você pode rodar sua primeira VSL completa — depois disso o preço sobe."
+   source: " — Calendar Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "média (20-30%)"
+
+ - id: HK-024
+   hook_type: Comparison Lead
+   description: "Compara duas situações ou pessoas"
+   when_to_use: [stage_2, stage_3]
+   template: "Por que {pessoa A} consegue {resultado} e {pessoa B} não, mesmo {condição igual}?"
+   example: "Por que dois copywriters com mesmo briefing entregam VSL completamente diferente — e só uma converte?"
+   source: " — Comparison Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "média-alta (25-40%)"
+
+ - id: HK-025
+   hook_type: Confession Lead
+   description: "Confissão pessoal que cria conexão imediata"
+   when_to_use: [stage_3, stage_4]
+   template: "Vou confessar uma coisa que {período} quase me {consequência grave}."
+   example: "Vou confessar uma coisa que em 2024 quase me fez fechar a empresa."
+   source: " — Confession Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-026
+   hook_type: Demo Lead
+   description: "Mostra demonstração ao vivo, sem promessa"
+   when_to_use: [stage_2, stage_3]
+   template: "Olha o que acontece quando eu {ação curta} em frente a você agora."
+   example: "Olha o que acontece quando eu jogo seu produto no Claude com esse prompt — em tempo real."
+   source: " — Demo Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "muito alta (40-55%)"
+
+ - id: HK-027
+   hook_type: Identity Lead
+   description: "Fala diretamente com a identidade do lead"
+   when_to_use: [stage_4, stage_5]
+   template: "Pra você que é {identidade específica} e tá cansado de {dor identitária}."
+   example: "Pra você que é dono de pequeno negócio e tá cansado de ver agência cobrar caro pra entregar pouco."
+   source: " — Identity Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-028
+   hook_type: Pattern Interrupt
+   description: "Quebra padrão visual/auditivo nos primeiros 3s"
+   when_to_use: [stage_3, stage_4, stage_5]
+   template: "PARE. Antes de continuar rolando o feed, escuta isso por 30 segundos."
+   example: "PARE. Antes de continuar rolando o feed, escuta isso por 30 segundos — vai mudar como você vende."
+   source: " — Pattern Interrupt"
+   fk_score_target: 4.0
+   scroll_stop_estimate: "muito alta (45-60%)"
+
+ - id: HK-029
+   hook_type: FOMO Lead
+   description: "Medo de ficar de fora — janela fechando"
+   when_to_use: [stage_3, stage_4]
+   template: "Enquanto {grupo X} já tá {resultado}, você ainda tá {ação atrasada}."
+   example: "Enquanto seus concorrentes já estão usando IA pra escalar, você ainda tá pagando R$ 3 mil por copy."
+   source: " — FOMO Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-030
+   hook_type: Reverse Promise
+   description: "Promete o oposto do esperado pra criar curiosidade"
+   when_to_use: [stage_4, stage_5]
+   template: "Não vou te ensinar a {ação esperada}. Vou te mostrar o oposto — e por que funciona."
+   example: "Não vou te ensinar a escrever copy melhor. Vou te mostrar como parar de escrever — e vender mais."
+   source: " — Reverse Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-031
+   hook_type: Loss Aversion Lead
+   description: "Foca no que o lead está perdendo agora"
+   when_to_use: [stage_2, stage_3]
+   template: "Você tá perdendo {valor concreto} todo {período} sem perceber. E aqui tá onde."
+   example: "Você tá perdendo R$ 4 mil de faturamento por mês sem perceber. E aqui tá exatamente onde."
+   source: " — Loss Aversion"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-032
+   hook_type: Underdog Lead
+   description: "Posicionamento de quem veio de baixo, sem privilégio"
+   when_to_use: [stage_3, stage_4]
+   template: "{Identidade humilde}, sem {recurso óbvio}, descobriu como {resultado grande}."
+   example: "Pedreiro de Anápolis, sem faculdade nem inglês, descobriu como faturar R$ 30 mil/mês com IA."
+   source: " — Underdog Lead"
+   fk_score_target: 5.5
+   scroll_stop_estimate: "muito alta (40-55%)"
+
+ - id: HK-033
+   hook_type: Gap Lead
+   description: "Mostra o gap entre onde o lead está e onde poderia estar"
+   when_to_use: [stage_2, stage_3]
+   template: "A diferença entre {patamar atual} e {patamar desejado} cabe em {coisa pequena}."
+   example: "A diferença entre R$ 5 mil e R$ 50 mil por mês cabe em 4 linhas de prompt."
+   source: " — Gap Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "alta (30-45%)"
+
+ - id: HK-034
+   hook_type: Multi-Hook Stack
+   description: "Empilha 3 mini-hooks em sequência (5-10s cada)"
+   when_to_use: [stage_3, stage_4, stage_5]
+   template: "{Hook 1 — 5s} ... {Hook 2 — 5s} ... {Hook 3 — 5s} — junta os três e tá explicado por que sua copy não converte."
+   example: "Tá vendendo? Tá. Tá convertendo? Não. Tá perdendo dinheiro? Todo dia. — junta os três e tá explicado."
+   source: " — Multi-Hook (Dario method)"
+   fk_score_target: 4.0
+   scroll_stop_estimate: "muito alta (45-60%)"
+
+ - id: HK-035
+   hook_type: Free Tease Lead
+   description: "Oferece algo de valor de graça antes de qualquer pitch"
+   when_to_use: [stage_2, stage_3, stage_4]
+   template: "Vou te dar {coisa concreta de valor} de graça nos próximos {tempo curto}. Sem pegadinha."
+   example: "Vou te dar 3 prompts de VSL que rodam de graça nos próximos 4 minutos. Sem pegadinha."
+   source: " — Free Value Lead"
+   fk_score_target: 5.0
+   scroll_stop_estimate: "alta (30-45%)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# REGRAS DE TESTE (do Dario / )
+# ─────────────────────────────────────────────────────────────────────────────
+testing_rules:
+ min_hooks_per_creative: 3
+ recommended_volume: "30+ hooks por nicho"
+ hot_streak_volume: "100-130 micro-leads (Dario method)"
+ retention_milestones: "5s -> 30s -> 2min -> 6min -> 12-15min -> 30min"
+ win_threshold: ">1000 conversões pra estatística confiável"
+ hook_window: "primeiros 5-15s são críticos"
+
+# ═════════════════════════════════════════════════════════════════════════════
+# EXPANSÃO MÁQUINA DE ADS MILIONÁRIOS (v1.1)
+# As 35 fórmulas HK-001..HK-035 acima são herança testada — NÃO alterar.
+# (Exceção registrada em auditoria: correções pontuais de exemplo/idioma em
+# HK-008 e HK-020 — a mecânica das fórmulas permanece intacta.)
+# As 5 seções abaixo são específicas de criativos de tráfego (imagem + vídeo).
+# ═════════════════════════════════════════════════════════════════════════════
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 1. HOOKS FRAGMENTADOS — hooks que NÃO fecham loop (o fragmento força o clique)
+# ─────────────────────────────────────────────────────────────────────────────
+hooks_fragmentados:
+  # [fonte: EXTRACT-ZIP-MOD-04-VSL-STRUCTURE.md]
+  definicao: >-
+    Em video ads com múltiplos speakers, hooks são "a primeira metade de um
+    puzzle sem completar" — não são closed-loop nem fascination bullets
+    fechados. Speaker 1 diz algo, Speaker 2 muda de assunto, Speaker 3 volta
+    com outra coisa: cria uma teia de curiosidade que prende o viewer.
+  # [fonte: EXTRACT-ZIP-MOD-04-VSL-STRUCTURE.md] (princípio P7)
+  fundamento_psicologico: >-
+    Hooks podem ser pedaços abertos, perguntas sem resposta, afirmações
+    incompletas. O viewer preenche mentalmente a informação faltante — e é
+    esse preenchimento que cria engagement.
+  regras:
+    - "NÃO fechar o loop no anúncio: o fechamento acontece no destino do clique (VSL/página), nunca no criativo"
+    - "Frases injetáveis em diferentes ads — open-ended, reaproveitáveis entre criativos do mesmo lote"
+    - "Não confundir com fascination bullet: bullet fecha uma promessa; fragmento abre uma lacuna e abandona"
+    - "Ritmo multi-speaker: cada speaker lança um fragmento novo SEM responder o fragmento anterior"
+  # Sequência verbatim (skincare) usada como feedback de refinamento nos
+  # prompts de geração em massa. [fonte: EXTRACT-ZIP-MOD-04-VSL-STRUCTURE.md]
+  exemplo_sequencia_multi_speaker:
+    - speaker: 1
+      fala: "This is how often you should really be washing your face"
+    - speaker: 2
+      fala: "What about sunscreen?"
+    - speaker: 3
+      fala: "Is your pillowcase accelerating your wrinkles?"
+  # Adaptações pt-BR do padrão acima (criadas para o squad — não são do MAPA):
+  exemplos_pt_br:
+    - "É exatamente isso que tá travando as suas vendas — e ninguém te contou."
+    - "E o horário que você posta? Pois é."
+    - "Tem um detalhe no seu criativo que o algoritmo pune. Um só."
+  quando_usar: "Anúncios de vídeo multi-speaker (estilo ADHD Super-Hook) e aberturas de lote; NUNCA em peça que precisa fechar argumento (estático de prova, retargeting de objeção)"
+  usado_por: "Gustavo (gera os fragmentos no hook-bank), Vitor (injeta nos scripts multi-speaker)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 2. NOPE SEQUENCE — pattern interrupt de abertura (nega 3 crenças, depois revela)
+# ─────────────────────────────────────────────────────────────────────────────
+nope_sequence:
+  # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+  definicao: >-
+    Pattern interrupt de abertura usado em TODOS os video ads curtos do case
+    Blood Sugar: nega 3 crenças comuns do avatar em sequência antes de revelar
+    a verdade. Prende atenção nos primeiros 15 segundos.
+  formula: "[Hook statement] / You think [belief 1], right? / Nope. / What about [belief 2]? / Nope. / How about [belief 3]? / Still nope. / Here's what's really [happening/truth]..."
+  numero_de_negacoes: 3
+  janela_de_atencao: "primeiros 15 segundos"
+  estrutura:
+    - passo: 1
+      elemento: "Hook statement"
+      funcao: "Afirmação de abertura que levanta o tema sem explicar"
+    - passo: 2
+      elemento: "Negação da crença 1 — 'You think [belief 1], right? Nope.'"
+      funcao: "Primeiro interrupt: invalida a explicação mais óbvia do avatar"
+    - passo: 3
+      elemento: "Negação da crença 2 — 'What about [belief 2]? Nope.'"
+      funcao: "Segundo interrupt: invalida a segunda hipótese"
+    - passo: 4
+      elemento: "Negação da crença 3 — 'How about [belief 3]? Still nope.'"
+      funcao: "Terceiro interrupt: esgota as explicações que o avatar conhece"
+    - passo: 5
+      elemento: "Revelação — 'Here's what's really [happening/truth]...'"
+      funcao: "Abre a lacuna de curiosidade que só o clique fecha"
+  # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+  posicao_no_criativo: "Bloco HOOK (0:00-0:15) do template de video ad de 3 min para funil de 2 passos"
+  # Variante de 1 negação (myth busting) em VSL 3-7 min para Meta in-feed:
+  # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md]
+  variante_myth_busting: "\"Lemon water detoxes your liver, right? Nope.\" — 1 mito negado dentro de estrutura listicle"
+  # Adaptação pt-BR do padrão (criada para o squad — não é do MAPA):
+  exemplo_pt_br: >-
+    "Sua campanha morreu no primeiro dia. Você acha que foi o orçamento, né?
+    Não. Será que foi o público? Também não. O criativo então? Ainda não.
+    O que realmente matou ela foi..."
+  insumo_necessario: "3 crenças reais do avatar — saem de output/fundacao/avatar-verbatim.md (recon da Rita)"
+  usado_por: "Gustavo (escreve as sequências), Vitor (bloco de abertura dos scripts de vídeo)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 3. CURIOSITY STATEMENTS — afirmações de curiosidade sem promessa explícita
+# ─────────────────────────────────────────────────────────────────────────────
+curiosity_statements:
+  # [fonte: EXTRACT-ZIP-MOD-04-VSL-STRUCTURE.md] (heurística H9)
+  definicao: >-
+    Afirmação que gera curiosidade — NÃO é pergunta e NÃO carrega promessa
+    explícita. Distinção: Hook = pergunta que gera curiosidade; Curiosity
+    Driven Statement = afirmação que gera curiosidade. Ambos são os dois
+    blocos de construção básicos do criativo hook-heavy e devem ser usados
+    abundantemente em video ads.
+  exemplo_hook_pergunta: "Did you know sleeping on your stomach causes wrinkles?"
+  exemplo_statement: "The KEY isn't collagen loss... it's something 99% of skincare experts won't tell you about."
+  # Seeds usados nos prompts de geração em massa de hooks:
+  # [fonte: EXTRACT-ZIP-MOD-04-VSL-STRUCTURE.md]
+  exemplos_seed:
+    - "Did you know that sleeping on your stomach can cause wrinkles?"
+    - "The number one ingredient... It's not what you think"
+  # [fonte: EXTRACT-1000-BUYERS.md] (Erro #4)
+  regra_de_abertura: >-
+    Preferir STATEMENT a pergunta na abertura do criativo: abrir com pergunta
+    soa como vendedor de porta em porta e gera reação "já ouvi isso antes".
+  caracteristicas:
+    - "Afirma sem provar — a prova fica para o destino do clique"
+    - "Zero promessa quantificada (sem número de resultado, sem prazo)"
+    - "Aponta para um culpado/segredo/causa sem nomeá-lo"
+    - "Tipicamente não é pergunta — pode aparecer em qualquer ponto do script"
+  # Adaptações pt-BR do padrão (criadas para o squad — não são do MAPA):
+  exemplos_pt_br:
+    - "O problema não é o seu produto... é uma coisa que 99% dos gestores de tráfego nunca vão te contar."
+    - "Tem um ingrediente no seu criativo sabotando o CTR. E não é o que você imagina."
+    - "A parte mais importante do anúncio não é o vídeo. Nem a copy."
+  usado_por: "Gustavo (hook-bank), Vitor (pontilhar o corpo dos scripts), Sofia (headlines de estáticos sem claim)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 4. ADHD SUPER-HOOK FRAMEWORK — video ad hook-heavy com ritmo fragmentado
+# ─────────────────────────────────────────────────────────────────────────────
+adhd_super_hook:
+  # [fonte: EXTRACT-ZIP-MOD-04-VSL-STRUCTURE.md]
+  definicao: "Framework para ads de Meta hook-heavy em vídeo, com inúmeros hooks ao longo do script e ritmo fragmentado"
+  # [fonte: EXTRACT-MOD-01-03.md] (taxonomia de formatos por duração/awareness)
+  duracao: "3-7 minutos (formato 'ADHD Hook Video Ads' — hooks agressivos)"
+  # [fonte: EXTRACT-ZIP-MOD-04-VSL-STRUCTURE.md]
+  principios:
+    - ordem: 1
+      principio: "INÚMEROS hooks ao longo de todo o script — vários já no início"
+    - ordem: 2
+      principio: "Primeiros 30 segundos 'pulam' entre speakers e temas"
+    - ordem: 3
+      principio: "Usar curiosity driven statements (afirmações, não necessariamente perguntas — ver curiosity_statements)"
+    - ordem: 4
+      principio: "Hooks FRAGMENTADOS — não precisam ser closed-loop; primeira metade de um puzzle (ver hooks_fragmentados)"
+  estrutura:
+    - parte: "PART I — Opening Hooks and Attention Grabbers"
+      ordem: 1
+      conteudo: "Múltiplos speakers rápidos (AI narrator, UGC, doctor, celebrity), cada um dizendo algo curioso/provocativo; pattern interrupts visuais constantes"
+    - parte: "PART II — Root of Ad"
+      ordem: 2
+      conteudo: "Corpo mais educacional, mas ainda fragmentado e pontilhado de hooks"
+  modularidade: "Múltiplos PART I podem alimentar o mesmo PART II — 1 corpo fixo + N aberturas = N anúncios testáveis"
+  regra_critica: "NÃO falar do produto no ad (a menos que pedido) — tease de breakthrough/solução/ritual e CTA 'you need to watch this' / 'check out this video'; o objetivo é 'selling the click'"
+  speakers_padrao: ["UGC person", "doctor/especialista", "AI voiceover", "celebrity endorser"]
+  # Exemplo canônico do framework: [fonte: EXTRACT-ZIP-MOD-04-VSL-STRUCTURE.md]
+  exemplo_canonico:
+    nome: "VShred Ad Breakdown (3 versões)"
+    part_1_aberturas:
+      - "AI Narrator Voice com visual curioso"
+      - "'Out of shape guy' com declaração provocativa"
+      - "Doctor spokesperson com pattern interrupt"
+      - "Female celebrity endorser"
+      - "Doctor para no meio da esteira e fala direto pra câmera"
+      - "'Vou te ensinar em 60 segundos' com countdown timer visual"
+    part_2_corpo:
+      - "Doctor alterna entre settings (podcast, cozinha, academia)"
+      - "Mostra 'metabolism killers' segurando potes sem mostrar labels (curiosidade)"
+      - "Alternância constante entre doctor e fit influencer"
+      - "Props visuais: cera amarela = gordura visceral; isqueiro vs maçarico = metabolismo"
+      - "Pattern interrupts: pular na piscina, comer repolho cru"
+    tecnicas_visuais:
+      - "Split-screen constante"
+      - "Triple-panel layouts"
+      - "B-roll em micro-segmentos"
+      - "Props físicos"
+      - "Countdown timers"
+      - "Gráficos de DNA/moléculas"
+      - "Before/after em smartphone"
+  usado_por: "Vitor (estrutura dos scripts 3-7 min), Gustavo (volume de hooks por script), Vera (checa densidade de hooks no review)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 5. CATEGORIAS PSICOLÓGICAS DE HOOK — consolidação dos Hook Banks
+#    Airbnb Arbitrage (90+ hooks, 12 categorias) + Blood Sugar (80+ hooks,
+#    13 categorias) + Financial Newsletter (7 hooks com estilo nomeado).
+#    O hook-bank de cada rodada (step-05, output/hook-bank.md) distribui
+#    80+ hooks nestas 12 categorias ANTES de qualquer peça ser escrita.
+# ─────────────────────────────────────────────────────────────────────────────
+categorias_psicologicas:
+  # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+  total_categorias: 12
+  regra_de_uso: "Criar o hook bank por categoria ANTES de escrever qualquer peça; mínimo 5 hooks por categoria; nenhuma categoria pode concentrar mais de 20% do bank"
+  # Os campos exemplo_pt_br abaixo são adaptações sintéticas criadas para o squad —
+  # mesma mecânica psicológica das originais em inglês [padrao-de-mercado].
+  # Gerar volume a partir do exemplo pt-BR, nunca traduzindo o inglês ao pé da letra.
+  categorias:
+
+    - id: CAT-01
+      nome: "Frustração Financeira / Realidade Econômica"
+      definicao: "Valida a raiva do avatar expondo a matemática injusta da vida financeira dele — sem prometer nada ainda"
+      origem: "Airbnb Arbitrage — Financial Frustration & Economic Reality (10 hooks)"
+      exemplos:
+        - "Stop believing you need $100,000 to start investing in real estate."
+      exemplo_pt_br: "Para de acreditar que precisa de R$ 100 mil pra começar a investir em imóvel. (adaptação criada para o squad)"
+
+    - id: CAT-02
+      nome: "Fuga do Sistema / Liberdade"
+      definicao: "Nomeia o momento em que o avatar percebeu que é prisioneiro da própria rotina/emprego"
+      origem: "Airbnb Arbitrage — System Escape & Freedom (10 hooks)"
+      exemplos:
+        - "I realized something was wrong when I had to ask permission to take my own birthday off."
+      exemplo_pt_br: "Eu percebi que tinha algo muito errado quando precisei pedir autorização pra folgar no meu próprio aniversário. (adaptação criada para o squad)"
+
+    - id: CAT-03
+      nome: "Quebra de Barreira de Entrada"
+      definicao: "Remove a objeção de acesso ('preciso de capital/diploma/tempo') com um paradoxo possível"
+      origem: "Airbnb Arbitrage — Real Estate Investment Barrier (10 hooks)"
+      exemplos:
+        - "What if you could own rental properties without actually owning them?"
+      exemplo_pt_br: "E se você pudesse viver de aluguel sem ter um único imóvel no seu nome? (adaptação criada para o squad)"
+
+    - id: CAT-04
+      nome: "Fracasso de Soluções Anteriores"
+      definicao: "Intercepta o avatar ANTES da próxima tentativa fadada ao fracasso, expondo a realidade nua das alternativas"
+      origem: "Airbnb Arbitrage — Side Hustle Failure (10 hooks) + Passive Income Reality (9 hooks)"
+      exemplos:
+        - "Before you try another side hustle that pays $15 an hour, watch this."
+        - "Most passive income requires 80-hour weeks for the first two years."
+      exemplo_pt_br: "Antes de tentar mais uma renda extra que paga R$ 20 a hora, assiste isso. (adaptação criada para o squad)"
+
+    - id: CAT-05
+      nome: "Vilão / Traição Institucional"
+      definicao: "Revela que uma instituição em quem o avatar confia lucra com o problema dele"
+      origem: "Airbnb Arbitrage — Housing Crisis & Rent Burden (9 hooks) + Blood Sugar — Medication Myths & Big Pharma (7 hooks)"
+      exemplos:
+        - "Your landlord is using YOUR rent money to buy more properties."
+        - "Your metformin is stealing this crucial vitamin from your body."
+      exemplo_pt_br: "O seu aluguel tá pagando o terceiro apartamento do seu senhorio. (adaptação criada para o squad)"
+
+    - id: CAT-06
+      nome: "Gatilho Oculto / Causa Escondida"
+      definicao: "Aponta que algo banal do cotidiano do avatar é a verdadeira causa do problema — sem dizer qual é o mecanismo"
+      origem: "Blood Sugar — Hidden Blood Sugar Triggers (10 hooks) + Curiosity-Driven Questions (5 hooks)"
+      exemplos:
+        - "Stop drinking coffee until you see what it's really doing to your blood sugar..."
+        - "What if your blood sugar problems aren't really about food?"
+      exemplo_pt_br: "Para de tomar café até ver o que ele tá fazendo com a sua glicose... (adaptação criada para o squad)"
+
+    - id: CAT-07
+      nome: "Revelação Contraintuitiva"
+      definicao: "Inverte uma crença 'saudável/correta' do avatar — o que ele acha bom é o que piora"
+      origem: "Blood Sugar — Food & Diet Revelations (6 hooks) + Testing Misconceptions (6 hooks) + Airbnb — Market Saturation (7 hooks)"
+      exemplos:
+        - "The healthy breakfast food that spikes blood sugar worse than candy."
+        - "Everyone says rental arbitrage is saturated--but they're looking in all the wrong places."
+      exemplo_pt_br: "O café da manhã 'saudável' que dispara a sua glicose mais que doce. (adaptação criada para o squad)"
+
+    - id: CAT-08
+      nome: "Confiança & Autenticidade"
+      definicao: "Diferencia-se dos gurus mostrando prova crua e postura ética — anti-hype como gancho"
+      origem: "Airbnb Arbitrage — Trust & Authenticity (9 hooks) + Legal & Ethical Concerns (7 hooks)"
+      exemplos:
+        - "I'm going to show you my actual rental agreements--not stock photos of fake success."
+        - "Here's the rental arbitrage approach that landlords actually appreciate."
+      exemplo_pt_br: "Vou te mostrar meus contratos de verdade — não print de banco editado. (adaptação criada para o squad)"
+
+    - id: CAT-09
+      nome: "Urgência / Ação Imediata"
+      definicao: "Ordena parar uma ação em curso AGORA — o custo de continuar é maior que o de assistir"
+      origem: "Blood Sugar — Urgent/Immediate Action (5 hooks) + Airbnb — Urgency & Timing (6 hooks) + Financial Newsletter (estilo fear of loss)"
+      exemplos:
+        - "Stop taking your blood sugar medication until you watch this."
+        - "Don't buy any Big Pharma stocks until you see this."
+      exemplo_pt_br: "Não sobe mais nenhuma campanha até ver isso. (adaptação criada para o squad)"
+
+    - id: CAT-10
+      nome: "Prova Social / Celebridade / Comunidade"
+      definicao: "Empresta credibilidade de números de grupo ou de uma figura pública que já agiu"
+      origem: "Airbnb Arbitrage — Social Proof & Community (5 hooks) + Financial Newsletter (estilo celebrity proof)"
+      exemplos:
+        - "Here's what happened when 500 people tried this..."
+        - "Peter Thiel just invested $2 billion into something that has Big Pharma executives losing sleep at night."
+      exemplo_pt_br: "Olha o que aconteceu quando 500 pessoas testaram isso por 30 dias... (adaptação criada para o squad)"
+
+    - id: CAT-11
+      nome: "Conhecimento Secreto / Insider"
+      definicao: "Informação privilegiada de quem está dentro — o segredo tem dono, local e motivo para ser escondido"
+      origem: "Financial Newsletter (estilos secret knowledge, insider exposé, newscaster)"
+      exemplos:
+        - "Three tiny companies hold the master patents to the medical revolution."
+        - "Former Big Pharma insider reveals the investment secret they don't want you to know."
+      exemplo_pt_br: "Trabalhei 6 anos dentro de uma corretora — e o que os gerentes fazem com o próprio dinheiro ninguém te conta. (adaptação criada para o squad)"
+
+    - id: CAT-12
+      nome: "Transformação & Visão de Futuro"
+      definicao: "Projeta o avatar no cenário pós-solução com prazo ou marco concreto — aspiração com âncora"
+      origem: "Airbnb Arbitrage — Transformation & Vision (7 hooks) + Financial Newsletter (estilos paradigm shift, scale/FOMO)"
+      exemplos:
+        - "What if you could replace your entire salary with rental income in 12 months?"
+        - "For the first time in history, the word cure is becoming a real, investable business model."
+      exemplo_pt_br: "E se em 12 meses o aluguel pagasse o seu salário inteiro? (adaptação criada para o squad)"

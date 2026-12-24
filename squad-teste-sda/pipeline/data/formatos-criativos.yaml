@@ -1,0 +1,597 @@
+meta:
+  titulo: "Taxonomia de Formatos Criativos de Vídeo"
+  versao: "1.0.0"
+  descricao: >-
+    Catálogo dos formatos de produção de vídeo (o "shell" visual/de edição
+    onde a copy é entregue) extraídos de dois materiais-fonte: o Swipe de
+    Estruturas Invisíveis (31 anúncios de DR de alto volume, mercados de
+    intestino, emagrecimento, próstata, relacionamento, rejuvenescimento,
+    diabetes e zumbido) e um moodboard interno de Reaction Ads.
+    O FORMATO é ortogonal ao ÂNGULO e à ESTRUTURA de copy: um mesmo ângulo
+    pode ser rodado em Podcast, Tela Branca ou Reaction. Formatos são
+    combináveis (ex: "Receitinha / Tela Branca", "Hack do corpo /
+    Cinematográfico").
+  fontes:
+    - swipe-estruturas-invisiveis.txt
+    - moodboard-reaction-ads.txt
+  nota_de_uso: >-
+    O campo "formato" no swipe descreve APENAS o invólucro de produção, não
+    o roteiro. Muitos anúncios listam formatos combinados (separados por "/").
+    Isso é intencional — na prática, formatos se empilham.
+
+formatos:
+
+  - id: podcast
+    nome: "Podcast"
+    descricao: >-
+      Simulação de trecho de podcast/entrevista: uma ou duas pessoas
+      conversando de forma casual, como se o espectador tivesse "caído no
+      meio" de uma conversa real. Alto poder de retenção por parecer conteúdo
+      orgânico, não anúncio. É o formato mais recorrente no swipe.
+    quando_usar:
+      nicho: "Intestino, rejuvenescimento, emagrecimento, relacionamento — mercados amplos e saturados de ad, onde o disfarce de 'conteúdo' fura a cegueira de anúncio."
+      awareness: "Problem-aware a Solution-aware. Bom para invalidar soluções antigas e introduzir mecanismo (MUP/MSOL) num tom de descoberta compartilhada."
+    convencoes_de_producao:
+      - "Enquadramento tipo estúdio de podcast ou setup caseiro de conversa (microfone à vista, dois participantes ou host + convidado)."
+      - "Fala coloquial com interjeições de reação ('Estranho, certo?', 'Espere, eu não sabia disso', 'Ok, isso faz sentido') que simulam o interlocutor descobrindo junto."
+      - "Ritmo de diálogo com pergunta-resposta; a curiosidade avança por réplicas."
+      - "Duração pode ser longa para o formato (ex: 6 min no Anúncio 8)."
+    exemplos_swipe:
+      - "Anúncio 1 — Intestino, 15M views (método do cocô de 7 segundos, porta-voz com credencial médica); usa diálogo de reação linha a linha."
+      - "Anúncio 8 — Rejuvenescimento, 2.1M views, 6 min (Puxar e Congelar, porta-voz com credencial médica)."
+      - "Anúncio 20 — Rejuvenescimento, combinado 'Depoimento / Podcast'."
+      - "Anúncio 22 — Rejuvenescimento ARF validado (bigode chinês / colher)."
+      - "Anúncio 30 — Emagrecimento AD 10."
+
+  - id: cinematografico
+    nome: "Cinematográfico"
+    descricao: >-
+      Produção com cara de mini-filme/documentário: b-roll, trilha, imagens
+      ilustrativas, narração em off. Constrói autoridade e emoção via qualidade
+      de imagem e storytelling visual em vez de fala direta à câmera.
+    quando_usar:
+      nicho: "Próstata, rejuvenescimento, zumbido, intestino — nichos de saúde onde autoridade e credibilidade científica pesam, e há orçamento para b-roll/prova social visual."
+      awareness: "Unaware a Problem-aware. Bom para abrir com história emocional forte (mãe hospitalizada) ou prova social numérica (12.700 franceses)."
+    convencoes_de_producao:
+      - "Narração em off sobre imagens de apoio (b-roll), não talking head."
+      - "Abertura frequentemente com história emocional ou dado de prova social de impacto."
+      - "Trilha sonora e edição ilustrativa reforçando a narrativa científica."
+      - "Frequentemente combinado com 'Normal', 'Hack do corpo' ou 'De frente'."
+    exemplos_swipe:
+      - "Anúncio 2 — Intestino, 16M views ('Normal e Cinematográfico'; abre com a mãe levada às pressas ao hospital)."
+      - "Anúncio 4 — Próstata, 5M views (técnica de 30s, pesquisador francês, 12.700 franceses)."
+      - "Anúncio 23 — Rejuvenescimento, 2.2M views."
+      - "Anúncios 24 e 25 — Zumbido, 11M e 13M views (combinado com Hack do corpo / Winki-row)."
+      - "Anúncios 27 e 28 — Rejuvenescimento ('Cinematográfico / De frente / Hack do Corpo')."
+
+  - id: estranho
+    nome: "Estranho"
+    descricao: >-
+      Formato de padrão-interrompido pela esquisitice: abertura que viola
+      expectativa e gera curiosidade imediata ('Não tome vinagre de maçã antes
+      de ver isto'). O 'estranho' é a alavanca de retenção nos primeiros
+      segundos.
+    quando_usar:
+      nicho: "Emagrecimento e saúde de consumo (suplementos, ingredientes) onde há uma crença popular a ser subvertida."
+      awareness: "Solution-aware — o lead já conhece a solução comum (vinagre) e o ad a invalida para vender a 2.0 (azeite)."
+    convencoes_de_producao:
+      - "Hook de abertura que quebra expectativa/curiosidade ('violar expectativas')."
+      - "Invalida a solução conhecida do lead e apresenta uma solução superior (1.0 -> 2.0)."
+      - "Tom de revelação contraintuitiva."
+    exemplos_swipe:
+      - "Anúncio 3 — Emagrecimento, 5M views ('Não tome vinagre de maçã antes de ver isto'; vira para azeite de oliva / polifenóis)."
+
+  - id: de-frente-pra-camera
+    nome: "De frente pra câmera"
+    descricao: >-
+      Talking head: uma pessoa fala diretamente para a câmera, olho no olho,
+      geralmente o próprio expert/porta-voz. Cria intimidade e autoridade
+      pessoal. É o formato dominante do nicho de relacionamento (wing girl
+      falando com o homem).
+    quando_usar:
+      nicho: "Relacionamento (feminino falando ao público masculino), rejuvenescimento (expert/porta-voz), melasma. Nichos onde a conexão pessoal e a 'confissão' importam."
+      awareness: "Most-aware a Product-aware. Bom para oferta direta com prova pessoal ('funciona como mágica') e CTA de método nomeado (Fórmula F)."
+    convencoes_de_producao:
+      - "Enquadramento talking head, olhar na lente."
+      - "Fala em primeira pessoa, tom de conselho/confissão direta ao espectador ('Aqui está o grande segredo sobre as mulheres')."
+      - "Frequentemente combinado com IA (avatar/voz), Receitinha ou Cinematográfico."
+    exemplos_swipe:
+      - "Anúncio 5 — Relacionamento, 1.7M views (Fórmula F, wing girl)."
+      - "Anúncio 6 — Relacionamento, 6.8M views (Fórmula F, 'pare de ser tão legal')."
+      - "Anúncios 13, 15, 16 — Relacionamento (3.1M / 3M / 1.2M)."
+      - "Anúncio 21 — Rejuvenescimento/Melasma ('Normal - Melasma')."
+
+  - id: wiki-how
+    nome: "Wiki-how"
+    descricao: >-
+      Formato tutorial/'como fazer' com estética de passo a passo instrucional
+      (tipo artigo wikiHow em vídeo): narração explicando um procedimento com
+      ilustração literal de cada etapa. Vende como se fosse conteúdo utilitário.
+    quando_usar:
+      nicho: "Rejuvenescimento e diabetes — quando a promessa é um 'ritual/método caseiro' que o lead pode imaginar executando."
+      awareness: "Problem-aware a Solution-aware. Bom para 'ingrediente incomum num copo de água morna' e afins."
+    convencoes_de_producao:
+      - "Estrutura de tutorial: passos numerados/sequenciais ilustrados."
+      - "Tom instrucional e utilitário; a edição imita conteúdo de 'dica caseira'."
+      - "Frequentemente combinado com Tela Branca (fundo neutro para os passos)."
+      - "Referência de edição: vídeo tutorial de estética 'passo a passo' com narração instrucional (padrão wikiHow em vídeo)."
+    exemplos_swipe:
+      - "Anúncio 7 — Rejuvenescimento, 700K views (ingrediente incomum em copo de água morna; descoberta 2021, cientistas europeus)."
+      - "Anúncio 18 — Diabetes, 3.3M views ('Wiki-how / Tela branca')."
+
+  - id: receitinha
+    nome: "Receitinha"
+    descricao: >-
+      Formato que apresenta a solução como uma 'receita'/ritual caseiro simples
+      e replicável — foco na simplicidade e no 'faça você mesmo'. Difere da
+      Wiki-how por ser menos passo-a-passo formal e mais 'truque de cozinha/rotina'.
+    quando_usar:
+      nicho: "Rejuvenescimento, diabetes — quando a mecânica da solução é um ritual rápido (60 segundos) que soa como receita natural."
+      awareness: "Solution-aware. Bom para 'Botox natural', 'ritual matinal de X segundos'."
+    convencoes_de_producao:
+      - "Apresenta a solução como ritual/receita simples e rápida (ênfase em '60 segundos', 'só uma mudança na rotina matinal')."
+      - "Origem 'natural/ancestral' frequentemente invocada (Japão antigo)."
+      - "Frequentemente combinado com 'De frente' ou 'Tela Branca'."
+    exemplos_swipe:
+      - "Anúncio 9 — Rejuvenescimento, 1.5M views ('Receitinha / De frente'; 'Botox Natural' de 60s, porta-voz feminina, proteína canibal)."
+      - "Anúncio 17 — Diabetes, 2.5M views ('Receitinha / Tela Branca')."
+
+  - id: ia
+    nome: "IA"
+    descricao: >-
+      Anúncio produzido com IA generativa — avatar/voz sintética, imagem ou
+      narração geradas por IA. Reduz custo de produção e permite volume de
+      variações. No swipe aparece sempre combinado (com De frente ou Receita
+      estranha).
+    quando_usar:
+      nicho: "Relacionamento, rejuvenescimento, emagrecimento — qualquer nicho onde se quer escalar variações a baixo custo sem gravar humano real."
+      awareness: "Transversal — o formato IA é sobre PRODUÇÃO, herda o awareness do formato-base com que é combinado."
+    convencoes_de_producao:
+      - "Avatar/voz gerados por IA no lugar de talking head humano real."
+      - "Permite alta escala de variação (testar muitos ganchos com o mesmo 'ator')."
+      - "Sempre combinado com um formato-base (De frente, Receita estranha)."
+    exemplos_swipe:
+      - "Anúncio 10 — Rejuvenescimento, 925K views ('IA / De frente pra câmera'; abre 'Eu tava fodida igual você...', persona de 68 anos)."
+      - "Anúncio 14 — Relacionamento, 3.1M views ('IA / De frente pra câmera')."
+      - "Anúncio 31 — Rejuvenescimento, 732K views ('Receita estranha com IA')."
+
+  - id: receita-estranha
+    nome: "Receita estranha"
+    descricao: >-
+      Variante da Receitinha em que o próprio ingrediente/combinação é o gancho
+      de esquisitice: a receita é deliberadamente inusitada ('receita estranha')
+      para gerar curiosidade e retenção. Cruza o apelo utilitário da receita com
+      a alavanca de padrão-interrompido do 'Estranho'.
+    quando_usar:
+      nicho: "Rejuvenescimento, diabetes — quando a solução caseira pode ser embalada como combinação surpreendente/contraintuitiva."
+      awareness: "Solution-aware. O lead conhece soluções comuns; a 'estranheza' da receita reposiciona para a 2.0."
+    convencoes_de_producao:
+      - "Receita/ritual apresentado com forte carga de curiosidade pelo ingrediente inesperado."
+      - "Hook de quebra de padrão + promessa de resultado rápido."
+      - "Frequentemente combinado com Tela Branca, Normal ou IA."
+    exemplos_swipe:
+      - "Anúncio 19 — Diabetes, 1.8M views ('Receita estranha / Tela branca')."
+      - "Anúncio 26 — Rejuvenescimento, 2.4M views ('Formato Receita estranha / Normal')."
+      - "Anúncio 31 — Rejuvenescimento, 732K views ('Receita estranha com IA')."
+
+  - id: tela-branca
+    nome: "Tela branca"
+    descricao: >-
+      Fundo branco/neutro minimalista sobre o qual entram texto, ilustrações
+      simples ou passos. Estética limpa e barata que foca a atenção no conteúdo
+      (número, passo, ingrediente) sem distração de cenário. É sempre modificador
+      de outro formato.
+    quando_usar:
+      nicho: "Diabetes, rejuvenescimento — quando a mensagem é instrucional/numérica e a clareza visual manda mais que a produção."
+      awareness: "Transversal — modificador de Receitinha, Wiki-how ou Receita estranha."
+    convencoes_de_producao:
+      - "Fundo branco/neutro; foco em texto e ilustração simples animada."
+      - "Baixo custo de produção; escala de variação alta."
+      - "Nunca aparece sozinho no swipe — sempre modifica Receitinha, Wiki-how ou Receita estranha."
+    exemplos_swipe:
+      - "Anúncio 17 — Diabetes, 2.5M views ('Receitinha / Tela Branca')."
+      - "Anúncio 18 — Diabetes, 3.3M views ('Wiki-how / Tela branca')."
+      - "Anúncio 19 — Diabetes, 1.8M views ('Receita estranha / Tela branca')."
+
+  - id: hack-do-corpo
+    nome: "Hack do corpo"
+    descricao: >-
+      Formato centrado num 'truque corporal'/gesto físico simples que ativa um
+      mecanismo (apertar, puxar, pressionar um ponto). A demonstração do gesto é
+      a peça visual central. Ancora a promessa num movimento que o lead pode
+      replicar imediatamente.
+    quando_usar:
+      nicho: "Zumbido, rejuvenescimento, próstata — nichos onde há um 'ponto de conexão' ou gesto físico que pode ser demonstrado."
+      awareness: "Problem-aware a Solution-aware. Bom para mecanismos de solução que são físicos/manuais."
+    convencoes_de_producao:
+      - "Demonstração visual do gesto/hack corporal como elemento central."
+      - "Promessa de execução imediata ('faça agora, na frente do espelho')."
+      - "Frequentemente combinado com Cinematográfico ou De frente."
+    exemplos_swipe:
+      - "Anúncio 24 — Zumbido, 11M views ('Hack do corpo / Cinematográfico')."
+      - "Anúncios 27 e 28 — Rejuvenescimento ('Cinematográfico / De frente / Hack do Corpo')."
+
+  - id: depoimento-doutora
+    nome: "Depoimento / Doutora"
+    descricao: >-
+      Formato de testemunho/autoridade: uma 'doutora' ou pessoa real dá
+      depoimento em primeira pessoa validando o método. Combina prova social
+      (depoimento) com autoridade médica (doutora). No swipe aparece combinado
+      com Podcast.
+    quando_usar:
+      nicho: "Rejuvenescimento e saúde — quando a credibilidade médica e o testemunho pessoal são o eixo de conversão."
+      awareness: "Solution-aware a Product-aware. Bom para reforçar acreditabilidade antes do CTA."
+    convencoes_de_producao:
+      - "Fala em primeira pessoa de depoente com credencial (doutora/especialista)."
+      - "Mistura testemunho pessoal com autoridade técnica."
+      - "Combinado com Podcast (conversa/entrevista) no swipe."
+    exemplos_swipe:
+      - "Anúncio 20 — Rejuvenescimento AD 32 ('Depoimento / Podcast', rotulado 'Doutora/Podcast')."
+
+  - id: cortes-de-podcast
+    nome: "Cortes de podcast"
+    descricao: >-
+      Clipe curto extraído (real ou simulado) de um podcast maior — o 'corte'
+      viral. Herda a autenticidade do Podcast mas em formato de clipe rápido,
+      com legenda dinâmica e destaque de palavra-chave, otimizado para scroll.
+    quando_usar:
+      nicho: "Relacionamento (e transversal) — quando se quer o disfarce de conteúdo orgânico num clipe de alta velocidade para Reels/TikTok."
+      awareness: "Problem-aware a Solution-aware. Bom para atomizar um conteúdo longo em muitos ganchos."
+    convencoes_de_producao:
+      - "Clipe curto com legenda burnada dinâmica e destaque de termo-chave (estilo corte de podcast BR de negócios)."
+      - "Corte seco, ritmo rápido, sem introdução — começa no meio da fala."
+      - "Combinado com Podcast no swipe."
+    exemplos_swipe:
+      - "Anúncio 29 — Relacionamento AD 82 ('Cortes podcast / Podcast')."
+    nota_cross_referencia: >-
+      O moodboard de Reaction Ads cita 'Legenda estilo podcast cortado' como
+      referência positiva de legendagem — o mesmo DNA de legenda rápida com
+      destaque de palavra vale para este formato.
+
+  - id: winki-row
+    nome: "Winki-row (Winki-how)"
+    descricao: >-
+      Variante grafada 'Winki row' / 'Winki-row' no swipe — aparente variação
+      estilística do formato Wiki-how (tutorial passo a passo), aqui aplicada a
+      um ad cinematográfico de zumbido. Trata-se do mesmo DNA instrucional de
+      'como fazer', com produção mais cinematográfica.
+    quando_usar:
+      nicho: "Zumbido — mercado de saúde de alto volume onde o passo a passo instrucional embala a solução."
+      awareness: "Problem-aware a Solution-aware."
+    convencoes_de_producao:
+      - "Estrutura instrucional 'como fazer' (herda Wiki-how)."
+      - "Produção cinematográfica (b-roll, narração em off) em vez de tela branca."
+      - "Combinado com Cinematográfico no swipe."
+    exemplos_swipe:
+      - "Anúncio 25 — Zumbido, 13M views ('Winki row - Cinematográfico')."
+    nota: >-
+      Grafia ambígua na fonte ('Winki row'). Interpretado como variação de
+      Wiki-how. Manter o id separado para fidelidade à fonte, mas tratar como
+      primo próximo de wiki-how na hora de gerar.
+
+  - id: normal
+    nome: "Normal"
+    descricao: >-
+      Formato-base sem estilização de produção específica — gravação direta,
+      convencional, sem o gancho de esquisitice, sem b-roll cinematográfico
+      pesado, sem tela branca. Funciona como modificador 'baseline' que se
+      combina com outros (Cinematográfico, Receita estranha, Melasma).
+    quando_usar:
+      nicho: "Transversal — intestino, rejuvenescimento, melasma."
+      awareness: "Transversal — herda do formato com que combina."
+    convencoes_de_producao:
+      - "Produção convencional, sem estética de formato marcante."
+      - "Serve de baseline combinável ('Normal e Cinematográfico', 'Receita estranha / Normal', 'Normal - Melasma')."
+    exemplos_swipe:
+      - "Anúncio 2 — Intestino, 16M views ('Normal e Cinematográfico')."
+      - "Anúncio 21 — Rejuvenescimento/Melasma ('Normal - Melasma')."
+      - "Anúncio 26 — Rejuvenescimento, 2.4M views ('Receita estranha / Normal')."
+
+  # ==========================================================================
+  # FORMATO NOVO — O SQUAD NÃO POSSUI HOJE. Extraído de um moodboard interno de
+  # Reaction Ads. Único formato deste YAML com estrutura própria completa.
+  # ==========================================================================
+  - id: reaction-ads
+    nome: "Reaction Ads (Vídeo de Reação com PiP)"
+    aviso_placeholders: >-
+      PLACEHOLDERS: substitua por credenciais REAIS suas — usar credencial de
+      terceiro ou número que você não pode provar é claim falso (reprova no
+      GA-05). Todo campo marcado como [SUA MARCA], [SUA CREDENCIAL — ex.:
+      certificação/embaixador que VOCÊ possua] ou [SUA PROVA — número real seu]
+      DEVE ser preenchido com dados verificáveis do próprio operador antes de
+      produzir qualquer criativo deste formato.
+    descricao: >-
+      Formato de vídeo de reação: um operador real reage AO VIVO a uma prova
+      real (print, dashboard, case, depoimento, ad concorrente) com a tela
+      aberta. Converte pela autenticidade — 'operador reagindo a prova real, sem
+      filtro'. A prova ocupa a maior parte do frame; o rosto de quem reage entra
+      em Picture-in-Picture (PiP). Estruturalmente diferente de todos os formatos
+      do swipe: o eixo é a REAÇÃO a um artefato de prova, não a narração de um
+      roteiro.
+    quando_usar:
+      nicho: "Mentorias/negócios e resposta direta com prova numérica (COD Europa, Native Ads). Qualquer oferta cujo diferencial é 'skin in the game' e resultados verificáveis em dashboard."
+      awareness: "Problem-aware a Most-aware, conforme o ângulo (ver os 5 ângulos). Prova e Anúncio funcionam bem para Most-aware/retargeting; Ironia e Ensino para topo/meio."
+      plataformas: "Instagram Reels, TikTok, LinkedIn (mais estático admitido), YouTube Shorts (atomização)."
+    convencoes_de_producao:
+      principios_inegociaveis:
+        - "Prova ocupa 60-70% do frame (print/dashboard/case/depoimento) — a prova é a estrela."
+        - "Operador em PiP ocupa 25-30% do frame; NUNCA maior que a prova."
+        - "Voz do operador em primeiro plano; sem música de fundo competindo com a voz (música é subordinada ou inexistente)."
+        - "Legenda burnada em 100% dos vídeos — o ad funciona sem som (85% dos vídeos são consumidos sem áudio). É dado, não opcional."
+      duracao_por_plataforma:
+        reels_tiktok: "15-45s"
+        feed_instagram: "30-60s"
+        linkedin: "30-60s (mais estático admitido)"
+        youtube_shorts: "30-55s (Sprint 3 — atomização)"
+      autenticidade: "Sem estúdio, sem iluminação perfeita, sem roteiro polido. iPhone no tripé simples serve. O que valida é o conteúdo (a prova), não a produção."
+    estrutura_pip:
+      variacao_a:
+        nome: "PiP Canto Inferior Direito"
+        uso: "Padrão Reels/TikTok"
+        detalhe: >-
+          PiP ocupa ~28% da largura do frame, canto inferior direito. Fundo do
+          PiP levemente mais escuro que a área da prova para separar sem borda
+          explícita. Operador posicionado na altura em que a legenda ainda é
+          legível acima dele.
+      variacao_b:
+        nome: "Faixa Lateral"
+        uso: "Alternativo Feed / LinkedIn"
+        detalhe: >-
+          Faixa lateral de 30-32% com o operador empilhado verticalmente; a
+          prova ocupa o espaço dominante. Ideal para feed de scroll lento — a
+          divisão vertical chama atenção no scroll.
+      elementos_fixos:
+        - "Logo de [SUA MARCA] no canto superior direito, Inter 600, branco 35% de opacidade — discreto, para brand recall sem competir com a prova."
+        - "Badge 'AO VIVO' opcional no canto superior esquerdo, fundo vermelho (#C0392B), texto Inter 700 branco. Usar em Choque e Anúncio; NÃO usar em Ensino (quebra o didatismo)."
+        - "Timestamp contextual opcional ('Ontem às 14h22', Inter 400 cinza, fundo preto 70%) quando o dado precisa de âncora temporal para credibilidade."
+    sistema_de_legenda:
+      principio: "A legenda é estratégia, não acessibilidade. Quem não burna legenda joga fora metade da audiência."
+      fonte: "Família Inter 600 (Semibold)."
+      tamanho: "28-34px equivalente em 1080p (20-24px em 720p)."
+      cor_padrao: "Branco (#FFFFFF)."
+      fundo: "Retângulo preto 80% de opacidade, border-radius 2px, padding lateral 8px."
+      posicao: "Terço inferior do frame — NUNCA sobre o rosto do operador no PiP."
+      limite: "Máximo 2 linhas por bloco — quebra mais rápido."
+      animacao: "Fade in simples 100ms — sem efeito de digitação nem pop genérico."
+      destaque_de_palavra:
+        regra: "Cada bloco tem 1-2 palavras em destaque máximo."
+        cores:
+          cod_europa: "#B08050 (cobre) + peso 900"
+          native_ads: "#3A8A72 (verde petróleo claro) + peso 900"
+          numero_dado: "#D4A017 (amarelo âmbar) + peso 900"
+          alerta_critica: "#E06040 (vermelho sóbrio) + peso 700"
+      proibido:
+        - "Emoji excessivo (🔥💸✅) — estilo Telegram motivacional, zero compatibilidade com o tom."
+        - "Música motivacional cortando a voz; 'lo-fi beats' genérico."
+        - "Transições com efeito (swoosh, zoom dramático, glitch, partículas) — só corte seco ou fade simples."
+    cinco_angulos:
+      - id: "01-choque"
+        nome: "Choque"
+        premissa: "Operador reage a print de resultado ALTO de aluno."
+        prova_tipo:
+          - "Print de Shopify com faturamento em euro (dashboard real)."
+          - "Screenshot de WhatsApp com aluno mostrando resultado."
+          - "Extrato Wise/Pioneer com saldo em euro."
+          - "Print de celebração do aluno com número visível."
+        expressao_gesto: "Cenho franzido de surpresa positiva; balança a cabeça devagar com sorriso contido ('não acredito'); aponta o número com o dedo. Tom entre surpreso e orgulhoso, controlado — não exagera."
+        gancho_3s:
+          - "Cara, olha isso aqui — acabei de receber esse print agora..."
+          - "Você vai acreditar nesse número? Porque eu quase não acreditei."
+          - "Olha que loucura o que esse aluno fez em 3 semanas."
+        legenda_exemplo: "Cara, olha o que esse aluno fez. [SUA PROVA — resultado real de aluno SEU, com print verificável] — do zero."
+        legenda_estilo: "Número em âmbar (#D4A017) peso 900; nome/resultado do aluno em cobre (#B08050) peso 700; SEM emoji."
+        cta: "APLICAR AGORA — oral: 'Se você quer fazer o mesmo, o link tá aqui embaixo. É só aplicar.'"
+        oferta: "COD Europa e Native."
+        badge_ao_vivo: true
+        pip: "Canto Direito."
+      - id: "02-ironia"
+        nome: "Ironia"
+        premissa: "Operador reage a guru fake / promessa absurda do mercado (anti-fake angle)."
+        prova_tipo:
+          - "Print de ad concorrente com promessa exagerada (SEMPRE cortar/apagar @ e nome — critica práticas, não pessoas)."
+          - "Post de guru com número impossível."
+          - "Notícia de 'loja pronta por R$ 19,90' / dropshipping genérico."
+          - "Print de DM com proposta suspeita (pirâmide disfarçada)."
+        expressao_gesto: "Leve inclinar de cabeça ('não tô acreditando nisso'); sorriso de canto irônico (não debochado); aponta a tela com gesto de questionamento. Tom cético e didático, nunca agressivo — o amigo de mercado que avisa o que é furada."
+        gancho_3s:
+          - "Sério que tá vendendo isso daí com essa promessa? Deixa eu te explicar o que tá acontecendo aqui."
+          - "Pô, encontrei esse aqui. Vou te contar por que isso não funciona — e o que funciona de verdade."
+        legenda_exemplo: "Sério que esse cara tá vendendo loja pronta por R$ 19,90 e promete que você fica rico?"
+        legenda_estilo: "Frase do guru entre aspas em vermelho sóbrio (#E06040); rebate do operador em branco; fato real em âmbar (#D4A017). Blocos mais curtos, ritmo veloz, cortes rápidos."
+        cta: "VER O MÉTODO REAL — oral: 'Se você quer o método que funciona de verdade — [SUA PROVA — número real seu, ex.: anos de operação, valor gerido em ads que você pode comprovar] — o link tá aqui.'"
+        oferta: "COD Europa e Native."
+        badge_ao_vivo: false
+      - id: "03-ensino"
+        nome: "Ensino"
+        premissa: "Operador comenta erro comum com didatismo — 'olha o que esse cara fez de errado'."
+        prova_tipo:
+          - "Print de painel com CPA ruim / campanha pausada (próprio ou de aluno, com permissão)."
+          - "Tela do Taboola Realize mostrando erro de estrutura."
+          - "Print de loja com conversão 0 após 3 dias."
+          - "Screenshot de criativo reprovado com motivo visível."
+        expressao_gesto: "Dedo apontando o erro exato no frame; tom professoral ('deixa eu te explicar o que aconteceu aqui'); SEM julgamento — explica, não ridiculariza. Fala MAIS LENTA que os outros ângulos."
+        gancho_3s:
+          - "Olha o que esse cara fez de errado — e por que queimou R$ 3 mil em 1 noite."
+          - "Você tem que entender que esse erro aqui é o número 1 de quem começa no Taboola."
+        legenda_exemplo: "Olha o erro aqui: ele tá rodando sem Bid Control. Por isso queimou R$ 3 mil em 1 noite."
+        legenda_estilo: "Termos técnicos em azul claro (#6AABDF): Bid Control, Spend Guard, Block List; número do erro em vermelho sóbrio (#E06040); correção em verde petróleo (#3A8A72). Ritmo lento, blocos maiores admitidos."
+        cta: "QUERO APRENDER DO CERTO — oral: 'Se você não quer cometer esse erro, o link tá aqui. 90 dias comigo.'"
+        oferta: "Native (primário), COD."
+        badge_ao_vivo: false
+        pip: "Canto ou Faixa Lateral. Melhor ângulo para LinkedIn."
+      - id: "04-anuncio"
+        nome: "Anúncio"
+        premissa: "Operador reage a parceria/conquista nova ([SUA CREDENCIAL — ex.: certificação/embaixador que VOCÊ possua]) — credential angle. SÓ usar se a conquista for SUA e verificável."
+        prova_tipo:
+          - "Foto real SUA em palco/evento oficial da plataforma que você opera."
+          - "Email/documento de confirmação de parceria REAL sua (apagar dados sensíveis)."
+          - "Print de acesso a painel/programa oficial que VOCÊ possua."
+          - "Foto SUA em evento oficial da plataforma."
+          - "Post oficial da plataforma citando VOCÊ (screenshot)."
+        expressao_gesto: "Satisfação contida — não eufórico; tom 'fechou mais uma', tranquilo e seguro. Olha para a câmera depois de mostrar o documento (fecha o contato visual). Levanta o polegar no final, não soca o ar."
+        gancho_3s:
+          - "Acabei de fechar. [SUA CREDENCIAL — ex.: certificação/embaixador que VOCÊ possua]. Vou te contar o que isso significa pra você."
+          - "Olha essa foto aqui. [SUA PROVA — evento/reconhecimento real seu]. Vou te contar por quê."
+        legenda_exemplo: "Acabei de fechar: [SUA CREDENCIAL — ex.: certificação/embaixador que VOCÊ possua]."
+        legenda_estilo: "Nome das plataformas em cobre (#B08050) peso 900; credencial em cobre claro (#C8A070), itálico admitido; benefício para o aluno em branco. Ritmo rápido no anúncio, lento no benefício."
+        cta: "QUERO ESSE ACESSO — oral: 'E isso vai direto pros meus alunos. Quem tá comigo tem acesso a esse canal.'"
+        oferta: "Native (primário), COD (secundário)."
+        badge_ao_vivo: true
+        pip: "Canto Direito."
+      - id: "05-prova"
+        nome: "Prova"
+        premissa: "Operador reage ao PRÓPRIO dashboard — skin in the game explícito."
+        prova_tipo:
+          - "Dashboard Shopify da SUA marca própria ([SUA MARCA])."
+          - "Dashboard de loja própria SUA em mercado internacional (moeda local visível)."
+          - "Painel Taboola Realize com campanha própria SUA ativa."
+          - "Conta MGID com campanhas SUAS rodando (captura ao vivo)."
+          - "[SUA PROVA — número real seu, ex.: resultado de operação própria com valor e período que VOCÊ pode comprovar]."
+        expressao_gesto: "Compartilha a tela com naturalidade (como se mostrasse pro amigo); tom 'olha, é isso que tô fazendo agora' — sem drama, sem euforia. Rola a tela devagar para o número aparecer; diz o número em voz alta (reforço auditivo do visual)."
+        gancho_3s:
+          - "Abre meu Shopify aqui. Isso é a [SUA MARCA] — minha marca. Olha o número."
+          - "Skin in the game — eu não ensino teoria. Isso aqui é o que eu tô rodando HOJE. Abre o Realize."
+        legenda_exemplo: "Abre meu Realize aqui. [SUA PROVA — CPC/métrica real sua do painel]. Isso é skin in the game."
+        legenda_estilo: "Número em verde petróleo claro (#3A8A72) peso 900; nome do produto/loja em cobre (#B08050); frase 'skin in the game'/'eu vivo o que ensino' em branco bold. Ritmo médio — deixa o número respirar."
+        cta: "QUERO FAZER O MESMO — oral: 'Isso é o que a mentoria entrega — você faz o mesmo comigo do lado.'"
+        oferta: "COD Europa e Native."
+        badge_ao_vivo: false
+        pip: "Faixa Lateral admitida."
+    cod_vs_native:
+      principio: >-
+        Os 5 ângulos se aplicam a AMBAS as ofertas. A diferença está no
+        CONTEÚDO da prova em tela e no VOCABULÁRIO técnico — NÃO na estrutura
+        do vídeo.
+      cod_europa:
+        prova:
+          - "Prints de venda em euro (Shopify mostrando '€') — de operação SUA."
+          - "Dashboard da [SUA MARCA] como caso de marca própria."
+          - "Operação SUA em mercados europeus (Espanha, Itália, Polônia, Romênia...)."
+          - "Conversas com SEUS fornecedores reais (apagar dados sensíveis)."
+          - "Mapa de países europeus quando relevante (discreto)."
+          - "Extrato Pioneer/Wise em libra ou euro."
+        vocabulario: "'moeda forte', 'COD', 'ecossistema', 'Shopify', '[SEU fornecedor/plataforma real]'."
+        acento_visual: "Cobre envelhecido (#B08050) nos destaques de legenda."
+      native_ads:
+        prova:
+          - "Painel Taboola Realize mostrando CPA/CPC real."
+          - "Conta MGID com campanhas ativas."
+          - "[SUA PROVA — foto/reconhecimento real SEU em evento oficial da plataforma]."
+          - "Dashboard comparativo: CPC Meta vs Native."
+          - "Campanha Native rodando em paralelo com Meta (cross-platform)."
+          - "Gráfico de block list — portais bloqueados vs permitidos."
+        vocabulario: "'Mar Azul', 'bid control', 'Taboola', 'MGID', 'advertorial'."
+        acento_visual: "Verde petróleo (#3A8A72) nos destaques de legenda."
+      regra_de_mistura: >-
+        Quando o ad serve para ambas as ofertas (ex: ângulo de Prova com [SUA MARCA]),
+        usar acento cobre mas mencionar no CTA oral que o método se aplica também
+        ao Native. NUNCA misturar os dois acentos no mesmo vídeo.
+    cadencia_producao:
+      sprint_0:
+        nome: "Lote Inaugural — validação dos 5 ângulos"
+        quando: "1 semana antes de abrir campanhas pagas."
+        volume: "10 COD Europa + 10 Native Ads (2 vídeos por ângulo por oferta, testando ganchos diferentes)."
+        objetivo: "Encontrar o ângulo de maior retenção antes de escalar orçamento."
+      sprint_2:
+        nome: "Manutenção Semanal"
+        quando: "A partir da semana 2 de campanha ativa."
+        volume: "5 COD + 5 Native por semana."
+        objetivo: "Repor o que satura; focar nos 2-3 ângulos vencedores; NOVOS ganchos (não novos ângulos); rotacionar cases."
+      sprint_3:
+        nome: "Atomização YouTube"
+        quando: "A partir do mês 2."
+        volume: "40 COD Shorts + 30 Native Shorts (derivados dos melhores 20 criativos)."
+        objetivo: "Melhores Reels viram Shorts; ajustar proporção/legenda para 1080p YouTube; CTA oral para 'link na bio'."
+      rotacao_semanal_sugerida:
+        choque: "2/semana"
+        ironia: "2/semana"
+        ensino: "3/semana (maior retenção e comentários — bom para o algoritmo)"
+        anuncio: "1 quando houver notícia real (episódico)"
+        prova: "2/semana"
+    referencias_positivas:
+      - "'Tela aberta + reação': criadores de tráfego BR que mostram painel ao vivo e comentam o dado — voz dominante, legenda burnada, fundo escuro da interface."
+      - "VSL aberta / anti-influencer: tom cru e direto, sem estúdio; iPhone no tripé; valida o conteúdo, não a produção."
+      - "PiP de reaction (formato internacional): criadores de finanças/negócios que comentam prints ao vivo — metade tela com dado, metade com expressão."
+      - "Legenda estilo podcast cortado: blocos curtos, destaque de palavra em cor; legível no scroll rápido."
+    anti_referencias:
+      - "Coach gritando em fundo neon (roxo/laranja gradiente, roupa de palco, gesticulação excessiva)."
+      - "Ostentação alugada (carro de luxo, mansão, hotel 5 estrelas sem contexto operacional)."
+      - "Legenda com emoji excessivo (🔥💸✅ estilo Telegram motivacional)."
+      - "Música de fundo em destaque cortando a voz."
+      - "Transição com efeito (swoosh, zoom, glitch, partículas)."
+    exemplos_swipe: "N/A — formato ausente do swipe; extraído integralmente de um moodboard interno de Reaction Ads (moodboard interno, v1.0 Maio 2026)."
+
+combinacoes_observadas:
+  nota: >-
+    Formatos empilham. Combinações reais do swipe (o '/' significa 'e/ou' na fonte):
+  lista:
+    - "Normal + Cinematográfico (Anúncio 2)"
+    - "Receitinha + De frente (Anúncio 9)"
+    - "IA + De frente (Anúncios 10, 14)"
+    - "Receitinha + Tela Branca (Anúncio 17)"
+    - "Wiki-how + Tela Branca (Anúncio 18)"
+    - "Receita estranha + Tela Branca (Anúncio 19)"
+    - "Depoimento + Podcast (Anúncio 20)"
+    - "Normal + Melasma (Anúncio 21)"
+    - "Hack do corpo + Cinematográfico (Anúncio 24)"
+    - "Winki-row + Cinematográfico (Anúncio 25)"
+    - "Receita estranha + Normal (Anúncio 26)"
+    - "Cinematográfico + De frente + Hack do Corpo (Anúncios 27, 28)"
+    - "Cortes de podcast + Podcast (Anúncio 29)"
+    - "Receita estranha + IA (Anúncio 31)"
+
+# ============================================================================
+# COMO ISSO MELHORA O SQUAD
+# ============================================================================
+como_isso_melhora_o_squad:
+  resumo: >-
+    Este ativo é uma TAXONOMIA DE FORMATOS (o invólucro de produção), eixo
+    hoje implícito/disperso no squad. Introduz 14 formatos catalogados do
+    swipe + 1 formato estruturalmente NOVO (Reaction Ads) que o squad não
+    possui. Formato é ortogonal a ângulo e estrutura de copy — precisa virar
+    uma dimensão explícita de decisão.
+  agentes_beneficiados:
+    - agente: "Vitor Vídeo (scripts de vídeo)"
+      como: >-
+        Beneficiário PRIMÁRIO. Ganha um catálogo de formatos com convenções de
+        produção por formato, o que muda o step de scripting: o script passa a
+        declarar o FORMATO-alvo e herdar suas convenções (ex: Podcast = diálogo
+        de reação; Tela Branca = passos sobre fundo neutro; Reaction = prova em
+        60-70% + PiP + legenda burnada). Reaction Ads é um sub-modo novo com
+        estrutura própria (5 ângulos, ganchos de 3s, CTA por ângulo).
+    - agente: "Helena Ângulo (ângulos + matriz)"
+      como: >-
+        A matriz ganha uma nova coluna: FORMATO. Os 5 ângulos de Reaction
+        (Choque/Ironia/Ensino/Anúncio/Prova) são ângulos + formato acoplados e
+        entram no vocabulário de ângulos para ofertas com prova numérica.
+    - agente: "Gustavo Gancho (hook bank)"
+      como: >-
+        Enriquece o hook bank com ganchos por formato — os ganchos de 3s dos 5
+        ângulos de Reaction, e os hooks-tipo de cada formato do swipe (ex:
+        Estranho = 'Não tome X antes de ver isto'; Receita estranha = quebra de
+        padrão pelo ingrediente).
+    - agente: "Sofia Estática / direção de arte de vídeo"
+      como: >-
+        Ganha o sistema de legenda burnada completo (fonte Inter 600, tamanhos,
+        fundo, destaque de palavra por cor/peso) e o layout PiP (Variações A/B,
+        elementos fixos) — reutilizável como padrão de legendagem para outros
+        formatos (Cortes de podcast usa o mesmo DNA)."
+    - agente: "Dante Dados (matriz de teste)"
+      como: >-
+        Ganha a dimensão FORMATO como variável de teste e a cadência de produção
+        (Sprint 0/2/3, rotação semanal por ângulo). Permite estruturar testes de
+        formato x ângulo x gancho e planejar volume por sprint.
+    - agente: "Vera Veredito (review anti-IA/compliance/congruência)"
+      como: >-
+        Ganha as anti-referências como checklist de reprovação (coach em fundo
+        neon, ostentação alugada, emoji excessivo, música sobre a voz, transição
+        com efeito) e a regra COD-vs-Native de não misturar acentos de cor no
+        mesmo vídeo — novo critério de congruência de direção de arte.
+  implicacao_estrutural: >-
+    Vai ALÉM de enriquecer knowledge. Sugere: (1) novo DATA FILE canônico
+    (este) referenciado por Vitor/Helena/Gustavo; (2) nova DIMENSÃO 'formato'
+    na matriz de teste do Dante e na matriz de ângulos da Helena; (3) novo
+    SUB-MODO de geração 'Reaction Ads' para Vitor, com seu próprio mini-fluxo
+    (escolher ângulo -> montar prova -> PiP -> legenda -> CTA); (4) novo GATE
+    na Vera para anti-referências de direção de arte e regra de acento
+    COD/Native.

@@ -1,0 +1,430 @@
+# objections-playbook.yaml
+# Propósito: Banco de objeções universais do mercado brasileiro de infoprodutos/VSLs
+# com estratégias e templates prontos de neutralização (RMBC 2.0 + ).
+# Usado por: Rita Radar (recon) na coleta de objeções;
+# Vitor Vídeo (video-scripter) nos reply videos.
+# Formato: id | categoria | vertical | objection | triggers | severity | timing | strategy | template
+# Quando consumir: na fase de Closing/UMP da VSL e no anúncio de retargeting.
+# ⚠️ REGRA INEGOCIÁVEL: os templates são ESQUELETOS DE ARGUMENTO com números ILUSTRATIVOS
+# de um produto fictício. Todo número, preço, contagem de alunos, avaliação ou case citado
+# num template DEVE ser substituído por dado real e verificável do briefing/destino do
+# cliente — ou o trecho é REMOVIDO. Copiar número de template para peça final = claim
+# fabricado = reprovação automática no GA-05.
+
+version: "1.0"
+total_objections: 24
+language: "pt-BR"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TAXONOMIA DE CATEGORIAS — grade fixa para a classificação da F3
+# (nomes das categorias: [padrao-de-mercado], derivados das objeções universais
+# citadas no agent.md do recon, princípio 8; conteúdo das objeções inalterado)
+# ─────────────────────────────────────────────────────────────────────────────
+categorias:
+  preco: "não tenho / não vale o dinheiro — a dor é o desembolso em si"
+  ceticismo-produto: "duvida que o produto/método funcione (na categoria ou no caso específico do lead)"
+  ceticismo-vendedor: "duvida de quem vende — confiança, entrega, reputação"
+  autoeficacia: "duvida de si mesmo — 'não sou capaz / não é pra mim'"
+  tempo-esforco: "custo de tempo/energia para consumir ou implementar"
+  diferenciacao: "por que ESTE e não a alternativa (concorrente, fazer sozinho, 'meu nicho é diferente')"
+  autoridade-externa: "uma autoridade externa (médico, tradição, canal conhecido) desaconselha ou substitui"
+  timing-adiamento: "empurra a decisão para depois (pensar, cônjuge, promoção, 'ainda não é a hora')"
+  risco: "medo de perder o dinheiro se não funcionar — pede garantia/reversão de risco"
+
+# vertical: infoproduto | suplemento | universal — impede contaminação cruzada
+# (carregar objeção de suplemento numa peça de infoproduto e vice-versa)
+
+objections:
+
+  - id: OBJ-001
+    categoria: preco
+    vertical: universal
+    objection: "Tá muito caro, não tenho esse dinheiro agora."
+    triggers: ["caro", "preço alto", "não tenho dinheiro", "não cabe no bolso", "fora do orçamento"]
+    severity: critical
+    timing: [ump, close, cta]
+    neutralization_strategy: cost-of-delay
+    template: |
+      Eu entendo. Mas deixa eu te perguntar uma coisa antes de você fechar essa página:
+      quanto está te custando continuar onde você está?
+      Mais um mês perdendo cliente. Mais um trimestre travado no mesmo faturamento.
+      Mais um ano vendo concorrente menos preparado passar na sua frente.
+      O preço do método cabe num cartão. O preço de continuar parado, não.
+    related_objections: [OBJ-005, OBJ-009]
+
+  - id: OBJ-002
+    categoria: preco
+    vertical: universal
+    objection: "Tá muito barato, isso é furada."
+    triggers: ["muito barato", "barato demais", "é golpe", "cheiro de furada", "promessa demais"]
+    severity: high
+    timing: [lead, ump]
+    neutralization_strategy: anchor-and-explain
+    template: |
+      Você reparou que tá barato pra caramba, né?
+      Não é à toa. A gente já cobrou [PREÇO ANTERIOR REAL do briefing] por isso quando vendia em consultoria.
+      O motivo de estar nesse preço hoje é simples: a gente quer volume pra coletar caso
+      e provar que funciona em qualquer nicho. Você ganha agora. A gente colhe depois.
+    related_objections: [OBJ-013]
+
+  - id: OBJ-003
+    categoria: ceticismo-produto
+    vertical: infoproduto
+    objection: "Já tentei IA e ChatGPT, não funciona pra mim."
+    triggers: ["já tentei", "tentei chatgpt", "tentei ia", "não funcionou", "perdi tempo com ia"]
+    severity: critical
+    timing: [body, ump]
+    neutralization_strategy: chef-analogy
+    template: |
+      Faz total sentido. ChatGPT puro é igual ter uma cozinha gourmet sem chef.
+      Equipamento de ponta, mas ninguém sabe o que fazer com ele.
+      O que você tentou foi a ferramenta. O que a gente entrega é o chef:
+      o passo a passo, os prompts calibrados, a sequência exata. Sem chef, é só fogão caro.
+    related_objections: [OBJ-007, OBJ-014]
+
+  - id: OBJ-004
+    categoria: tempo-esforco
+    vertical: infoproduto
+    objection: "Não tenho tempo pra mais um curso."
+    triggers: ["não tenho tempo", "tô atolado", "rotina cheia", "mais um curso não", "agenda cheia"]
+    severity: high
+    timing: [body, ump, close]
+    neutralization_strategy: time-reframe
+    template: |
+      Eu sei. Por isso a gente cortou a gordura toda.
+      Não é curso de 40 horas. São 7 vídeos de no máximo 12 minutos cada.
+      Você assiste no trânsito, na esteira, no almoço.
+      Quem reclama de falta de tempo é exatamente quem mais precisa do método —
+      porque o que a gente ensina é justamente devolver tempo pra você.
+    related_objections: [OBJ-011, OBJ-012]
+
+  - id: OBJ-005
+    categoria: timing-adiamento
+    vertical: universal
+    objection: "Preciso pensar, vou conversar com minha esposa/marido."
+    triggers: ["preciso pensar", "vou pensar", "deixa eu falar", "conversar com", "ver depois"]
+    severity: high
+    timing: [close, cta]
+    neutralization_strategy: urgency-justified
+    template: |
+      Pode pensar, com certeza. Só lembra de uma coisa:
+      essa condição não fica aberta. Quando essa página sair do ar
+      (e ela sai), o preço normal volta — e ele é mais que o triplo.
+      Pensar é bom. Pensar perdendo a janela, não.
+    related_objections: [OBJ-001]
+
+  - id: OBJ-006
+    categoria: diferenciacao
+    vertical: universal
+    objection: "Meu nicho é muito diferente, isso não vai servir pra mim."
+    triggers: ["meu nicho é diferente", "no meu caso", "pra mim não serve", "não é pro meu mercado"]
+    severity: high
+    timing: [body, ump]
+    neutralization_strategy: specific-cases
+    template: |
+      Olha, eu já ouvi isso de dentista, advogado, terapeuta, dono de pet shop,
+      coach de finanças e até de uma mulher que vende sabonete artesanal.
+      Todos disseram a mesma frase. Todos vieram me agradecer depois.
+      O método não é sobre nicho. É sobre comunicação. E comunicação que vende
+      funciona em qualquer mercado onde tem gente comprando.
+    related_objections: [OBJ-008]
+
+  - id: OBJ-007
+    categoria: diferenciacao  # DIY vs método — não listada na grade original da proposta; classificação [padrao-de-mercado]
+    vertical: infoproduto
+    objection: "Posso fazer isso sozinho, é só pedir pro ChatGPT."
+    triggers: ["faço sozinho", "peço pro chatgpt", "não preciso pagar", "tá tudo na internet"]
+    severity: high
+    timing: [body, ump]
+    neutralization_strategy: opportunity-cost
+    template: |
+      Pode tentar. Eu mesmo tentei por 8 meses antes de montar isso.
+      Se você tem 8 meses pra perder testando prompt errado e gerando texto que não vende,
+      vai fundo. Mas se você quer pular essa parte e ir direto pro que funciona,
+      é pra isso que esse método existe.
+    related_objections: [OBJ-003]
+
+  - id: OBJ-008
+    categoria: autoeficacia
+    vertical: universal
+    objection: "Não vai funcionar pra mim porque eu não sou bom em vendas/escrita."
+    triggers: ["não sou bom em", "não sei escrever", "não tenho jeito", "sou ruim de vendas"]
+    severity: medium
+    timing: [body, ump]
+    neutralization_strategy: reverse-skill
+    template: |
+      Que ótimo. Sério. Quem é bom em escrita normalmente trava aqui,
+      porque acha que precisa floreio. O método é literalmente pra quem não escreve.
+      Você preenche o template, a IA monta, você aprova. Não precisa ser escritor.
+      Precisa só apertar enter no momento certo.
+    related_objections: [OBJ-014]
+
+  - id: OBJ-009
+    categoria: risco
+    vertical: universal
+    objection: "Tem garantia? E se não funcionar?"
+    triggers: ["tem garantia", "se não funcionar", "posso devolver", "reembolso"]
+    severity: medium
+    timing: [close, cta]
+    neutralization_strategy: risk-reversal
+    template: |
+      Tem 7 dias de garantia incondicional. Você entra, vê tudo, testa,
+      aplica. Se em 7 dias você sentir que não é pra você, manda um e-mail
+      e a gente devolve cada centavo. Sem pergunta. Sem atrito.
+      O risco é todo nosso. Você só põe o pé dentro.
+    related_objections: [OBJ-013]
+
+  - id: OBJ-010
+    categoria: tempo-esforco
+    vertical: universal
+    objection: "Vou ter que reescrever tudo do zero, dá muito trabalho."
+    triggers: ["reescrever tudo", "muito trabalho", "começar do zero", "refazer tudo"]
+    severity: medium
+    timing: [body, ump]
+    neutralization_strategy: leverage-existing
+    template: |
+      Pelo contrário. O método foi feito pra aproveitar o que você já tem.
+      Sua copy atual, seus áudios, seus prints de cliente, suas lives —
+      tudo vira matéria-prima. A gente não joga fora. A gente recicla
+      e devolve em formato que vende. Trabalho menor que escrever um e-mail.
+    related_objections: [OBJ-011]
+
+  - id: OBJ-011
+    categoria: autoeficacia
+    vertical: universal
+    objection: "Parece complicado demais pra mim."
+    triggers: ["complicado", "difícil", "muito técnico", "não vou conseguir", "complexo demais"]
+    severity: medium
+    timing: [body, ump]
+    neutralization_strategy: simplification
+    template: |
+      Se fosse complicado eu não tava vendendo. O método tem 4 passos.
+      Quatro. Não 40, não 14, não 8. Quatro.
+      Quem não sabe abrir e-mail consegue fazer. Quem nunca rodou anúncio consegue fazer.
+      A complicação é antes — ficar tentando descobrir sozinho.
+    related_objections: [OBJ-008, OBJ-014]
+
+  - id: OBJ-012
+    categoria: tempo-esforco
+    vertical: universal
+    objection: "Vai dar muito trabalho pra implementar."
+    triggers: ["dá trabalho", "muito esforço", "não vou ter pique", "cansativo"]
+    severity: medium
+    timing: [body, ump]
+    neutralization_strategy: effort-vs-reward
+    template: |
+      Olha, vou ser honesto: dá um trabalho inicial sim — uma tarde.
+      Uma tarde. Depois disso roda no automático.
+      Pra quem tá cansado de se matar produzindo e não ver retorno,
+      uma tarde de setup é dia de feriado.
+    related_objections: [OBJ-004]
+
+  - id: OBJ-013
+    categoria: ceticismo-vendedor
+    vertical: universal
+    objection: "Como sei que vocês entregam o que prometem?"
+    triggers: ["como sei", "vocês entregam", "vai cumprir", "é confiável", "promessa"]
+    severity: critical
+    timing: [body, ump, close]
+    neutralization_strategy: social-proof-stack
+    template: |
+      Boa pergunta. Não acredita em mim — acredita nos resultados:
+      mais de [N REAL] alunos, [N REAL] estudos de caso publicados,
+      avaliação [NOTA REAL] no [MARKETPLACE], e a galera fala publicamente.
+      Você pode ir lá e checar antes de fechar. Eu prefiro que cheque, inclusive.
+    related_objections: [OBJ-009]
+
+  - id: OBJ-014
+    categoria: autoeficacia
+    vertical: universal
+    objection: "Não sei usar tecnologia direito, IA é coisa de jovem."
+    triggers: ["não sei mexer", "não sou de tecnologia", "coisa de jovem", "leigo em tecnologia"]
+    severity: medium
+    timing: [body, ump]
+    neutralization_strategy: simplification
+    template: |
+      Tem [CASE REAL do briefing — ex.: aluno de mais idade] que tá faturando com isso.
+      Se você sabe abrir o WhatsApp e digitar uma mensagem, sabe rodar o método.
+      A gente gravou tudo passo a passo, mostrando a tela, sem pular nada.
+      Tecnologia aqui é botão verde — você aperta e funciona.
+    related_objections: [OBJ-011]
+
+  - id: OBJ-015
+    categoria: ceticismo-vendedor
+    vertical: infoproduto
+    objection: "Já comprei outros cursos parecidos e não deu certo."
+    triggers: ["já comprei", "outros cursos", "todos prometem", "não deu certo antes"]
+    severity: high
+    timing: [ump, close]
+    neutralization_strategy: differentiation
+    template: |
+      Eu também comprei. Acho que comprei uns 12 antes de criar esse.
+      A diferença é simples: lá te ensinam teoria. Aqui te entregam template pronto.
+      Você não vai aprender — você vai aplicar. E se a aplicação não rodar,
+      tem 7 dias pra pedir o dinheiro de volta. Sem drama.
+    related_objections: [OBJ-009, OBJ-013]
+
+  - id: OBJ-016
+    categoria: ceticismo-produto
+    vertical: infoproduto
+    objection: "E se a IA mudar e o método ficar obsoleto?"
+    triggers: ["ia muda", "vai ficar obsoleto", "tecnologia muda", "amanhã muda tudo"]
+    severity: medium
+    timing: [body, ump]
+    neutralization_strategy: future-proof
+    template: |
+      Por isso o método não te prende em uma ferramenta. A gente ensina o jeito de pensar.
+      Se hoje é ChatGPT, amanhã é Claude, depois é o que vier. Não importa.
+      Quem aprende a pescar não depende do anzol. E você ganha atualização gratuita
+      enquanto a gente existir.
+    related_objections: [OBJ-007]
+
+  - id: OBJ-017
+    categoria: timing-adiamento  # componente secundário: preco
+    vertical: universal
+    objection: "Vou esperar uma promoção melhor."
+    triggers: ["esperar promoção", "black friday", "fica mais barato depois", "vou aguardar"]
+    severity: medium
+    timing: [close, cta]
+    neutralization_strategy: scarcity-real
+    template: |
+      Posso te garantir agora: esse é o menor preço que esse método já teve.
+      Não vai ter Black Friday menor. Não vai ter aniversário menor.
+      Quem espera promoção paga mais caro lá na frente — e perde os meses
+      que poderia estar faturando.
+    related_objections: [OBJ-001, OBJ-005]
+
+  - id: OBJ-018
+    categoria: autoridade-externa
+    vertical: universal
+    objection: "Não confio em vender pela internet, gosto do tradicional."
+    triggers: ["não confio em internet", "prefiro tradicional", "boca a boca", "indicação"]
+    severity: low
+    timing: [body, ump]
+    neutralization_strategy: bridge-to-familiar
+    template: |
+      Tudo bem. Continua com o tradicional. A internet só amplifica o que já funciona.
+      Se boca a boca te traz 2 cliente por mês, copy bem feita te traz 20.
+      Mesmo cliente, mesma confiança — só que em escala. É a indicação automatizada.
+    related_objections: [OBJ-006]
+
+  - id: OBJ-019
+    categoria: diferenciacao
+    vertical: infoproduto
+    objection: "Meu produto é serviço, não dá pra rodar VSL nisso."
+    triggers: ["sou serviço", "presto serviço", "não vendo produto", "sou consultor"]
+    severity: medium
+    timing: [body, ump]
+    neutralization_strategy: specific-cases
+    template: |
+      Pelo contrário. VSL é o que melhor converte serviço de alto ticket.
+      Advogado, dentista, terapeuta, arquiteto, consultor — todos esses
+      transformam VSL em agendamento. A gente tem template específico pra
+      serviço, não copia e cola de produto.
+    related_objections: [OBJ-006]
+
+  - id: OBJ-020
+    categoria: timing-adiamento
+    vertical: infoproduto
+    objection: "Não sei se tenho público pra rodar isso ainda."
+    triggers: ["não tenho público", "sem audiência", "começando do zero", "sem seguidor"]
+    severity: medium
+    timing: [body, ump]
+    neutralization_strategy: traffic-included
+    template: |
+      Bom — porque o método não depende de audiência. A gente roda com tráfego pago,
+      do zero, e ensina como fazer. Anúncio de R$ 20 por dia, sem precisar de seguidor,
+      sem precisar de fama. [CASE REAL do briefing — ex.: aluno que começou com 0 seguidores
+      e o resultado real que teve no primeiro mês].
+    related_objections: [OBJ-018]
+
+  - id: OBJ-021
+    categoria: autoridade-externa
+    vertical: suplemento
+    objection: "Meu médico disse que não preciso disso."
+    triggers: ["meu médico", "médico disse", "não preciso", "profissional disse", "orientação médica"]
+    severity: critical
+    timing: [body, ump, close]
+    neutralization_strategy: authority-complement
+    template: |
+      E ele tem razão em ser cauteloso — é o trabalho dele.
+      Só que o método não briga com o seu médico, ele soma.
+      A recomendação dele é o piso: o mínimo pra não ter problema.
+      O que a gente entrega é o teto: o extra pra quem quer resultado de verdade,
+      não só ausência de doença. Leva pra ele, pergunta se atrapalha. Não atrapalha.
+    related_objections: [OBJ-022, OBJ-013]
+
+  - id: OBJ-022
+    categoria: ceticismo-produto
+    vertical: suplemento
+    objection: "Isso não é absorvido pelo corpo, não chega onde precisa."
+    triggers: ["não é absorvido", "não chega", "corpo não absorve", "não funciona no organismo", "é eliminado"]
+    severity: critical
+    timing: [body, ump]
+    neutralization_strategy: mechanism-explained
+    template: |
+      Essa dúvida é justíssima — e é exatamente por isso que a fórmula importa.
+      O problema não é o ingrediente, é a forma como ele é entregue.
+      Ingrediente cru o corpo até descarta mesmo. Por isso a gente usa a versão
+      que já vem quebrada no tamanho que o organismo reconhece e aproveita.
+      Não é sobre tomar mais. É sobre tomar no formato que o corpo deixa entrar.
+    related_objections: [OBJ-023, OBJ-013]
+
+  - id: OBJ-023
+    categoria: ceticismo-produto
+    vertical: suplemento
+    objection: "Já usei um parecido antes e não senti diferença nenhuma."
+    triggers: ["já usei", "já tomei", "não senti diferença", "usei antes", "não notei nada"]
+    severity: critical
+    timing: [ump, close]
+    neutralization_strategy: prior-failure-reframe
+    template: |
+      Acredito em você — e provavelmente não foi culpa sua.
+      Três coisas derrubam qualquer resultado: dose baixa demais, tempo curto demais,
+      e formato que o corpo não aproveita. A maioria peca nos três ao mesmo tempo.
+      Aqui a dose é a certa, o prazo é claro, e o formato é o que absorve.
+      Você não falhou. Você usou a versão errada. Essa é a versão que faltava.
+    related_objections: [OBJ-022, OBJ-015]
+
+  - id: OBJ-024
+    categoria: preco
+    vertical: suplemento
+    objection: "Eu esqueço de tomar todo dia, e ainda é caro manter."
+    triggers: ["esqueço de tomar", "não mantenho rotina", "caro manter", "todo dia", "não consigo manter"]
+    severity: high
+    timing: [body, ump, close]
+    neutralization_strategy: habit-and-cost
+    template: |
+      Justo. Se depende de força de vontade todo dia, qualquer um desiste.
+      Por isso o segredo é ancorar num hábito que você já tem — junto do café,
+      escova de dente, o que for. Vira automático em 3 dias.
+      E sobre o custo: faz a conta por dia. Dá menos que um cafezinho.
+      Caro é gastar com coisa que você esquece. Barato é o que você mantém sem pensar.
+    related_objections: [OBJ-001, OBJ-004]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ESTRATÉGIAS DE NEUTRALIZAÇÃO (referência)
+# ─────────────────────────────────────────────────────────────────────────────
+neutralization_strategies:
+  chef-analogy: "Compara ferramenta crua vs ferramenta + método"
+  anchor-and-explain: "Reconhece a objeção, ancora preço alto, justifica preço atual"
+  cost-of-delay: "Mostra o custo de NÃO agir agora"
+  time-reframe: "Reposiciona tempo como investimento curto, não esforço longo"
+  urgency-justified: "Justifica escassez com motivo real"
+  specific-cases: "Lista casos reais que quebram a objeção"
+  opportunity-cost: "Mostra o custo de tentar sozinho"
+  reverse-skill: "Transforma a fraqueza em vantagem pro método"
+  risk-reversal: "Coloca todo o risco no vendedor (garantia)"
+  leverage-existing: "Mostra que aproveita o que o lead já tem"
+  simplification: "Reduz a percepção de complexidade"
+  effort-vs-reward: "Reconhece esforço, mas mostra ROI claro"
+  social-proof-stack: "Empilha provas (números, casos, avaliações)"
+  differentiation: "Mostra o que faz esse método diferente"
+  future-proof: "Garante longevidade do método"
+  scarcity-real: "Justifica escassez genuína de preço"
+  bridge-to-familiar: "Conecta o novo com o que o lead já confia"
+  traffic-included: "Mostra que tráfego/público vem incluso"
+  authority-complement: "Não confronta a autoridade contrária, posiciona o método como complemento"
+  mechanism-explained: "Explica o mecanismo de absorção/funcionamento para quebrar ceticismo técnico"
+  prior-failure-reframe: "Atribui a falha anterior a dose/tempo/formato, não ao lead nem à categoria"
+  habit-and-cost: "Ancora o uso num hábito existente e dilui o custo em valor diário"

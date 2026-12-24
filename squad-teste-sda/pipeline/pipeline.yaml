@@ -1,0 +1,390 @@
+# =============================================================================
+# PIPELINE — MÁQUINA DE ADS MILIONÁRIOS v2.0.0
+# FUNDAÇÃO (1x por campanha) + PRODUÇÃO EM LOTE (por rodada) + ITERAÇÃO (/rodada)
+# Detalhe operacional de cada step em pipeline/steps/<id>.md
+# Critérios completos dos gates (GA-01..GA-10) em pipeline/protocols/gates.md
+# =============================================================================
+
+name: Pipeline Máquina de ADS Milionários
+description: >
+  Pipeline de produção de anúncios em lote (imagem + vídeo) em 3 fases:
+  FUNDAÇÃO (steps 01-04, 1x por campanha — inclui o step-03b de modelagem de
+  arquitetura do Estêvão entre Helena e o C2), PRODUÇÃO EM LOTE (steps 05-12,
+  1x por rodada) e ITERAÇÃO pós-métricas (steps R1-R3, via /rodada).
+  5 checkpoints (C1-C5), 10 gates automáticos (GA-01..GA-10), 4 modos de
+  execução. Matriz cruza {ângulo × arquétipo (esqueleto do Estêvão) × formato × hook}. Saída exclusiva:
+  anúncios de imagem e vídeo — lotes de 30-50+ variações, hook bank de 80+ hooks
+  antes de qualquer peça, iteração kill/scale/iterate por rodada (modo ANDROMEDA
+  no diagnóstico: mexer no formato/arquétipo, não na promessa — Loop de Morte).
+version: 2.0.0
+
+steps_dir: pipeline/steps/
+
+# === SEMÂNTICA DE RODADA (rodada-NN) ===
+# Todo path "output/rodada-NN/" é resolvido em RUNTIME a partir do STATE.json:
+# NN = campo rodada_atual formatado com 2 dígitos (1 -> rodada-01, 2 -> rodada-02).
+# O diretório da rodada corrente também está gravado em rodadas[].outputs_dir.
+rodada:
+  dir_pattern: output/rodada-NN/
+  resolucao: "NN = STATE.json -> rodada_atual, com 2 dígitos (1 -> 01)"
+  persistentes:                       # vivem na raiz de output/, FORA de rodada-NN/, sobrevivem entre rodadas
+    - output/hook-bank.md             # status por hook (novo/em-teste/vencedor/perdedor/descartado) + métrica que o julgou
+    - output/aprendizados.md          # log de decisões do tráfego (append no step-R2)
+    - output/fundacao/                # refeita só se diagnóstico de rodada indicar exaustão de ângulo
+
+phases:
+  # ===========================================================================
+  # FASE 1 — FUNDAÇÃO (executa 1x por campanha)
+  # ===========================================================================
+  - id: FUNDACAO
+    name: "Fundação"
+    frequencia: "1x por campanha"
+    steps:
+      - id: step-01-diagnostico-checkpoint
+        agent: capitao
+        checkpoint: C1
+        gates: [GA-01]                # acionado aqui: pergunta 2 exige link/material do destino do clique
+        protocol: pipeline/protocols/diagnostico-briefing.md
+        inputFile: null               # conversa com o comandante — 8 perguntas do diagnóstico
+        outputFile: output/fundacao/briefing-calibrado.md
+
+      - id: step-02-recon
+        agent: recon
+        gates: [GA-01]                # validado aqui: destino-do-clique.md com os 5 campos obrigatórios
+        inputFile: output/fundacao/briefing-calibrado.md
+        outputFile:
+          - output/fundacao/recon-criativos.md
+          - output/fundacao/avatar-verbatim.md
+          - output/fundacao/destino-do-clique.md
+
+      - id: step-03-mapa-de-angulos
+        agent: angle-strategist
+        inputFile:
+          - output/fundacao/briefing-calibrado.md
+          - output/fundacao/recon-criativos.md
+          - output/fundacao/avatar-verbatim.md
+          - output/fundacao/destino-do-clique.md
+        outputFile:
+          - output/fundacao/mapa-de-angulos.md
+          - output/fundacao/brief-de-criativos.md   # inclui dimensionamento da matriz (quantas peças, formatos, ângulos)
+        # NOTA: a matriz ganha as dimensões FORMATO (coluna explícita, formatos-criativos.yaml)
+        #       e ARQUÉTIPO (o esqueleto validado por ângulo — modelado no step-03b pelo Estêvão).
+
+      - id: step-03b-modelagem-arquitetura
+        agent: structure-modeler       # 🏛️ Estêvão Estrutura — modela arquiteturas validadas entre Helena e C2
+        inputFile:
+          - output/fundacao/brief-de-criativos.md
+          - output/fundacao/mapa-de-angulos.md
+          - output/fundacao/destino-do-clique.md
+          - output/fundacao/avatar-verbatim.md
+        outputFile:
+          - output/fundacao/blueprints-arquitetura.md   # esqueletos beat-a-beat por ângulo × arquétipo × formato (um blueprint por peça-mãe; 4 invariantes marcados; slot de hook variável)
+
+      - id: step-04-aprovar-estrategia-checkpoint
+        agent: capitao
+        checkpoint: C2                # research + ângulos + ARQUITETURAS + formatos + matriz aprovados JUNTOS
+        inputFile:
+          - output/fundacao/recon-criativos.md
+          - output/fundacao/avatar-verbatim.md
+          - output/fundacao/destino-do-clique.md
+          - output/fundacao/mapa-de-angulos.md
+          - output/fundacao/blueprints-arquitetura.md   # arquiteturas modeladas pelo Estêvão (step-03b)
+          - output/fundacao/brief-de-criativos.md
+        outputFile: STATE.json        # pipeline.checkpoints_approved += C2
+
+  # ===========================================================================
+  # FASE 2 — PRODUÇÃO EM LOTE (executa 1x por rodada N)
+  # ===========================================================================
+  - id: PRODUCAO
+    name: "Produção em Lote"
+    frequencia: "1x por rodada (rodada N)"
+    steps:
+      - id: step-05-hook-bank
+        agent: hook-master
+        gates: [GA-02]                # >=80 hooks / >=10 categorias / >=5 por categoria / 0 duplicatas / >=3 por awareness
+        inputFile:
+          - output/fundacao/mapa-de-angulos.md
+          - output/fundacao/brief-de-criativos.md
+          - output/fundacao/avatar-verbatim.md
+        outputFile: output/hook-bank.md   # PERSISTENTE — raiz de output/, fora de rodada-NN/
+
+      - id: step-06-aprovar-hooks-checkpoint
+        agent: capitao
+        checkpoint: C3                # comandante poda categorias e marca favoritos
+        skip_in_modes: [rodada]       # em rodada N a poda de hooks já foi aprovada no C5 (escopo podado)
+        inputFile: output/hook-bank.md
+        outputFile: output/hook-bank.md   # atualizado com poda + favoritos; registro em STATE.json
+
+      - id: step-07-scripts-video
+        agent: video-scripter
+        parallel_with: step-08-ads-imagem
+        skip_in_modes: [imagem_only]
+        gates: [GA-03]                # avaliado sobre o lote combinado (07 + 08)
+        inputFile:
+          - output/hook-bank.md
+          - output/fundacao/brief-de-criativos.md
+          - output/fundacao/avatar-verbatim.md
+          - output/fundacao/destino-do-clique.md
+          - output/fundacao/blueprints-arquitetura.md   # esqueleto beat-a-beat do Estêvão (handoff step-03b -> produção)
+        outputFile: output/rodada-NN/scripts-video.md
+
+      - id: step-08-ads-imagem
+        agent: static-creator
+        parallel_with: step-07-scripts-video
+        skip_in_modes: [video_only]
+        gates: [GA-03]                # avaliado sobre o lote combinado (07 + 08)
+        inputFile:
+          - output/hook-bank.md
+          - output/fundacao/brief-de-criativos.md
+          - output/fundacao/destino-do-clique.md
+          - output/fundacao/mapa-de-angulos.md
+          - output/fundacao/blueprints-arquitetura.md   # esqueleto beat-a-beat do Estêvão (handoff step-03b -> produção)
+        outputFile: output/rodada-NN/ads-imagem.md
+
+      - id: step-09-review-lote
+        agent: reviewer
+        gates: [GA-04, GA-05, GA-06, GA-09, GA-10]  # anti-IA + compliance/claims + congruência (GA-06 PRIMÁRIO) + congruência estrutural + essenciais Makepeace
+        inputFile:
+          - output/rodada-NN/scripts-video.md
+          - output/rodada-NN/ads-imagem.md
+          - output/fundacao/destino-do-clique.md
+          - output/fundacao/blueprints-arquitetura.md   # espinha modelada pelo Estêvão — referência do GA-09 (os 4 invariantes)
+        outputFile: output/rodada-NN/review-vera.md   # verdicts por peça: APPROVE / FIX / KILL
+
+      - id: step-10-matriz-e-lancamento
+        agent: test-strategist
+        gates: [GA-07]                # toda peça com ID R{rodada}-{angulo}-{formato}-{hook}
+        inputFile:
+          - output/rodada-NN/review-vera.md
+          - output/rodada-NN/scripts-video.md
+          - output/rodada-NN/ads-imagem.md
+          - output/fundacao/brief-de-criativos.md
+          - output/fundacao/blueprints-arquitetura.md   # arquétipo por peça-mãe — eixo de teste da matriz
+        outputFile:
+          - output/rodada-NN/matriz-de-teste.md
+          - output/rodada-NN/plano-de-lancamento.md   # budget, estrutura de campanha, thresholds 800-1000 cliques, pares safe/intrigante
+        # NOTA: a matriz cruza {ângulo × arquétipo (esqueleto do Estêvão) × formato × hook}. FORMATO (formatos-criativos.yaml,
+        #       15 formatos + Reaction Ads) e ARQUÉTIPO (esqueleto do step-03b) são eixos explícitos de teste;
+        #       priorizar esqueletos de maior escala provada. Modo ANDROMEDA: volume de teste (50+/semana) vence intuição.
+
+      - id: step-11-entrega-checkpoint
+        agent: capitao
+        checkpoint: C4                # RESUMO-RODADA + entrega do lote ao comandante
+        inputFile:
+          - output/rodada-NN/scripts-video.md
+          - output/rodada-NN/ads-imagem.md
+          - output/rodada-NN/review-vera.md
+          - output/rodada-NN/matriz-de-teste.md
+          - output/rodada-NN/plano-de-lancamento.md
+        outputFile: output/rodada-NN/RESUMO-RODADA.md
+
+      - id: step-12-standby-metricas
+        agent: capitao
+        inputFile: output/rodada-NN/plano-de-lancamento.md
+        outputFile: STATE.json        # pipeline.status = WAITING_METRICS; rodadas[N].status = WAITING_METRICS
+        # Instrui o comandante: O QUE coletar (template de pipeline/protocols/leitura-de-metricas.md)
+        # e QUANDO voltar (thresholds do GA-08: >=800-1000 cliques OU >=72h com spend mínimo do plano).
+        # Retorno via /rodada.
+
+  # ===========================================================================
+  # FASE 3 — ITERAÇÃO (executa via /rodada, com métricas em mãos)
+  # ===========================================================================
+  - id: ITERACAO
+    name: "Iteração"
+    trigger: "/rodada — exige STATE.json com pipeline.status = WAITING_METRICS"
+    steps:
+      - id: step-R1-importar-metricas
+        agent: test-strategist
+        gates: [GA-08]                # >=800-1000 cliques agregados OU >=72h com spend mínimo
+        inputFile: null               # métricas coladas pelo comandante (formato: pipeline/protocols/leitura-de-metricas.md)
+        outputFile: output/rodada-NN/metricas-importadas.md
+
+      - id: step-R2-diagnostico-performance
+        agent: test-strategist
+        inputFile:
+          - output/rodada-NN/metricas-importadas.md
+          - output/rodada-NN/matriz-de-teste.md
+          - output/hook-bank.md
+        outputFile:
+          - output/rodada-NN/diagnostico-performance.md   # verdict por peça: KILL / SCALE / ITERATE
+          - output/aprendizados.md                        # PERSISTENTE — append de decisões e padrões
+          - output/hook-bank.md                           # PERSISTENTE — status por hook atualizado (vencedor/perdedor + métrica)
+        # NOTA (modo ANDROMEDA — andromeda-destilado.md): kill 24h sem conversão; CAC alvo < 1/3 LTV.
+        #   Loop de Morte (metodo-vvn-destilado.md): criativo morrendo por inflação de promessa -> mexer no
+        #   FORMATO/ARQUÉTIPO, não na promessa. Exaustão de arquétipo re-convoca o Estêvão (step-03b) no C5.
+
+      - id: step-R3-direcao-checkpoint
+        agent: capitao
+        checkpoint: C5                # comandante decide a direção da próxima rodada
+        inputFile:
+          - output/rodada-NN/diagnostico-performance.md
+          - output/aprendizados.md
+        outputFile: STATE.json        # decisão registrada; rodada_atual += 1; novo output/rodada-NN/ criado
+        # Opções apresentadas no C5:
+        #   (a) iterar vencedores    -> volta ao step-05 com escopo podado (rota default)
+        #   (b) novo ângulo          -> Helena refaz step-03 (+ Estêvão step-03b) antes do step-05
+        #   (c) novo recon           -> Rita refaz step-02 antes do step-03
+        #   (d) escalar              -> Dante replaneja budget direto no step-10
+        #   (e) nova arquitetura     -> exaustão de arquétipo (Loop de Morte): Estêvão refaz step-03b
+        #                               (troca de esqueleto/formato mantendo a promessa) antes do step-05
+        next: step-05-hook-bank
+
+# === CHECKPOINTS (aprovação humana obrigatória) ===
+# Rodada 1: C1 + C2 + C3 + C4 (4 checkpoints).
+# Rodada N (via /rodada): C5 + C4 (2 checkpoints) — C3 é pulado porque a poda
+# de hooks da rodada N já foi aprovada no C5 (escopo podado).
+checkpoints:
+  C1: step-01-diagnostico-checkpoint          # briefing calibrado (8 perguntas)
+  C2: step-04-aprovar-estrategia-checkpoint   # research + ângulos + arquiteturas + formatos + matriz JUNTOS
+  C3: step-06-aprovar-hooks-checkpoint        # poda de categorias + favoritos do hook-bank
+  C4: step-11-entrega-checkpoint              # RESUMO-RODADA + entrega do lote
+  C5: step-R3-direcao-checkpoint              # direção da próxima rodada
+
+# === GATES AUTOMÁTICOS (sem aprovação humana — critérios numéricos) ===
+# Critérios completos e procedimento de bloqueio em pipeline/protocols/gates.md.
+# Toda avaliação de gate é registrada em STATE.json -> pipeline.gates_log.
+gates:
+  - id: GA-01
+    name: "Destino caracterizado"
+    location: "step-01 -> step-02"
+    check: >
+      output/fundacao/destino-do-clique.md existe com 5 campos: URL/material do
+      destino, mecanismo, promessa, awareness assumido e CTA (tease vs direto).
+      A pergunta 2 do diagnóstico coleta o link/material; Rita valida e
+      caracteriza no step-02.
+    blocks: >
+      Pipeline não avança ao step-03 sem destino caracterizado — sem ele Helena
+      não mapeia ângulos e Vera não valida congruência (GA-06).
+
+  - id: GA-02
+    name: "Volume de hooks"
+    location: step-05-hook-bank
+    check: >
+      >=80 hooks, >=10 categorias psicológicas, >=5 hooks por categoria,
+      0 duplicatas semânticas, >=3 hooks por nível de awareness.
+    degraded_minimum: "60 hooks / 8 categorias — apenas com justificativa registrada em STATE.json (pipeline.gates_log)"
+    blocks: "step-06 (C3) não abre com hook-bank abaixo do mínimo"
+
+  - id: GA-03
+    name: "Variação do lote"
+    location: "step-07 + step-08 (lote combinado)"
+    check: >
+      Cumpre a matriz aprovada no C2: >=30 peças (ou o nº dimensionado no
+      brief-de-criativos), >=3 ângulos distintos, cada vídeo com >=3 hooks
+      alternativos sobre o mesmo corpo, cada peça "intrigante" pareada com
+      versão "safe".
+    blocks: "step-09 não inicia review de lote incompleto"
+    note: "em modo imagem_only/video_only o gate avalia apenas o formato produzido"
+
+  - id: GA-04
+    name: "Anti-IA"
+    location: step-09-review-lote
+    check: >
+      Filtro de autenticidade (pipeline/data/anti-ia-blacklist.yaml, 131 termos)
+      aplicado em 100% das peças do lote.
+    blocks: >
+      Peça com falha -> verdict FIX; >20% do lote com falha -> lote INTEIRO
+      devolvido ao autor (Vitor ou Sofia) antes do scoring.
+
+  - id: GA-05
+    name: "Compliance/claims"
+    location: step-09-review-lote
+    check: >
+      Todo claim com fonte no claims-map; zero termos proibidos
+      (pipeline/data/compliance-claims.yaml, por plataforma x nicho);
+      before/after e atributos pessoais checados para Meta.
+    blocks: "Peça com claim sem fonte ou termo proibido -> FIX ou KILL; não segue ao step-10"
+
+  - id: GA-06
+    name: "Congruência criativo->destino"
+    location: step-09-review-lote
+    primary: true                     # GATE PRIMÁRIO ESTRUTURANTE (Teoria do Ecossistema COPY 10X) — decide "vender o clique vs vender a solução"
+    check: >
+      Mesmo mecanismo/promessa de output/fundacao/destino-do-clique.md;
+      awareness do criativo <= awareness da página de destino; CTA compatível
+      (tease vs direto).
+    blocks: "Peça incongruente -> FIX; não entra na matriz de teste"
+
+  - id: GA-07
+    name: "Nomenclatura"
+    location: step-10-matriz-e-lancamento
+    check: >
+      Toda peça com ID único no formato R{rodada}-{angulo}-{formato}-{hook}
+      (pipeline/protocols/nomenclatura.md).
+    blocks: "Peça sem ID não entra no plano de lançamento"
+
+  - id: GA-08
+    name: "Dados mínimos"
+    location: step-R1-importar-metricas
+    check: >
+      >=800-1000 cliques agregados no lote OU >=72h no ar com o spend mínimo
+      definido no plano de lançamento.
+    blocks: >
+      Sem dados mínimos -> declarar "dados insuficientes — aguardar" e manter
+      pipeline.status = WAITING_METRICS; step-R2 não roda.
+
+  - id: GA-09
+    name: "Congruência estrutural"
+    location: step-09-review-lote
+    check: >
+      O script tem os 4 INVARIANTES dos campeões (arquiteturas-validadas.md
+      §SÍNTESE), conferidos contra output/fundacao/blueprints-arquitetura.md:
+      (1) hook contrarian/curiosidade que quebra uma crença/expectativa nos
+      primeiros 3s, (2) invalidação de soluções antes de vender, (3) mecanismo
+      nomeado (MUP e/ou MSOL), (4) prova + inimigo comum + escassez no fecho.
+    blocks: >
+      Ausência de qualquer um dos 4 invariantes -> flag "risco de virar ❌"
+      (congruência estrutural) -> verdict FIX; monólogo emocional sem espinha reprova.
+
+  - id: GA-10
+    name: "Essenciais Makepeace"
+    location: step-09-review-lote
+    check: >
+      A peça cobre os 4 essenciais (makepeace-killer-e-falhas.md, seção
+      "OS 4 CRITÉRIOS ESSENCIAIS"): desejo + USP (proposta única) + urgência +
+      ação (CTA claro).
+    blocks: "Peça que falha em qualquer um dos 4 essenciais -> FIX; não entra na matriz de teste"
+
+protocols:
+  - pipeline/protocols/delegacao.md
+  - pipeline/protocols/diagnostico-briefing.md
+  - pipeline/protocols/gates.md
+  - pipeline/protocols/filtro-autenticidade.md
+  - pipeline/protocols/voice-instillation-lite.md
+  - pipeline/protocols/nomenclatura.md
+  - pipeline/protocols/leitura-de-metricas.md
+
+agents_active:
+  - capitao (Capitão 🎖️ — Tier 0: diagnóstico, checkpoints C1-C5, gestão de rodadas, RESUMO-RODADA)
+  - recon (Rita Radar 📡 — recon em 5 frentes + caracterização do destino do clique)
+  - angle-strategist (Helena Ângulo 🧭 — mapa de ângulos, brief de criativos, dimensionamento da matriz)
+  - structure-modeler (Estêvão Estrutura 🏛️ — modela arquiteturas validadas em blueprints beat-a-beat, step-03b)
+  - hook-master (Gustavo Gancho 🪝 — hook bank 80+ e curadoria entre rodadas)
+  - video-scripter (Vitor Vídeo 🎬 — scripts de vídeo com shot list e tempos)
+  - static-creator (Sofia Estática 🖼️ — ads de imagem como peça atômica)
+  - test-strategist (Dante Dados 🎯 — matriz, nomenclatura, plano de lançamento, diagnóstico)
+  - reviewer (Vera Veredito 🛡️ — review por lote: GA-04, GA-05, GA-06 (PRIMÁRIO), GA-09, GA-10)
+
+# === MODOS DE EXECUÇÃO ===
+modes:
+  default:
+    description: "Campanha nova: FUNDAÇÃO (01-04) + PRODUÇÃO (05-12) — rodada 01, vídeo + imagem"
+    entry: step-01-diagnostico-checkpoint
+    skips: []
+  imagem_only:
+    description: "Só anúncios de imagem — pula step-07 (scripts-video); GA-03 avaliado só sobre imagem"
+    entry: step-01-diagnostico-checkpoint
+    skips: [step-07-scripts-video]
+  video_only:
+    description: "Só anúncios de vídeo — pula step-08 (ads-imagem); GA-03 avaliado só sobre vídeo"
+    entry: step-01-diagnostico-checkpoint
+    skips: [step-08-ads-imagem]
+  rodada:
+    description: >
+      Iteração pós-métricas (/rodada): entra em step-R1 -> R2 -> R3 (C5) e volta
+      ao step-05 com escopo podado. Exige STATE.json com pipeline.status =
+      WAITING_METRICS. Pula step-06 (C3): a poda de hooks da rodada N é aprovada
+      no C5.
+    entry: step-R1-importar-metricas
+    skips: [step-06-aprovar-hooks-checkpoint]
+    on_c5_approval: "rodada_atual += 1; cria novo output/rodada-NN/; volta ao step-05-hook-bank"

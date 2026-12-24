@@ -1,0 +1,292 @@
+# benchmarks-ads.yaml
+# Propósito: Benchmarks NUMÉRICOS de criativos de anúncio (retenção de vídeo,
+# volume/critérios de teste, custo por aquisição e duração por formato).
+# Todo valor traz a citação da fonte original como comentário # [fonte: EXTRACT-...].
+# Usado por: Dante Dados (test-strategist — thresholds de kill/scale/iterate e
+# dimensionamento da matriz), Vera Veredito (reviewer — validação de specs e
+# critérios numéricos no GA-04/05/06), Capitão (capitao — calibração do briefing
+# e leitura de gates GA-02/GA-03/GA-08).
+# Quando consumir: no step-01 (calibrar meta de CPA/CPL), step-10 (matriz de teste
+# e plano de lançamento) e steps R1-R2 (diagnóstico de performance da rodada).
+
+version: "1.1"
+language: "pt-BR"
+grupos: ["retencao_video", "teste", "custo", "cpc_medianas_br", "duracao_por_formato"]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GRUPO 1: RETENÇÃO DE VÍDEO
+# Réguas de watch time, hook rate e janelas críticas de atenção.
+# ─────────────────────────────────────────────────────────────────────────────
+retencao_video:
+
+  watch_time_medio_do_criativo:
+    fraco_segundos: 22        # [fonte: EXTRACT-MOD-14-16.md] SleepGram: 22s antes do re-hook
+    bom_segundos: 54          # [fonte: EXTRACT-MOD-14-16.md] LiveWave v2: 54s
+    excelente_segundos: 120   # [fonte: EXTRACT-MOD-14-16.md] PetJoy: 2 minutos (maior watch time médio)
+    regra: "22s é fraco, 54s bom, 2min excelente — baliza de watch time médio de vídeo-ads"  # [fonte: EXTRACT-MOD-14-16.md]
+
+  case_pivo_de_hook_sleepgram:
+    watch_time_inicial_segundos: 22          # [fonte: EXTRACT-MOD-14-16.md]
+    breakeven_ad_spend_usd: 60000            # [fonte: EXTRACT-MOD-14-16.md] breakeven em $60k de ad spend
+    roi_pos_rehook_pct: 94                   # [fonte: EXTRACT-MOD-14-16.md] ROI foi a 94% no dia seguinte ao re-hook
+    dias_ate_esgotar_estoque: 3              # [fonte: EXTRACT-MOD-14-16.md] produto esgotou em 3 dias
+    licao: "Trocar APENAS o hook transforma a economia da campanha — iterar hook antes de matar o corpo"  # [fonte: EXTRACT-MOD-14-16.md]
+
+  matematica_do_hook_rate:
+    hook_rate_base_pct: 20
+    hook_rate_melhorado_pct: 60
+    efeito: "Hook rate de 20% para 60% TRIPLICA a audiência downstream (1.000 visitantes = 200 vs 600 assistindo o resto)"  # [fonte: EXTRACT-MOD-04-08.md]
+    implicacao: "O hook é a alavanca de maior ROI do criativo"  # [fonte: EXTRACT-MOD-04-08.md]
+
+  janelas_criticas:
+    hook_obrigatorio_primeiros_segundos: "2-4"   # [fonte: EXTRACT-1000-BUYERS.md] hook obrigatório nos primeiros 2-4 segundos do video ad
+    scroll_stopping_hook_segundos: 3             # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md] scroll-stopping hook nos primeiros 3 segundos
+    abertura_decisiva_segundos: "5-15"           # [fonte: EXTRACT-MOD-04-08.md] primeiros 5-15s são críticos
+    micro_lead_janela_segundos: "30-60"          # [fonte: EXTRACT-MOD-04-08.md] 30-60s = micro-lead
+    threshold_de_permanencia: "Quem fica 3-5 min provavelmente fica 12-15+ min"  # [fonte: EXTRACT-MOD-04-08.md]
+    marcos_de_monitoramento: ["5s", "30s", "2min", "6min", "12-15min", "30min"]  # [fonte: EXTRACT-MOD-04-08.md]
+    primeiros_6s: "Starting 6s must be juicy, assume mute — captions hardcoded"  # [fonte: EXTRACT-MOD-14-16.md]
+    kpi_recomendado: "cost-per-10s-view — 'First 10 seconds is everything'"      # [fonte: EXTRACT-MOD-14-16.md]
+
+  diagnostico_por_curva:
+    regra: "Queda acentuada de watch time nos primeiros segundos = hook ruim; iterar os 3 primeiros segundos"  # [fonte: EXTRACT-MOD-09-13.md]
+    metrica_principal: "watch time curve é a métrica principal a checar em vídeo-ads"  # [fonte: EXTRACT-MOD-09-13.md]
+
+  tiktok_comportamento:
+    compra_ou_sai_em_30s_pct: 8    # [fonte: EXTRACT-MOD-09-13.md] "8% of TikTok traffic buys or bounces in 30 seconds on mobile"
+    decide_em_menos_de_30s_pct: 80 # [fonte: EXTRACT-ZIP-MOD-13-FUNNEL-FACTORS.md] 80% do tráfego TikTok compra ou abandona em < 30s
+    conflito_documentado: "As duas fontes descrevem o MESMO comportamento com números divergentes (8% vs 80%) — não tratar como fatos independentes; usar 80% (EXTRACT-ZIP-MOD-13) como régua operacional, pois é o que sustenta a implicação abaixo, e tratar o 8% como provável erro de transcrição da fonte"
+    implicacao: "Criativo vertical punchy que resolve a decisão nos primeiros segundos (formatos 15s e 30-45s)"  # [fonte: EXTRACT-MOD-09-13.md]
+
+  engajamento_de_player:  # metas de vídeo hospedado — referência para vídeo-ads longos (3-7min)
+    engagement_aos_2min_meta_pct: 33   # [fonte: EXTRACT-MOD-14-16.md] engagement aos 2 minutos: meta >=33%
+    cta_drop_meta_pct: 28              # [fonte: EXTRACT-MOD-14-16.md] CTA drop: meta >=28%
+    fim_do_video_media_pct: 3          # [fonte: EXTRACT-MOD-14-16.md] fim do vídeo: média 3%
+    unmute_medio_pct: 40               # [fonte: EXTRACT-MOD-14-16.md] unmute médio 40% (top 10%: 75%)
+    unmute_top10_pct: 75               # [fonte: EXTRACT-MOD-14-16.md]
+    tempo_medio_ate_unmute_segundos: 7 # [fonte: EXTRACT-MOD-14-16.md]
+    falha_de_autoplay_pct: 6.4         # [fonte: EXTRACT-MOD-14-16.md] autoplay falha ~6,4% — sempre ter thumbnail
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GRUPO 2: TESTE
+# Volumes mínimos, amostras estatísticas e regras de decisão da matriz.
+# ─────────────────────────────────────────────────────────────────────────────
+teste:
+
+  amostra_minima_por_decisao:
+    cliques_minimos: "800-1000"  # [fonte: EXTRACT-EVALDO-S09-11.md] buscar 800-1000 cliques antes de declarar vencedor
+    regra: "Mínimo de 800-1000 cliques por variação antes de matar ou escalar um criativo"  # [fonte: EXTRACT-EVALDO-S09-11.md]
+    contraexemplo: "48 cliques com 7% de conversão NÃO é estatisticamente relevante"        # [fonte: EXTRACT-EVALDO-S09-11.md]
+    metrica_primaria: "taxa de clique (CTR)"                # [fonte: EXTRACT-EVALDO-S09-11.md]
+    metrica_secundaria: "taxa de conversão na landing"      # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  significancia_estatistica_avancada:
+    conversoes_ideais_por_variante: 1000     # [fonte: EXTRACT-MOD-04-08.md] ideal >1.000 conversões por variante quando possível
+    probabilidade_de_vitoria_alvo_pct: 85    # [fonte: EXTRACT-MOD-04-08.md] declarar vencedor com probabilidade de vitória ~85% + timeframe definido
+    metricas_de_video: ["CTR", "3s view", "15s view", "play-through"]  # [fonte: EXTRACT-MOD-04-08.md]
+
+  volume_de_variacoes:
+    ads_por_oferta: "30-50+"    # [fonte: EXTRACT-1000-BUYERS.md] Rudy Mawer: testar 30-50+ ads por oferta
+    erro_comum: "Testar 5-10 ads e parar — 'The biggest mistake I see people making is simply not testing enough ads'"  # [fonte: EXTRACT-1000-BUYERS.md]
+    criativos_por_rodada: "10-30"  # [fonte: EXTRACT-MOD-09-13.md] checklist operacional: rodar ~10-30 criativos por rodada de teste
+    o_que_testar: ["ângulos", "copy", "criativos"]  # [fonte: EXTRACT-1000-BUYERS.md] testar e depois escalar os top performers
+
+  volume_de_hooks:
+    hooks_minimos_por_criativo: 3      # [fonte: EXTRACT-MOD-04-08.md] testar pelo menos 3 hooks por criativo
+    hooks_por_rodada: "30+"            # [fonte: EXTRACT-MOD-04-08.md] produzir 30+ hooks por rodada
+    micro_leads_equipes_grandes: "100+"  # [fonte: EXTRACT-MOD-04-08.md] equipes grandes testam 100+ micro-leads
+    referencia_maxima_testada: 130     # [fonte: EXTRACT-MOD-04-08.md] Dario testou ~130 micro-leads
+    hook_bank_pre_escrita:
+      hooks_minimos: "80-90"           # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md] banco de no mínimo 80-90 hooks ANTES de escrever
+      categorias_psicologicas: "10-12" # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+      referencias: "Airbnb: 90+ hooks em 12 categorias; Blood Sugar: 80+ hooks em 13 categorias"  # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+    nunca_lancar_com_1_hook: "Toda peça nasce com pelo menos 3 variações de hook para teste"  # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+
+  par_safe_intrigante:
+    regra: "Sempre manter uma versão 'safe' ao testar creatives intrigantes — clickbait aumenta clique mas pode reduzir conversão na ponta"  # [fonte: EXTRACT-EVALDO-S09-11.md]
+    fluxo: "Começar safe → provar conversão → só então testar intrigante → escalar apenas o que mantém conversão"  # [fonte: EXTRACT-EVALDO-S09-11.md]
+    proibicao: "Nunca substituir 100% do tráfego por variações clickbait sem validar conversão final"  # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  pre_producao:
+    quotes_emocionais_como_lead: "2-3"     # [fonte: EXTRACT-MOD-01-03.md] testar 2-3 quotes emocionais fortes como aberturas
+    angulos_minimos_da_pesquisa: 3         # [fonte: EXTRACT-MOD-01-03.md] testar ao menos 3 ângulos derivados da pesquisa
+    regra_ump: "Testar UMPs com ads ANTES de construir a VSL longa — o anúncio é o laboratório de validação do mecanismo"  # [fonte: EXTRACT-MOD-01-03.md]
+    headlines_por_briefing: "20+ headlines pelos 13 ângulos (máximo: 100)"  # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  economia_de_variacao:
+    regra: "Cada hook novo muda APENAS as 2 primeiras seções (Hook 0:00-0:15 e Problem Agitation 0:15-1:00); Revelation, Proof e CTA ficam fixos — ~1/3 do script é novo por variação"  # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+
+  regra_do_vencedor:
+    regra: "Repetir a peça vencedora muitas vezes é melhor que testar/criar 50 anúncios diferentes"  # [fonte: EXTRACT-EVALDO-S01-04.md]
+    filosofia: "O mercado é a verdade final — começar safe, respeitar amostras mínimas (800-1000 cliques) e escalar apenas o comprovado"  # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GRUPO 3: CUSTO
+# Benchmarks de CPA/CPL/custo por solicitação e economia de funil que
+# definem o teto de lance dos criativos.
+# ─────────────────────────────────────────────────────────────────────────────
+custo:
+
+  kennedy_custo_por_solicitacao:  # faixas históricas (mala direta) — régua relativa de eficiência de criativo
+    excelencia_usd: 0.40           # [fonte: EXTRACT-EVALDO-S01-04.md] US$0,40 = excelência comprovada
+    bom_usd: 0.85                  # [fonte: EXTRACT-EVALDO-S01-04.md] US$0,85 = bom histórico
+    medio_ruim_usd: "1.20-1.85"    # [fonte: EXTRACT-EVALDO-S01-04.md] US$1,20-1,85 = médio/ruim
+    terrivel_usd: 14.20            # [fonte: EXTRACT-EVALDO-S01-04.md] US$14,20 = terrível (anúncio ineficaz)
+    exemplo_de_economia: "US$100k em mídia a US$1,20/solicitação = 83.334 chances; a US$0,40 = 250.000 chances"  # [fonte: EXTRACT-EVALDO-S01-04.md]
+    formula: "custo por solicitação = gasto de espaço / solicitações"  # [fonte: EXTRACT-EVALDO-S01-04.md]
+
+  cpa_por_awareness:
+    search_alto_intent_usd: 250          # [fonte: EXTRACT-MOD-01-03.md] NAD+/telemed: Google Search (alto intent) CPA ≈ $250
+    baixa_awareness_usd: "1000-2000"     # [fonte: EXTRACT-MOD-01-03.md] ads em awareness baixo: CPA ≈ $1.000-2.000
+    principio: "Education-cost tradeoff: menos awareness = mais educação necessária = maior CAC/CPA"  # [fonte: EXTRACT-MOD-01-03.md]
+
+  cpa_por_jornada:
+    direto_ao_pdp_sem_educacao_usd: "400-500"  # [fonte: EXTRACT-MOD-09-13.md] "you may need to spend $400, $500 on Meta" — CPA direto ao PDP em tráfego frio
+    regra: "Static Ad → Short PDP = CPA muito alto e AOV muito baixo; Static Ad → LONG Advertorial → Short PDP = CPA muito menor e AOV muito maior"  # [fonte: EXTRACT-ZIP-MOD-09-ADVERTORIALS.md]
+    medicao: "Medir CPA e AOV antes e depois de inserir o advertorial na jornada"  # [fonte: EXTRACT-ZIP-MOD-09-ADVERTORIALS.md]
+
+  cpl_referencias_facebook:  # benchmarks reais de captação (Sabri Suby / King Kong)
+    cpl_1_usd: 2.46   # [fonte: EXTRACT-ZIP-MOD-14-UPSELLS.md] $2.46 (3.589 leads)
+    cpl_2_usd: 3.22   # [fonte: EXTRACT-ZIP-MOD-14-UPSELLS.md] $3.22 (1.934 leads)
+    cpl_3_usd: 3.53   # [fonte: EXTRACT-ZIP-MOD-14-UPSELLS.md] $3.53 (2.333 leads)
+    opt_in_page_conversao_pct: "40+"  # [fonte: EXTRACT-ZIP-MOD-14-UPSELLS.md] opt-in page conversion 40%+
+
+  conversao_necessaria_por_aov:  # ilustração, não dogma — calibra CPA-alvo por ticket
+    aov_10_usd_conversao_pct: 35   # [fonte: EXTRACT-MOD-09-13.md] $10 AOV → ~35% de conversão
+    aov_50_usd_conversao_pct: 7    # [fonte: EXTRACT-MOD-09-13.md] $50 AOV → ~7%
+    aov_350_usd_conversao_pct: 1   # [fonte: EXTRACT-MOD-09-13.md] $350 AOV → ~1%
+
+  economia_de_funil_modelo:  # números-modelo para calcular o CAC máximo tolerável
+    cac_exemplo_usd: [100, 120]              # [fonte: EXTRACT-MOD-14-16.md] CAC/CPA = $100 (principal) e $120
+    aov_sem_upsell_usd: 80                   # [fonte: EXTRACT-MOD-14-16.md]
+    aov_com_upsell_usd: 160                  # [fonte: EXTRACT-MOD-14-16.md]
+    cogs_unidade_usd: [20, 40]               # [fonte: EXTRACT-MOD-14-16.md] $20/unidade ($40 quando AOV dobrou)
+    net_profit_transicao: "-$40 → +$20 com upsell; breakeven: CAC $120 + AOV $160 + COGS $40 → $0"  # [fonte: EXTRACT-MOD-14-16.md]
+    implicacao: "Margem incremental de upsell financia CAC mais alto — teto de lance das campanhas"  # [fonte: EXTRACT-MOD-14-16.md]
+
+  conversao_de_pagina_referencia:
+    trafego_frio_baseline_pct: "1.4-1.5"  # [fonte: EXTRACT-MOD-04-08.md] baselines de conversão em tráfego frio
+    case_headline: "Split-test de headline: controle 1,12% → vencedora 1,21% (melhora de 7,41%)"  # [fonte: EXTRACT-MOD-04-08.md]
+
+  case_tiktok_search_ads:
+    novos_clientes_uplift_pct: 188  # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md] StriVectin: +188% de novos clientes
+    roas_uplift_pct: 78             # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md] +78% de uplift em ROAS no período de teste
+    uso: "Benchmark piloto ao definir metas de CAC/ROAS em lançamentos (skincare)"  # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GRUPO 3B: CPC MEDIANAS BR
+# Medianas de CPC (custo por clique, R$) por plataforma × macro-nicho no
+# mercado brasileiro. Usadas como FALLBACK na matemática da matriz
+# (dimensionar-matriz / P7 do briefing) quando o comandante NÃO informa CPC.
+# REGRA DE PRECEDÊNCIA (inegociável):
+#   CPC informado pelo comandante > CPC de campanha anterior do mesmo
+#   produto/conta > mediana desta tabela.
+# O CPC REAL do cliente SEMPRE prevalece sobre qualquer valor daqui — assim
+# que a primeira rodada roda, o CPC observado substitui a mediana em todos
+# os cálculos seguintes.
+# ─────────────────────────────────────────────────────────────────────────────
+cpc_medianas_br:
+
+  regra_de_uso: "Fallback apenas. Precedência: CPC informado (P7) > CPC de campanha anterior > mediana desta tabela. CPC real observado na rodada substitui a mediana imediatamente."
+  moeda: "BRL"
+  atualizado_em: "2026-07"
+
+  meta:  # Facebook + Instagram (feed/reels, tráfego frio, leilão padrão)
+    saude_suplemento:
+      mediana_cpc_brl: 2.00        # [padrao-de-mercado, calibrar com dados próprios]
+      faixa_cpc_brl: "1.50-3.00"   # [padrao-de-mercado, calibrar com dados próprios]
+    info_educacao:
+      mediana_cpc_brl: 1.80        # [padrao-de-mercado, calibrar com dados próprios]
+      faixa_cpc_brl: "1.20-2.50"   # [padrao-de-mercado, calibrar com dados próprios]
+    ecommerce_fisico:
+      mediana_cpc_brl: 1.20        # [padrao-de-mercado, calibrar com dados próprios]
+      faixa_cpc_brl: "0.80-2.00"   # [padrao-de-mercado, calibrar com dados próprios]
+    servicos:
+      mediana_cpc_brl: 2.50        # [padrao-de-mercado, calibrar com dados próprios]
+      faixa_cpc_brl: "1.50-4.00"   # [padrao-de-mercado, calibrar com dados próprios]
+
+  tiktok:  # in-feed, tráfego frio — CPC tipicamente menor que Meta no BR
+    saude_suplemento:
+      mediana_cpc_brl: 1.00        # [padrao-de-mercado, calibrar com dados próprios]
+      faixa_cpc_brl: "0.70-1.50"   # [padrao-de-mercado, calibrar com dados próprios]
+    info_educacao:
+      mediana_cpc_brl: 0.90        # [padrao-de-mercado, calibrar com dados próprios]
+      faixa_cpc_brl: "0.60-1.40"   # [padrao-de-mercado, calibrar com dados próprios]
+    ecommerce_fisico:
+      mediana_cpc_brl: 0.70        # [padrao-de-mercado, calibrar com dados próprios]
+      faixa_cpc_brl: "0.50-1.20"   # [padrao-de-mercado, calibrar com dados próprios]
+    servicos:
+      mediana_cpc_brl: 1.20        # [padrao-de-mercado, calibrar com dados próprios]
+      faixa_cpc_brl: "0.80-2.00"   # [padrao-de-mercado, calibrar com dados próprios]
+
+  mapeamento_de_nicho:  # como classificar o produto do comandante num macro-nicho
+    saude_suplemento: "suplementos, emagrecimento, encapsulados, saúde física"
+    info_educacao: "infoprodutos, cursos, mentorias, expert/DR"
+    ecommerce_fisico: "produto físico de e-commerce (não-suplemento)"
+    servicos: "serviços locais/online, agências, high-ticket de serviço"
+    sem_match: "usar info_educacao como proxy e registrar a escolha no briefing"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GRUPO 4: DURAÇÃO POR FORMATO
+# Duração-alvo e blocos cronometrados de cada formato de anúncio do squad.
+# ─────────────────────────────────────────────────────────────────────────────
+duracao_por_formato:
+
+  retail_expose:
+    duracao_segundos: 15  # [fonte: EXTRACT-MOD-09-13.md] duração sugerida: 15 segundos; tom "forbidden/insider"
+    shot_list: "0-4s: filmagem in-store da etiqueta de preço; 4-8s: overlay 'You're paying $X at [store]'; 8-12s: 'On our shop you get it for $Y'; 12-15s: CTA"  # [fonte: EXTRACT-MOD-09-13.md]
+
+  reply_video:
+    duracao_recomendada_segundos: "32-42"  # [fonte: EXTRACT-MOD-09-13.md] recomendado 32-42s (faixa 30-45s)
+    blocos: "Sticker overlay; Hook (0-3s); Answer (3-30s); CTA no final — total 30-42s"  # [fonte: EXTRACT-MOD-09-13.md]
+    serie_retargeting: "Top 10-15 objeções, um vídeo de 32-42s por objeção"  # [fonte: EXTRACT-MOD-09-13.md]
+
+  standard_video_ad:
+    duracao_segundos: "30-60"  # [fonte: EXTRACT-MOD-09-13.md] standard video ads: 30-60s
+
+  video_awareness_revela_produto:
+    duracao_minutos: "1-2"  # [fonte: EXTRACT-MOD-09-13.md] vídeo que revela produto/problema: 1-2 min
+    nota: "Video ads no front da jornada são tipicamente 1-2 min e já revelam produto e mecanismo/UMS"  # [fonte: EXTRACT-ZIP-MOD-09-ADVERTORIALS.md]
+
+  short_ad_90_120s:
+    duracao: "1:30-2:00"  # [fonte: EXTRACT-MOD-04-08.md] Template F — Short VSL/Ad
+    blocos: "Hook (5-10s) → Micro diagnosis (10-15s) → Authority snippet (5-10s) → One proof/story (15-25s) → Tease full presentation (10-15s) → Scarcity/CTA (10-15s) → Close reinforcement (5-10s)"  # [fonte: EXTRACT-MOD-04-08.md]
+
+  video_ad_2min_ultra_curto:
+    duracao_minutos: 2
+    blocos: "Opening Hook 0:00-0:20; Problem Agitation 0:20-0:45; Solution Introduction 0:45-1:15; Call to Action 1:15-2:00"  # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+
+  video_ad_funil_2_passos:
+    duracao_minutos: "2-3"  # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md] 2-3 minutos, 5 seções
+    secoes: ["Hook", "Problem Agitation", "Revelation/Education", "Proof", "CTA"]  # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+
+  video_ad_3min_modular:
+    duracao_minutos: 3
+    blocos_variaveis: "HOOK 0:00-0:15 (VARIÁVEL); PROBLEM AGITATION 0:15-1:00 (VARIÁVEL, específico ao hook)"  # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+    blocos_fixos: "REVELATION/EDUCATION 1:00-2:00 (FIXO); PROOF 2:00-2:30 (FIXO); CTA 2:30-3:00 (FIXO)"        # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+    formula: "1 engine educacional fixa + N hooks = N anúncios testáveis"  # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+
+  video_ad_curto_1_4min:
+    duracao_minutos: "1-4"       # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md] Short: 1-4 min
+    palavras: "200-800"          # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md]
+    blocos: "Problem hook (2-3s) → Explanation (30-60s) → Solution (30-45s) → Social proof opcional (15-30s) → CTA direto (10-15s)"  # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md]
+
+  adhd_hook_3_7min:
+    duracao_minutos: "3-7"       # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md] roda como in-feed ad no Meta
+    palavras: "600-1400"         # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md]
+    modos_de_cta: "tease-to-click (não revela produto; 'watch video/read report') OU venda direta com desconto"  # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md]
+
+  demo_driven:
+    duracao_segundos: "15-45"  # [fonte: EXTRACT-ZIP-MOD-13-FUNNEL-FACTORS.md] produto visualmente demonstrável: 15-45s de video ad + short lander bastam
+
+  duracao_por_estrutura_de_funil:
+    medium_structure_1_segundos: "30-60"   # [fonte: EXTRACT-ZIP-MOD-13-FUNNEL-FACTORS.md] static ad ou vídeo
+    medium_structure_2_minutos: "3-10"     # [fonte: EXTRACT-ZIP-MOD-13-FUNNEL-FACTORS.md] Mini VSL in-feed
+
+  referencias_de_destino:  # fora do escopo de produção do squad — servem para congruência criativo→destino (GA-06)
+    mini_vsl_minutos: "1-8"       # [fonte: EXTRACT-MOD-09-13.md] mini VSLs: 1-8 min (talvez até 10)
+    long_vsl_minutos: "35-45"     # [fonte: EXTRACT-MOD-09-13.md] long VSL: 35-45 min (pre-sell pesado)
+
+  video_demonstracao_90s:
+    duracao_segundos: 90
+    blocos: "5s interrupção de padrão → 10s autoridade → 40s demonstração real (passo a passo com números) → 20s prova social → 15s CTA suave"  # [fonte: EXTRACT-EVALDO-S09-11.md]

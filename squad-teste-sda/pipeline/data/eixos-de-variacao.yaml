@@ -1,0 +1,161 @@
+# eixos-de-variacao.yaml
+# Propósito: Sistema de variação da MÁQUINA DE ADS MILIONÁRIOS — os 6 eixos de variação
+# (Lição 6: "Ângulos Múltiplos — TUDO é Testável") que transformam 1 produto/oferta
+# em uma matriz de criativos, mais a combinação com os 5 níveis de awareness
+# (Eugene Schwartz) para dimensionar quantas peças produzir por rodada.
+# Usado por: Helena Ângulo (dimensionamento da matriz no step-03),
+# Dante Dados (matriz de teste no step-10 e diagnóstico no step-R2).
+# Quando consumir: step-03 (mapa de ângulos + matriz) e step-10 (matriz de teste).
+
+version: "1.0"
+language: "pt-BR"
+total_eixos: 6
+total_niveis_awareness: 5
+
+# ─────────────────────────────────────────────────────────────────────────────
+# FILOSOFIA: VARIANTES SÃO TESTES, NÃO ESCOLHAS
+# ─────────────────────────────────────────────────────────────────────────────
+filosofia:
+  principio_central: "Nada é decidido por opinião: extensão, ângulo do mecanismo, uso de vídeo, magnitude do claim — tudo vai a teste. Produzir variantes estruturadas e deixar o tráfego decidir. Exemplo real: o mesmo produto rodou simultaneamente versão longform (ângulo militar, sem vídeo, claim 6x) e midform (ângulo japonês, 2 vídeos, claim 10x)."
+  # [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+  licao_6: "Qualquer elemento narrativo ou numérico é variável de teste. Os 6 eixos abaixo são a lista pronta para gerar matrizes de criativos a partir de um único produto/oferta."
+  # [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+  hierarquia_de_prioridade: "Ideia > headline > creative. Primeiro a grande ideia (ângulo), depois a headline, depois a execução. O gargalo é a ideia central — variar primeiro o ângulo, depois o hook, depois os eixos de execução."
+  # [fonte: EXTRACT-MOD-14-16.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OS 6 EIXOS DE VARIAÇÃO (Lição 6 — dimensões testadas em exemplos reais)
+# [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+# ─────────────────────────────────────────────────────────────────────────────
+eixos:
+
+  - id: EIX-01
+    nome: "Origem do mecanismo"
+    definicao: "Variar a história de origem/legitimação do mesmo mecanismo — de onde ele vem e quem o validou."
+    exemplo_real: "Mesmo produto testado com origem MILITAR (longform) vs origem JAPONESA — 'essential part of Japanese Medicine for hundreds of years' (midform)."
+    # [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+    como_variar:
+      - "Trocar a fonte de legitimação: militar / medicina tradicional / laboratório / descoberta acidental"
+      - "Aplicar 'Not Brand New' (legitimação temporal): posicionar como algo antigo/comprovado em vez de novidade absoluta — histórico = credibilidade ('segredo antigo que só agora ficou acessível' em vez de 'descoberta nova')" # [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+
+  - id: EIX-02
+    nome: "Perspectiva do narrador"
+    definicao: "Variar QUEM conta a história do resultado — muda a identificação do avatar sem mudar o produto."
+    exemplo_real: "USUÁRIO narrando a própria transformação vs ESPOSA narrando a transformação do marido."
+    # [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+    como_variar:
+      - "1ª pessoa (quem usou) / cônjuge ou familiar / especialista que recomenda / observador cético convertido"
+      - "Regra de segmentação criativa: o mesmo produto pede criativos diferentes por avatar — um hook por avatar; tom e duração acompanham o avatar" # [fonte: EXTRACT-MOD-09-13.md]
+
+  - id: EIX-03
+    nome: "Magnitude da prova social"
+    definicao: "Variar o TAMANHO do número de prova social exibido — números diferentes performam diferente conforme credibilidade percebida."
+    exemplo_real: "56.859 views vs 1.019.186 views como prova social no criativo."
+    # [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+    como_variar:
+      - "Testar número modesto (mais crível) vs número massivo (mais impressionante)"
+      - "Variar a unidade da prova: views / clientes / avaliações / membros de comunidade"
+
+  - id: EIX-04
+    nome: "Multiplicador do claim"
+    definicao: "Variar a magnitude numérica da promessa/benefício principal."
+    exemplo_real: "'6x increase' (longform) vs '10-fold increase' (midform) para o mesmo produto."
+    # [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+    como_variar:
+      - "Testar versões conservadora e agressiva do mesmo claim"
+      - "Restrição: prova com números exatos (%, $) só se verificáveis — claim não verificável não entra na matriz (gate GA-05)" # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: EIX-05
+    nome: "Benefício extra"
+    definicao: "Incluir ou omitir um benefício secundário além da promessa principal."
+    exemplo_real: "Versão COM 'belly fat' como benefício extra vs versão SEM."
+    # [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+    como_variar:
+      - "Testar promessa única e limpa vs promessa principal + 1 benefício secundário"
+      - "Cada benefício extra testado isoladamente (nunca empilhar vários de uma vez no mesmo teste)"
+
+  - id: EIX-06
+    nome: "Formato do header/moldura"
+    definicao: "Variar a moldura visual/contextual em que o criativo se apresenta — muda a percepção de fonte sem mudar o conteúdo."
+    exemplo_real: "Header formatado como POST SOCIAL vs como RESEARCH GROUP."
+    # [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+    como_variar:
+      - "Post social / grupo de pesquisa / notícia / depoimento / demonstração"
+      - "A moldura deve respeitar compliance da plataforma (formato notícia exige disclaimer — gate GA-05)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# INVARIANTES — o que NÃO varia dentro de um teste
+# ─────────────────────────────────────────────────────────────────────────────
+invariantes:
+  regra: "Qualificação e USP permanecem FIXAS entre as variações — só a embalagem (extensão, ângulo, mídia, números) varia. Comparação real de 10 variáveis entre longform e midform do mesmo produto: qualificação idêntica, USP idêntica; mudaram extensão, headline, origem do mecanismo, vídeos, multiplicador e testemunhos."
+  # [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+  hook_stacking: "Mesmo corpo, múltiplos hooks: testar múltiplos hooks em criativos diferentes para o mesmo produto — multiplicar variações de hook por peça, não apostar em um único."
+  # [fonte: EXTRACT-MOD-14-16.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# COMBINAÇÃO COM AWARENESS (Eugene Schwartz, níveis 1-5)
+# Awareness define O QUE dizer (ângulo, promessa, nível de educação).
+# Eixos definem COMO variar a execução dentro de cada ângulo.
+# ─────────────────────────────────────────────────────────────────────────────
+awareness:
+  niveis:
+    # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md]
+    - nivel: 1
+      nome: "Unaware"
+      definicao: "Não sabe do problema."
+      implicacao_criativo: "Story-driven, educação de dor e mecanismo antes de qualquer pitch. Mais tempo/educação: formatos longos (long-form VSL como destino; criativo educacional na frente)." # [fonte: EXTRACT-ZIP-MOD-13-FUNNEL-FACTORS.md]
+    - nivel: 2
+      nome: "Problem Aware"
+      definicao: "Reconhece o problema mas não conhece soluções."
+      implicacao_criativo: "Educar: o marketing precisa EDUCAR quando a maioria é Problem-Aware. Criativo abre pela dor reconhecida e apresenta o mecanismo (UMP)." # [fonte: EXTRACT-MOD-01-03.md]
+    - nivel: 3
+      nome: "Solution Aware"
+      definicao: "Sabe que soluções existem, mas não o produto/tipo específico."
+      implicacao_criativo: "Martelar mecanismo único e prova — diferenciar dos genéricos que ele já conhece." # [fonte: EXTRACT-ZIP-MOD-13-FUNNEL-FACTORS.md]
+    - nivel: 4
+      nome: "Product Aware"
+      definicao: "Conhece o tipo de solução e avalia features/benefícios de marcas similares."
+      implicacao_criativo: "Linguagem técnica funciona (não é preciso simplificar) — quanto maior o awareness, mais específico o mecanismo no ad. Push em diferenciação." # [fonte: EXTRACT-MOD-01-03.md]
+    - nivel: 5
+      nome: "Most Aware"
+      definicao: "Altamente ciente, próximo da compra (≈1% do TAM tipicamente)."
+      implicacao_criativo: "Curto e direto: promessa + credencial + remoção de fricção (preço, diferenciação, escassez). Alto awareness dispensa educação longa." # [fonte: EXTRACT-MOD-01-03.md]
+  regras_de_combinacao:
+    - "Meet prospects where they are: nunca falar com Unaware como se fosse Product-Aware. Todo hook e oferta calibrado para o estágio predominante identificado no recon. Erro nº 1 de criativos: assumir consciência que o público não tem (case Opal Beauty: ad assumiu product-awareness inexistente e falhou por falta de educação sobre o ingrediente)." # [fonte: EXTRACT-MOD-01-03.md]
+    - "Segmentar copy e canais por estágio: não usar a mesma mensagem para todo o mercado — um conjunto de anúncios POR estágio de consciência. Esta é a base da matriz de criativos." # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md]
+    - "Quanto MENOR o awareness, MAIOR o tempo/educação do formato: long-form 15-50min (baixo awareness) / medium 6-18min / ADHD hook 3-7min / short ads 1.5-2min (maior awareness/remarketing)." # [fonte: EXTRACT-MOD-01-03.md]
+    - "A distribuição % por estágio determina quanto do budget vai para criativos de cada estágio e qual mensagem deve dominar a conta. Benchmark de escala: Most-Aware 1-5%; Product-Aware 5-10%; Solution-Aware 15-20%; Problem-Aware 30-40%; Unaware 30-40%." # [fonte: EXTRACT-MOD-01-03.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# DIMENSIONAMENTO DA MATRIZ (Helena decide, Dante executa)
+# ─────────────────────────────────────────────────────────────────────────────
+dimensionamento_da_matriz:
+  logica: >-
+    A matriz cruza 3 dimensões: (1) ÂNGULOS ativos — selecionados de
+    pipeline/data/angulos-headline.yaml conforme o awareness dominante do recon;
+    (2) EIXOS priorizados — 2 a 3 eixos desta lista por rodada (variar 1 fator
+    por vez dentro de cada comparação); (3) FORMATOS disponíveis — filtrados
+    pela capacidade de produção declarada no diagnóstico (pergunta 5).
+  ordem_de_variacao:
+    - "1º: ângulo/ideia central (maior impacto — ideia > headline > creative)" # [fonte: EXTRACT-MOD-14-16.md]
+    - "2º: hook/headline dentro do ângulo vencedor (hook stacking: mesmo corpo, múltiplos hooks)" # [fonte: EXTRACT-MOD-14-16.md]
+    - "3º: eixos de execução (EIX-01 a EIX-06) sobre os ângulos que performaram"
+  volumes:
+    ads_por_oferta_minimo: 30
+    ads_por_oferta_ideal: "30-50+"
+    justificativa: "Regra principal para ads que escalam: testar 30-50+ ads por oferta. Maior erro do mercado = testar 5-10 ads e parar ('The biggest mistake I see people making is simply not testing enough ads'). Testar ângulos, copy e criativos, depois escalar os top performers." # [fonte: EXTRACT-1000-BUYERS.md]
+    hooks_por_corpo_minimo: 3
+    hooks_microlead_minimo: 30
+    # 30+ hooks microlead gerados e A/B testados em feed antes de fechar o lote.
+    # [fonte: EXTRACT-MOD-04-08.md]
+    angulos_distintos_por_rodada_minimo: 3   # exigência do gate GA-03 (ver pipeline/protocols/gates.md)
+  criterios_de_decisao:
+    amostra_minima_cliques: "800-1000 cliques agregados antes de declarar vencedor" # [fonte: EXTRACT-EVALDO-S09-11.md]
+    probabilidade_de_vitoria_alvo: "~85% + timeframe definido; volume ideal >1.000 conversões por variante quando possível" # [fonte: EXTRACT-MOD-04-08.md]
+    par_safe_intrigante: "Cada célula 'intrigante' da matriz pareada com versão 'safe' (direta, benefício claro) como backup obrigatório — escalar apenas o que mantém conversão final" # [fonte: EXTRACT-EVALDO-S09-11.md]
+  exemplo_de_matriz:
+    # Exemplo numérico: 3 ângulos × 2 eixos priorizados (2 valores cada) × formatos.
+    angulos_ativos: ["NOV", "VIO", "CUR"]
+    eixos_priorizados: ["EIX-01 (origem A vs B)", "EIX-04 (claim conservador vs agressivo)"]
+    formatos: ["video UGC", "estático"]
+    calculo: "3 ângulos × 2 origens × 2 claims × 2 formatos = 24 peças-base + ≥3 hooks alternativos por corpo de vídeo = 30+ peças no lote (cumpre GA-03)"

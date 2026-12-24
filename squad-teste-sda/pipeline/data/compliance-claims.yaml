@@ -1,0 +1,407 @@
+# compliance-claims.yaml
+# Propósito: Regras de compliance e claims por PLATAFORMA (meta, tiktok, google_youtube)
+# × NICHO (saude, financas_renda, beleza, relacionamento, geral) para revisão de anúncios.
+# Define: claims proibidos, padrões arriscados, disclaimers obrigatórios, substituições
+# seguras e o modo_conservador (regras extras ativadas pela pergunta 8 do diagnóstico).
+# Usado por: Vera Veredito (gate GA-05 no step-09-review-lote), Sofia Estática e
+# Vitor Vídeo (autocorreção antes de entregar o lote), Dante Dados (par safe/intrigante
+# e proteção de conta no plano de lançamento), Capitão (pergunta 8 do diagnóstico).
+# Quando consumir: no step-09 (review por lote) e ANTES de escrever qualquer claim
+# numérico, promessa de resultado ou hook de estatística.
+# Marcações de origem: itens extraídos da base preservam # [fonte: EXTRACT-XXX.md];
+# regras conhecidas das plataformas levam # [padrao-de-plataforma].
+
+version: "1.0"
+language: "pt-BR"
+plataformas_cobertas: ["meta", "tiktok", "google_youtube"]
+nichos_cobertos: ["saude", "financas_renda", "beleza", "relacionamento", "geral"]
+gate: "GA-05"
+severidades:
+  bloqueante: "claim proibido presente -> peça nunca recebe APPROVE; FIX se removível, KILL se for o conceito central"
+  arriscado: "padrão arriscado presente -> exige justificativa + versão safe pareada; no modo_conservador vira FIX obrigatório"
+  obrigatorio: "disclaimer ausente -> FIX automático (correção de 1 linha, não reprova o conceito)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# REGRAS UNIVERSAIS (valem para toda plataforma × todo nicho)
+# ─────────────────────────────────────────────────────────────────────────────
+regras_universais:
+
+  - id: UNI-001
+    regra: "Todo claim numérico, estatística ou promessa de resultado DEVE ter fonte registrada no claims-map do brief (output/fundacao/brief-de-criativos.md). Claim sem fonte = claim inventado = bloqueante."
+    # [fonte: EXTRACT-MOD-09-13.md] — instruir o LLM a NÃO inventar claims médicos sem fonte; referências científicas sem fontes são red flag
+    severidade: bloqueante
+
+  - id: UNI-002
+    regra: "Especificidade exige lastro: número + prazo + fonte específica em toda promessa. Nunca usar claim vago quando existe número — mas nunca usar número que não existe."
+    # [fonte: EXTRACT-ZIP-MOD-10-PDPS.md] — Princípio 6: Specificity Over Generality ('reduces wrinkle depth by up to 45% in 60 days', '5,832+ women', '15+ peer-reviewed studies')
+    severidade: bloqueante
+
+  - id: UNI-003
+    regra: "Testemunhos fictícios ou compostos DEVEM ser rotulados como tal, ou substituídos por provas reais. Testemunho que parece IA/fake sem rótulo = bloqueante."
+    # [fonte: EXTRACT-ZIP-MOD-09-ADVERTORIALS.md] — Clarifion rotula: 'The reviews above are fictitious and were instead founded on experiences shared by customers'
+    # [fonte: EXTRACT-MOD-09-13.md] — red flag: testemunhos que parecem AI/fake — verificar
+    severidade: bloqueante
+
+  - id: UNI-004
+    regra: "Claims de escassez ('sold out 2x', '64.317 clientes', 'restam 200 unidades') exigem suporte/documentação real. Falsa escassez (contador fake, estoque fake) é proibida."
+    # [fonte: EXTRACT-MOD-09-13.md] — declarações de 'sold out' e números de clientes precisam de suporte/documentação
+    severidade: bloqueante
+
+  - id: UNI-005
+    regra: "Autoridade sem credencial verificável (nome + título + instituição) é 'false authority' e risco regulatório. Só citar médico/especialista/engenheiro que exista e endosse de fato."
+    # [fonte: EXTRACT-ZIP-MOD-09-ADVERTORIALS.md] — autoridade sem evidência é 'false authority' e risco regulatório
+    severidade: bloqueante
+
+  - id: UNI-006
+    regra: "Metáforas sensacionalistas em claims financeiros ou de saúde exigem 'metaphor disclosure' (deixar claro que é analogia, não mecanismo literal)."
+    # [fonte: EXTRACT-MOD-04-08.md] — incluir metaphor disclosure ao usar metáforas sensacionais; passar claims clínicos/estatísticos por revisão legal
+    severidade: arriscado
+
+  - id: UNI-007
+    regra: "Ganchos conspiratórios ('o que ELES escondem de você', 'a indústria não quer que você saiba') são penalizados pelas plataformas. Evitar como ângulo central."
+    # [fonte: EXTRACT-MOD-04-08.md] — evitar ganchos conspiratórios se os canais (Meta/YouTube) os penalizam
+    severidade: arriscado
+
+  - id: UNI-008
+    regra: "Tom 'forbidden/insider' (retail-expose, revelação proibida) é permitido, MAS sem claims falsos: preço do concorrente citado deve ser real e verificável."
+    # [fonte: EXTRACT-MOD-09-13.md] — 'Tone: forbidden/insider. Keep it legal (no false claims).'
+    severidade: arriscado
+
+  - id: UNI-009
+    regra: "Filtro ético final: nenhuma peça aprovada com claim que envergonharia a operação depois. Restrição ética é critério de aprovação, não opcional."
+    # [fonte: EXTRACT-EVALDO-S12-14.md] — teste do checklist: 'Isso é algo que não vai te envergonhar depois?'
+    severidade: bloqueante
+
+  - id: UNI-010
+    regra: "Toda peça 'intrigante' (curiosidade agressiva/clickbait controlado) DEVE ter versão 'safe' pareada (benefício direto e claro) no mesmo lote."
+    # [fonte: EXTRACT-EVALDO-S09-11.md] — sempre manter versão safe ao testar creatives intrigantes; começar safe -> provar conversão -> só então intrigante
+    severidade: arriscado
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PLATAFORMAS
+# ─────────────────────────────────────────────────────────────────────────────
+plataformas:
+
+  meta:
+    nome: "Meta (Facebook + Instagram)"
+    claims_proibidos:
+      - id: META-P01
+        regra: "Atributos pessoais: proibido afirmar ou implicar que se conhece condição do usuário — saúde física ou mental, peso, condição financeira/dívidas, idade, religião, orientação sexual, nome, etnia."
+        exemplo_proibido: "\"Você tem diabetes?\" / \"Cansada de estar acima do peso?\" / \"Endividado e sem saída?\""
+        alternativa_segura: "Falar do problema em 3ª pessoa ou de forma geral: \"Muita gente acima dos 40 percebe que...\" / \"Milhares de brasileiros descobriram que...\""
+        # [padrao-de-plataforma]
+        # [fonte: EXTRACT-ZIP-MOD-14-UPSELLS.md] — suavizar 'you' acusatório para terceiros ('A lot of women end up realizing...') resolve compliance e tom
+      - id: META-P02
+        regra: "Before/after de corpo em perda de peso e imagens que geram autopercepção negativa (zoom em gordura, flacidez, acne em close depreciativo)."
+        exemplo_proibido: "Foto dividida antes/depois de emagrecimento com peso na legenda."
+        alternativa_segura: "Resultado mostrado por comportamento (roupa que voltou a servir, prato de comida, rotina) ou depoimento em vídeo sem comparação corporal lado a lado."
+        # [padrao-de-plataforma]
+      - id: META-P03
+        regra: "Promessa de resultado garantido com prazo em saúde/peso/renda."
+        exemplo_proibido: "\"Perca 5kg em 7 dias\" / \"Fature R$10.000 no primeiro mês, garantido\""
+        alternativa_segura: "Resultado como possibilidade documentada com fonte + disclaimer: \"alunos relatam X (resultados variam)\" — apenas fora do modo_conservador."
+        # [padrao-de-plataforma]
+      - id: META-P04
+        regra: "Funcionalidade enganosa e sensacionalismo: botões fake na imagem, notificação falsa, manchete que a página de destino não sustenta (bait-and-switch)."
+        # [padrao-de-plataforma]
+      - id: META-P05
+        regra: "Uso da marca Meta/Facebook/Instagram como se fosse endosso ou parceria."
+        # [padrao-de-plataforma]
+    padroes_arriscados:
+      - id: META-A01
+        regra: "Segunda pessoa + condição no mesmo enunciado (mesmo sem afirmar): \"Se você sofre com X...\" — a revisão automatizada do Meta pune o padrão."
+        mitigacao: "Reescrever em 3ª pessoa ou como história do porta-voz (\"Eu sofria com X até que...\")."
+        # [padrao-de-plataforma]
+      - id: META-A02
+        regra: "Linguagem médica com afirmações não verificadas, sem estudos/disclaimers."
+        # [fonte: EXTRACT-ZIP-MOD-09-ADVERTORIALS.md] — risco regulatório nº 1 identificado nos advertoriais
+      - id: META-A03
+        regra: "Anúncio que promete conteúdo editorial e entrega página de venda direta. Em tráfego frio de nicho sensível, usar advertorial/interstitial entre anúncio e página de venda."
+        # [fonte: EXTRACT-ZIP-MOD-09-ADVERTORIALS.md] — advertorial como página intermediária de compliance; estratégia de sobrevivência de contas
+    regras_de_destino:
+      - id: META-D01
+        regra: "Página de destino de advertorial deve exibir banner 'ADVERTISEMENT' no topo e aviso 'ISTO É UM ANÚNCIO E NÃO UM ARTIGO JORNALÍSTICO' no rodapé. O disclaimer não prejudica conversão e protege a conta."
+        # [fonte: EXTRACT-ZIP-MOD-12-ADS.md] — HEUR-LP-008: banner ADVERTISEMENT obrigatório (compliance FTC); Lição 7: compliance legal é não-negociável
+      - id: META-D02
+        regra: "Congruência anúncio→destino é regra de compliance, não só de conversão: promessa e mecanismo do criativo devem existir na página (verificado também no GA-06)."
+        # [fonte: EXTRACT-EVALDO-S09-11.md] — conectar o criativo ao headline da landing; sem conexão prejudica conversão
+
+  tiktok:
+    nome: "TikTok"
+    claims_proibidos:
+      - id: TT-P01
+        regra: "Before/after em qualquer contexto de saúde, emagrecimento ou beleza (política mais rígida que o Meta — inclui depoimento com foto comparativa)."
+        # [padrao-de-plataforma]
+      - id: TT-P02
+        regra: "Claims de emagrecimento com número de kg/prazo, supressores de apetite, jejum extremo, produtos que 'derretem gordura'."
+        # [padrao-de-plataforma]
+      - id: TT-P03
+        regra: "Suplementos com claims medicinais (curar, tratar, substituir medicamento) e produtos de saúde sem registro."
+        # [padrao-de-plataforma]
+      - id: TT-P04
+        regra: "Promessa de retorno financeiro garantido, 'renda passiva sem risco', esquemas get-rich-quick; crypto/trading exige autorização por mercado."
+        # [padrao-de-plataforma]
+      - id: TT-P05
+        regra: "Conteúdo que envergonha o corpo do espectador (body shaming) ou explora insegurança de forma direta."
+        # [padrao-de-plataforma]
+    padroes_arriscados:
+      - id: TT-A01
+        regra: "UGC roteirizado que finge experiência pessoal falsa: depoimento deve refletir experiência real do criador ou ser rotulado como dramatização."
+        # [fonte: EXTRACT-MOD-09-13.md] — red flag: testemunhos que parecem fake; claims de experiência precisam de verificação
+      - id: TT-A02
+        regra: "Retail-expose citando preço de concorrente: o preço citado (\"na Sephora custa $X\") deve ser real e atual — print/URL arquivado como prova no claims-map."
+        # [fonte: EXTRACT-MOD-09-13.md] — formato retail-expose: 'Keep it legal (no false claims)'
+      - id: TT-A03
+        regra: "Estatística de saúde como hook falado nos primeiros 3s sem fonte on-screen."
+        mitigacao: "Exibir a fonte como texto on-screen no momento do claim."
+        # [fonte: EXTRACT-MOD-09-13.md] — claims de saúde exigem validação (ex.: 'increases risk of asthma by up to 5x')
+
+  google_youtube:
+    nome: "Google Ads / YouTube"
+    claims_proibidos:
+      - id: GY-P01
+        regra: "Healthcare: claims de cura, tratamento ou prevenção de doença; conteúdo médico enganoso; remédios milagrosos."
+        # [padrao-de-plataforma]
+      - id: GY-P02
+        regra: "Clickbait explícito: \"Você não vai acreditar\", \"Clique antes que apaguem\", thumbnail/frame sensacionalista que o vídeo não sustenta."
+        # [padrao-de-plataforma]
+      - id: GY-P03
+        regra: "Produtos financeiros: promessa de ganho garantido; em vários países exige verificação/certificação do anunciante antes de veicular."
+        # [padrao-de-plataforma]
+      - id: GY-P04
+        regra: "Personalização negativa (equivalente ao atributo pessoal do Meta): sugerir que se conhece dificuldade financeira, condição médica ou característica sensível do espectador."
+        # [padrao-de-plataforma]
+    padroes_arriscados:
+      - id: GY-A01
+        regra: "Ângulo conspiratório é penalizado também no YouTube — não apenas no Meta."
+        # [fonte: EXTRACT-MOD-04-08.md] — evitar ganchos conspiratórios se os canais (Meta/YouTube) os penalizam
+      - id: GY-A02
+        regra: "Vídeo-ad longo (1-4min) com claims empilhados: cada claim falado precisa existir no claims-map — o volume de claims aumenta a superfície de reprovação."
+        # [fonte: EXTRACT-MOD-04-08.md] — revisar claims técnicos/compliance é passo obrigatório do workflow antes de produzir VO/vídeo
+
+# ─────────────────────────────────────────────────────────────────────────────
+# NICHOS
+# ─────────────────────────────────────────────────────────────────────────────
+nichos:
+
+  saude:
+    claims_proibidos:
+      - id: SAU-P01
+        regra: "Comparação com medicamento sem evidência (\"melhor que metformina\", \"substitui o remédio\")."
+        # [fonte: EXTRACT-MOD-04-08.md] — evitar claims como 'better than metformin' sem evidência
+      - id: SAU-P02
+        regra: "Claims 'instant/overnight' sem dados de suporte."
+        # [fonte: EXTRACT-MOD-01-03.md] — evitar claims instant/overnight; preferir promessas realistas e testáveis (ex.: resultados em 4-8 semanas)
+      - id: SAU-P03
+        regra: "Claim clínico com percentual sem teste clínico independente realizado ANTES da publicação (\"95% viram melhora\" só após teste de terceiros)."
+        # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md] — Clinical Substantiation Process: rodar testes independentes ANTES do lançamento; divulgar só se testado
+      - id: SAU-P04
+        regra: "Estatística de risco/doença sem validação de fonte (ex.: \"aumenta risco de asma em 5x\", risco de pneumonia)."
+        # [fonte: EXTRACT-MOD-09-13.md] — claims de saúde sem validação são red flag nº 1
+      - id: SAU-P05
+        regra: "Prometer cura ou reversão de condição diagnosticável (diabetes, hipertensão, depressão, calvície por condição médica)."
+        # [padrao-de-plataforma]
+    padroes_arriscados:
+      - id: SAU-A01
+        regra: "Fórmula 'resultado + % + prazo' (\"83% relatam X em 4 semanas\") — só com estudo real citável; sem estudo, é proibido, não arriscado."
+        # [fonte: EXTRACT-ZIP-MOD-09-ADVERTORIALS.md] — padrão de janelas temporais dos advertoriais rotulado 'não verificados' no material
+      - id: SAU-A02
+        regra: "Categoria com evidência incompleta: focar nos benefícios com evidência robusta e posicionar o resto como 'área de pesquisa ativa' — nunca como fato."
+        # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md] — Responsible Marketing Aligned with Scientific Evidence (case NAD+: 'Primarily Animal Studies... Limited Human Trials')
+      - id: SAU-A03
+        regra: "Mecanismo com jargão científico pesado: simplificar o naming para o mercado sem virar promessa médica."
+        # [fonte: EXTRACT-MOD-01-03.md] — simplificar naming do mecanismo; evitar jargão ('bio-tensegrity' -> analogia 'fabric weave')
+      - id: SAU-A04
+        regra: "Comunicar riscos/manutenção de forma irreal (procedimentos e protocolos têm manutenção e complicações conhecidas — omitir é risco)."
+        # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md] — comunicar manutenção realista e divulgar complicações conhecidas
+    disclaimers_obrigatorios:
+      - id: SAU-D01
+        texto: "\"Este produto não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença. Resultados variam de pessoa para pessoa.\""
+        onde: "Página de destino sempre; na peça, sempre que houver claim de eficácia (legenda/descrição ou texto on-screen)."
+        # [fonte: EXTRACT-ZIP-MOD-12-ADS.md] — padrão saúde/suplemento: 'not intended to diagnose, prevent, treat, or cure any disease' (adaptado pt-BR)
+      - id: SAU-D02
+        texto: "\"Consulte um profissional de saúde antes de iniciar qualquer suplementação ou protocolo.\""
+        onde: "Peças com instrução de uso ou dosagem."
+        # [padrao-de-plataforma]
+    substituicoes_seguras:
+      - de: "\"Cura a ansiedade\""
+        para: "\"Ajuda no manejo do estresse do dia a dia\" # [padrao-de-plataforma]"
+      - de: "\"Elimina a dor em 24h\""
+        para: "\"Muitos usuários relatam mais conforto nas primeiras semanas de uso (resultados variam)\" # [fonte: EXTRACT-MOD-01-03.md]"
+      - de: "\"Melhor que remédio\""
+        para: "\"Uma abordagem natural que age por um caminho diferente\" # [fonte: EXTRACT-MOD-04-08.md]"
+
+  financas_renda:
+    claims_proibidos:
+      - id: FIN-P01
+        regra: "Renda garantida ou valor específico prometido como típico (\"ganhe R$10.000/mês\", \"transforme R$100 em R$1 milhão\")."
+        # [padrao-de-plataforma]
+      - id: FIN-P02
+        regra: "\"Sem risco\", \"garantido\", \"impossível perder\" e demais termos absolutos em investimento/trading."
+        # [fonte: EXTRACT-EVALDO-S01-04.md] — checklist jurídico de 12 pontos: uso de termos absolutos, depoimentos, requisitos de qualificação, datas-limite exigem validação com frases alternativas seguras
+      - id: FIN-P03
+        regra: "Claim de baixo esforço + alto retorno (\"10 minutos por semana\") sem prova documentada e sem declarar o risco."
+        # [fonte: EXTRACT-EVALDO-S01-04.md] — claims de Tim Sykes vêm SEMPRE acompanhados de heurísticas de risco (perda média 4,8%, começar com US$50-100)
+      - id: FIN-P04
+        regra: "Depoimento de ganho sem dados verificáveis (datas, valores, prints, passos executados)."
+        # [fonte: EXTRACT-EVALDO-S01-04.md] — prompt das 10 perguntas de verificação de testemunho: datas, valores, screenshots, URLs, passos
+    padroes_arriscados:
+      - id: FIN-A01
+        regra: "Case de aluno com número exato (\"Sarah fechou o primeiro imóvel em 6 semanas começando com $3.200\") — permitido apenas com case real documentado + disclaimer de resultado não típico."
+        # [fonte: EXTRACT-MOD-04-08.md] — padrão de claims biz opp: transformação em X meses + números exatos + 'sem Y nem Z'
+      - id: FIN-A02
+        regra: "Ativos voláteis (cripto, microcaps, opções): sempre declarar volatilidade e risco de perda no próprio criativo, não só na página."
+        # [fonte: EXTRACT-EVALDO-S01-04.md] — pot stocks e microcaps são extremamente voláteis — sempre declarar riscos
+      - id: FIN-A03
+        regra: "Posicionamento anti-guru (\"os gurus mentem\") sem transparência própria: se usar o ângulo da honestidade, publicar custos/riscos reais da oferta."
+        # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md] — mitigação do ceticismo com gurus: transparência radical, publicar P&L, política de reembolso
+    disclaimers_obrigatorios:
+      - id: FIN-D01
+        texto: "\"Resultados passados não garantem resultados futuros. Todo investimento envolve risco de perda.\""
+        onde: "Toda peça com claim de retorno, case ou depoimento de ganho."
+        # [padrao-de-plataforma]
+      - id: FIN-D02
+        texto: "\"Os resultados citados não são típicos e dependem de dedicação, contexto e execução individual.\""
+        onde: "Toda peça com case de aluno/cliente com números."
+        # [padrao-de-plataforma]
+    substituicoes_seguras:
+      - de: "\"Ganhe R$10.000 por mês no automático\""
+        para: "\"O método que alunos usam para construir uma nova fonte de renda (resultados variam)\" # [padrao-de-plataforma]"
+      - de: "\"Investimento sem risco\""
+        para: "\"Estratégia com gestão de risco definida — comece pequeno\" # [fonte: EXTRACT-EVALDO-S01-04.md]"
+
+  beleza:
+    claims_proibidos:
+      - id: BEL-P01
+        regra: "Claims 'milagre', 'instantâneo' e linguagem ageist (\"apague seus anos\", \"ninguém deveria parecer velha\")."
+        # [fonte: EXTRACT-MOD-01-03.md] — evitar termos youth-obsessed, 'milagre', claims instantâneos e termos ageist; usar linguagem empoderadora e validante
+      - id: BEL-P02
+        regra: "Percentual clínico sem teste independente (\"97% viram melhora nas olheiras\" exige estudo real citável)."
+        # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md] — modelos Drunk Elephant/StriVectin: só publicar após teste clínico independente
+      - id: BEL-P03
+        regra: "Equivalência a procedimento estético (\"efeito botox em casa\", \"substitui preenchimento\")."
+        # [padrao-de-plataforma]
+    padroes_arriscados:
+      - id: BEL-A01
+        regra: "Before/after de pele/corpo: proibido no TikTok; no Meta, restrito — preferir demonstração de textura/aplicação e depoimento sem comparação lado a lado."
+        # [padrao-de-plataforma]
+      - id: BEL-A02
+        regra: "Segunda pessoa apontando defeito (\"suas rugas\", \"sua flacidez\"): reescrever como observação de terceiros ou história própria."
+        # [fonte: EXTRACT-ZIP-MOD-14-UPSELLS.md] — 'A lot of women end up realizing...' em vez de 'your eyes will look good but the rest of you will look old!'
+      - id: BEL-A03
+        regra: "Produto tópico sem orientação de patch test quando há histórico de sensibilidade no mercado."
+        # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md] — incentivar patch testing e instruções claras de uso; protocolos de CS para reações
+    disclaimers_obrigatorios:
+      - id: BEL-D01
+        texto: "\"Resultados variam conforme tipo de pele e uso contínuo.\""
+        onde: "Toda peça com claim de resultado visível."
+        # [padrao-de-plataforma]
+    substituicoes_seguras:
+      - de: "\"Apague 10 anos do seu rosto\""
+        para: "\"Pele com aparência mais firme e descansada com o uso contínuo\" # [fonte: EXTRACT-MOD-01-03.md]"
+      - de: "\"Suas rugas somem em 2 dias\""
+        para: "\"Muitas mulheres notam a pele mais hidratada já nas primeiras aplicações\" # [fonte: EXTRACT-ZIP-MOD-14-UPSELLS.md]"
+
+  relacionamento:
+    claims_proibidos:
+      - id: REL-P01
+        regra: "Implicar estado civil, orientação ou fracasso amoroso do espectador (\"solteira aos 40?\", \"ele não te quer mais?\") — atributo pessoal no Meta e personalização negativa no Google."
+        # [padrao-de-plataforma]
+      - id: REL-P02
+        regra: "Promessa de controle sobre terceiro (\"faça qualquer pessoa se apaixonar por você\", \"ele vai implorar para voltar\") — manipulação prometida como resultado."
+        # [padrao-de-plataforma]
+      - id: REL-P03
+        regra: "Prazo para resultado afetivo (\"reconquiste em 7 dias\")."
+        # [padrao-de-plataforma]
+    padroes_arriscados:
+      - id: REL-A01
+        regra: "Tom acusatório sobre o comportamento do espectador: confirmar a visão de mundo do lead em vez de confrontá-la; contar como história de terceiro."
+        # [fonte: EXTRACT-EVALDO-S12-14.md] — técnica de confirmar a opinião do leitor em vez de confrontá-la
+      - id: REL-A02
+        regra: "Conteúdo que dramatiza traição/abandono com cena explícita — funciona como hook mas eleva risco de denúncia do usuário (sinal negativo para a conta)."
+        # [padrao-de-plataforma]
+    disclaimers_obrigatorios:
+      - id: REL-D01
+        texto: "\"Este conteúdo tem caráter educacional e não substitui acompanhamento terapêutico.\""
+        onde: "Página de destino de ofertas que tangenciam saúde emocional."
+        # [padrao-de-plataforma]
+    substituicoes_seguras:
+      - de: "\"Ele vai voltar rastejando em 7 dias\""
+        para: "\"O processo que já ajudou centenas de mulheres a reconstruir a relação — começando por elas mesmas\" # [padrao-de-plataforma]"
+
+  geral:
+    descricao: "Regras de fallback para nichos não listados (educação, pets, casa, hobby, e-commerce genérico). Aplicar regras_universais + estas."
+    claims_proibidos:
+      - id: GER-P01
+        regra: "Superioridade absoluta sem prova (\"o melhor do Brasil\", \"nº 1\") sem ranking/prêmio citável."
+        # [padrao-de-plataforma]
+      - id: GER-P02
+        regra: "Volume como benefício em ticket alto sem conversão em resultado (\"586 páginas\" vende recurso, não benefício — em ticket alto, converter em resultado)."
+        # [fonte: EXTRACT-EVALDO-S12-14.md] — páginas como ancoragem de valor: quantidade só é argumento em ticket baixo
+    padroes_arriscados:
+      - id: GER-A01
+        regra: "Desconto agressivo (40-72% off) sem preço original verdadeiro praticado antes — desconto fake é infração em todas as plataformas."
+        # [fonte: EXTRACT-ZIP-MOD-09-ADVERTORIALS.md] — descontos 40-72% observados nos advertoriais; alerta sobre falsa escassez na análise
+      - id: GER-A02
+        regra: "Urgência com deadline: a data citada deve ser real e a oferta deve de fato encerrar/mudar na data."
+        # [fonte: EXTRACT-EVALDO-S01-04.md] — case com escassez exata (345 prospectos) e deadline real (agir até 10/05)
+    disclaimers_obrigatorios:
+      - id: GER-D01
+        texto: "Marcação de conteúdo publicitário quando o formato simula conteúdo editorial ou review independente."
+        # [fonte: EXTRACT-ZIP-MOD-12-ADS.md] — 'THIS IS AN ADVERTISEMENT AND NOT AN ACTUAL NEWS ARTICLE' + marketing disclosure declarando conexão monetária
+
+# ─────────────────────────────────────────────────────────────────────────────
+# MODO CONSERVADOR
+# Ativado pela pergunta 8 do diagnóstico (step-01): nicho sensível? histórico de
+# bloqueio de conta? Se SIM em qualquer uma -> Capitão grava
+# "modo_conservador: true" no STATE.json e a Vera endurece o GA-05 com as regras
+# abaixo (SOMADAS a todas as anteriores, nunca substituindo).
+# ─────────────────────────────────────────────────────────────────────────────
+modo_conservador:
+  gatilho: "Pergunta 8 do diagnóstico = SIM para nicho sensível OU histórico de bloqueio"
+  registro: "STATE.json -> campo modo_conservador; toda peça revisada sob este modo é marcada com [CONSERVADOR] no review"
+  regras_extras:
+    - id: CONS-01
+      regra: "Zero segunda pessoa associada a problema/condição em QUALQUER nicho (não só saúde): tudo em 3ª pessoa ou história do porta-voz."
+      # [fonte: EXTRACT-ZIP-MOD-14-UPSELLS.md]
+    - id: CONS-02
+      regra: "Zero promessa de resultado com prazo — mesmo com estudo. O prazo sai da peça e fica apenas na página de destino com a fonte."
+      # [padrao-de-plataforma]
+    - id: CONS-03
+      regra: "Zero before/after em qualquer formato e plataforma, mesmo onde tecnicamente permitido."
+      # [padrao-de-plataforma]
+    - id: CONS-04
+      regra: "Registro front-end indireto obrigatório: capturar atenção sem elevar ceticismo, implantar desejo indiretamente, evitar promessas excessivas. Claims diretos empilhados só em retargeting de base quente."
+      # [fonte: EXTRACT-EVALDO-S12-14.md] — metodologia front-end (indireto) vs back-end (claim -> prova ad nauseam)
+    - id: CONS-05
+      regra: "Rodada 1 do modo conservador = 100% versões 'safe'. Peças 'intrigantes' só entram a partir da rodada 2, após a conta provar estabilidade (zero reprovações na rodada anterior)."
+      # [fonte: EXTRACT-EVALDO-S09-11.md] — fluxo: começar safe -> provar -> só então intrigante -> escalar
+    - id: CONS-06
+      regra: "Disclaimer do nicho em 100% das peças (texto on-screen no vídeo, legenda/descrição na imagem) — não apenas na página de destino."
+      # [fonte: EXTRACT-ZIP-MOD-12-ADS.md] — compliance na cadeia inteira protege a conta em escala
+    - id: CONS-07
+      regra: "Interstitial obrigatório: se o destino é página de venda direta em nicho sensível, recomendar advertorial/prelander entre anúncio e venda no plano de lançamento (Dante registra em output/rodada-NN/plano-de-lancamento.md)."
+      # [fonte: EXTRACT-ZIP-MOD-09-ADVERTORIALS.md] — advertorial interstitial reduz risco de reprovação/banimento
+    - id: CONS-08
+      regra: "Verdicts endurecem: qualquer padrão 'arriscado' presente vira FIX obrigatório (não passa com anotação); 2+ padrões arriscados na mesma peça = KILL."
+      # [padrao-de-plataforma]
+    - id: CONS-09
+      regra: "Claims numéricos: apenas os que têm fonte primária arquivada (estudo, print, documento). Claim com fonte secundária ('vi num artigo') é removido."
+      # [fonte: EXTRACT-MOD-01-03.md] — proibido blogs/sites aleatórios; preferência por estudos publicados (NCBI/journals)
+    - id: CONS-10
+      regra: "Autoridade: só com credencial completa verificável (nome + título + instituição + consentimento). 'Especialistas afirmam' sem nome é removido."
+      # [fonte: EXTRACT-ZIP-MOD-09-ADVERTORIALS.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PROCESSO DO GATE GA-05 (executado pela Vera no step-09)
+# ─────────────────────────────────────────────────────────────────────────────
+processo_ga05:
+  passos:
+    - "1. Carregar plataformas e nichos da campanha (STATE.json -> campanha.plataformas + briefing)."
+    - "2. Para cada peça do lote: extrair TODOS os claims (falados, escritos, on-screen, visuais implícitos como before/after)."
+    - "3. Cruzar cada claim com o claims-map do brief (output/fundacao/brief-de-criativos.md): claim sem fonte = bloqueante (UNI-001)."
+    - "4. Verificar claims_proibidos da(s) plataforma(s) alvo + do nicho: qualquer hit = peça não recebe APPROVE."
+    - "5. Verificar padroes_arriscados: hit exige versão safe pareada (UNI-010) + anotação; no modo_conservador, vira FIX (CONS-08)."
+    - "6. Verificar disclaimers_obrigatorios do nicho: ausência = FIX automático."
+    - "7. Registrar resultado por peça em output/rodada-NN/review-vera.md, citando o id da regra violada (ex.: META-P01, SAU-P03)."
+  criterio_de_passagem: "GA-05 passa quando 100% das peças do lote estão livres de claims_proibidos, com disclaimers presentes e todo claim rastreável no claims-map."

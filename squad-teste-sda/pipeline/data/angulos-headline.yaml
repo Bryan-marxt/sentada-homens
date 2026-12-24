@@ -1,0 +1,315 @@
+# angulos-headline.yaml
+# Propósito: Sistema de ângulos de headline da MÁQUINA DE ADS MILIONÁRIOS — os 13 ângulos
+# comprovados (Evaldo), o framework DIC, as estratégias de interrupção de padrão
+# e os princípios de atenção que governam os primeiros segundos de qualquer criativo.
+# Cada ângulo tem código de 3 letras usado na nomenclatura de peças:
+# R{rodada}-{angulo}-{formato}-{hook} (ver pipeline/protocols/nomenclatura.md).
+# Usado por: Helena Ângulo (mapa de ângulos + dimensionamento de matriz),
+# Gustavo Gancho (geração de hooks por ângulo), Sofia Estática (headlines de ads de imagem).
+# Quando consumir: step-03 (mapa de ângulos), step-05 (hook bank) e step-08 (ads de imagem).
+
+version: "1.0"
+language: "pt-BR"
+total_angulos: 13
+total_principios_atencao: 7
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OS 13 ÂNGULOS DE HEADLINE
+# Checklist/gerador para criar variações RADICALMENTE diferentes e testar A/B.
+# Aplicar sempre sobre a ideia central / big belief da oferta — nunca sobre
+# features soltas.
+# [fonte: EXTRACT-EVALDO-S09-11.md]
+# ─────────────────────────────────────────────────────────────────────────────
+angulos:
+
+  - id: ANG-01
+    codigo: NOV
+    nome: "Novidade"
+    definicao: "Posiciona a solução como novidade ou lançamento inédito. O cérebro humano presta atenção ao novo: palavras que indicam novidade atravessam o filtro de atenção e aumentam CTR."
+    quando_usar: "Lançamentos, mecanismos recém-nomeados, mercados onde a solução pode ser legitimamente apresentada como inédita. É o ângulo #1 dos 13 tipos."
+    exemplo_modelo: "Pela primeira vez na história, [o que acontece]..."
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-02
+    codigo: GRA
+    nome: "Grátis"
+    definicao: "Oferece algo gratuito real (relatório, cópia, amostra) como porta de entrada da oferta."
+    quando_usar: "Quando existe um item gratuito verdadeiro na oferta (lead magnet, relatório, frete grátis). Nunca prometer grátis que não existe no destino do clique."
+    exemplo_modelo: "Solicite sua cópia gratuita de [produto/relatório] hoje"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-03
+    codigo: PER
+    nome: "Pergunta intrigante"
+    definicao: "Pergunta que provoca autodiagnóstico ou curiosidade imediata no leitor."
+    quando_usar: "Quando o público se reconhece no problema e a pergunta força a autoavaliação. Usar a pergunta NA HEADLINE/texto do ad."
+    exemplo_modelo: "Você comete esses erros em [assunto]?"
+    atencao: "Conflito documentado entre fontes: em LEADS de VSL/vídeo, abrir com pergunta é desaconselhado — soa como vendedor de porta em porta e gera 'já ouvi isso antes'. Usar a pergunta na headline escrita, não como primeira fala do vídeo." # [fonte: EXTRACT-1000-BUYERS.md]
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-04
+    codigo: HIS
+    nome: "História pessoal com aspas"
+    definicao: "Depoimento/prova pessoal em primeira pessoa, entre aspas, com identificação de quem fala."
+    quando_usar: "Quando há testemunho real e verificável, especialmente de figura com credencial (médico, especialista). Testes indicam que versões COM aspas superam versões sem aspas."
+    exemplo_modelo: "'Eu perdi 30 kg mesmo sendo médico', diz Dr. X"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-05
+    codigo: VIO
+    nome: "Violar expectativas"
+    definicao: "Diz o oposto do senso comum. Gera a reação 'como isso é possível?' — a dissonância obriga o leitor a continuar. Está entre os hooks mais fortes para parar o scroll."
+    quando_usar: "Quando a tese da oferta contradiz um conselho estabelecido do nicho. Exige que o corpo do criativo sustente a contradição."
+    exemplo_modelo: "Jamais economize dinheiro, fique endividado até o pescoço e não diversifique seus investimentos. (Kiyosaki)"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-06
+    codigo: RES
+    nome: "Resultado final"
+    definicao: "Promessa direta do resultado com prazo/especificidade."
+    quando_usar: "Públicos de maior awareness que já buscam o resultado. Prova com números exatos (%, $, prazo) só se verificáveis."
+    exemplo_modelo: "KNEES LIKE NEW em 90 dias"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-07
+    codigo: AVI
+    nome: "Aviso / mensagem urgente"
+    definicao: "Enquadra a headline como aviso ou mensagem urgente que precisa ser lida agora."
+    quando_usar: "Quando existe janela temporal real (prazo, evento, mudança de regra). Urgência fabricada dispara reatância."
+    exemplo_modelo: "Mensagem urgente: [quem/assunto] — leia isto agora"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-08
+    codigo: PRE
+    nome: "Previsão chocante"
+    definicao: "Previsão específica e datada sobre o futuro que gera curiosidade sobre o fundamento."
+    quando_usar: "Nichos de finanças, tendências e oportunidade. Se o jurídico exigir atenuação da previsão, mover a palavra/declaração legal para a sobrancelha (eyebrow)."
+    exemplo_modelo: "Em 2019, esta empresa [fará X]"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-09
+    codigo: NOT
+    nome: "Posicionar como notícia"
+    definicao: "Headline em formato jornalístico, citando órgão/autoridade e fato noticioso — parece notícia, não venda."
+    quando_usar: "Tráfego frio com alta reatância a anúncios. Compliance: formato notícia em ad/advertorial exige disclaimer ('THIS IS AN ADVERTISEMENT AND NOT AN ACTUAL NEWS ARTICLE') — checar regras da plataforma." # [fonte: EXTRACT-ZIP-MOD-12-ADS.md]
+    exemplo_modelo: "[Órgão] aprova novo programa que [benefício]"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-10
+    codigo: FAC
+    nome: "Fácil e rápido"
+    definicao: "Promete o caminho mais fácil/rápido para o resultado desejado."
+    quando_usar: "Quando a facilidade é diferencial real da oferta e o público já deseja o resultado (não precisa ser educado sobre o problema)."
+    exemplo_modelo: "A maneira mais fácil de ficar rico em 2019"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-11
+    codigo: CON
+    nome: "Controvérsia"
+    definicao: "Enquadra a oferta como algo banido, censurado ou combatido por uma autoridade — e agora disponível."
+    quando_usar: "Quando existe fato real de proibição/polêmica. Combina com o gatilho do 'proibido': revelação que 'não deveria' ser feita gera atenção ('feels forbidden. People like forbidden things')." # [fonte: EXTRACT-MOD-09-13.md]
+    exemplo_modelo: "Banido por [autoridade], agora disponível de novo"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-12
+    codigo: CUR
+    nome: "Curiosidade sem promessa"
+    definicao: "Curiosidade pura, sem prometer resultado — apenas provoca a pergunta. Reduz reatância e puxa cliques."
+    quando_usar: "Mercados SATURADOS de promessas, onde o público já viu todas as big claims do nicho."
+    exemplo_modelo: "O que jamais comer em um avião"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+  - id: ANG-13
+    codigo: TRI
+    nome: "Emoção social / tribal"
+    definicao: "Convoca o pertencimento ao grupo — 'quem mais' já está conseguindo o resultado."
+    quando_usar: "Quando existe prova social de grupo (comunidade, número de usuários) e o desejo é compartilhado pela tribo do avatar."
+    exemplo_modelo: "Quem mais quer ganhar [X]?"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# FRAMEWORK DIC — Discontinuar / Intrigar / Call to Action
+# Anatomia de qualquer peça que vende o CLIQUE: hook disruptivo + curiosidade + CTA.
+# [fonte: EXTRACT-EVALDO-S09-11.md]
+# ─────────────────────────────────────────────────────────────────────────────
+framework_dic:
+  passos:
+    - ordem: 1
+      nome: "Discontinuar"
+      definicao: "Criar interrupção de padrão no primeiro elemento visto (headline/imagem/primeiro frame) — polêmica, urgência ou quebra visual."
+    - ordem: 2
+      nome: "Intrigar"
+      definicao: "Deixar o público curioso — vago o suficiente para forçar o clique, sem entregar a resposta."
+    - ordem: 3
+      nome: "Call to Action"
+      definicao: "Chamada direta para o clique: 'clique aqui para saber mais' / 'veja o vídeo'."
+  anatomia_aplicada_a_ads: "DIC (interromper padrão + intrigar + CTA) é a mesma anatomia de um anúncio de clique: hook disruptivo, curiosidade e chamada para ação. O anúncio vende o CLIQUE; o destino vende o produto."
+  # [fonte: EXTRACT-EVALDO-S09-11.md]
+  template_estrutural:
+    linha_1: "Intrigar — frase curta que cria curiosidade"
+    linha_2: "Contexto breve — sem explicar tudo"
+    linha_3: "Prova/gancho — imagem, nome de autoridade, data ou notícia relacionada"
+    linha_4: "CTA direta — 'Clique aqui para ver'"
+    opcional: "Personalização no primeiro elemento (nome, cidade, faixa etária)"
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+  fluxo_safe_para_intrigante:
+    # Processo de criação, teste e escala de peças DIC (adaptado de lift notes para ads).
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+    - "1. Identifique o público-alvo da peça"
+    - "2. Comece com versões 'safe' (diretas, benefício claro) para provar que a oferta converte"
+    - "3. Só depois teste versões mais curiosas/controversas (DIC pleno)"
+    - "4. Use prova social, notícias e ganchos atuais"
+    - "5. Personalize quando possível (nome, cidade)"
+    - "6. Conecte o criativo à headline do destino — sem conexão, a conversão cai (congruência criativo→destino, gate GA-06)"
+    - "7. Use imagens/GIFs intrigantes para aumentar cliques (testar)"
+    - "8. Mensure performance; não confunda cliques com conversões"
+    - "9. Itere mantendo SEMPRE uma versão 'safe' como backup"
+    - "10. Ao performar bem mantendo conversão, escale"
+  proporcao_de_teste: "Ao gerar lote de variações DIC: 5 versões seguras (diretas, benefício claro) + 5 versões intrigantes (DIC pleno) por tema, indicando para qual público cada versão é recomendada."
+  # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# INTERRUPÇÃO DE PADRÃO — aberturas anti-reatância
+# "Entrar na casa sem disparar o alarme" anti-venda do tráfego frio.
+# [fonte: EXTRACT-EVALDO-S09-11.md]
+# ─────────────────────────────────────────────────────────────────────────────
+interrupcao_de_padrao:
+  tres_estrategias_de_abertura:
+    # As 3 estratégias que evitam a defesa anti-venda em tráfego frio — são
+    # exatamente os formatos de abertura de criativo frio.
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+    - nome: "História (PIG — Punch In Gut)"
+      definicao: "Abrir com história emocional visceral: cena sensorial de impacto imediato, personagem com conflito, terminando no novo mecanismo."
+      evidencia: "Reescritas de lead como história emocional geraram +70% (Chris Haddad) e +100% (Joe Barton) de conversão em tráfego frio."
+      # [fonte: EXTRACT-EVALDO-S09-11.md]
+    - nome: "Interrupção de padrão"
+      definicao: "Choque sensorial RELEVANTE ao tema (som, vídeo, personagem, profecia, documento) conectado imediatamente ao benefício — nunca choque gratuito."
+      # [fonte: EXTRACT-EVALDO-S09-11.md]
+    - nome: "Demonstração"
+      definicao: "Validar a promessa com prova visual/empírica: produto funcionando, antes/depois, teste independente. Mostrar > dizer."
+      # [fonte: EXTRACT-EVALDO-S09-11.md]
+  estrutura_video_5_blocos:
+    # Blueprint direto de criativo de vídeo com interrupção de padrão.
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+    - bloco: 1
+      conteudo: "Som/visual chocante relacionado ao tema (ex.: som de tinnitus, documento confidencial)"
+    - bloco: 2
+      conteudo: "Frase curta de contexto (não venda direta)"
+    - bloco: 3
+      conteudo: "Personagem com autoridade (vestimenta/cenário comunicam a credencial)"
+    - bloco: 4
+      conteudo: "Benefício com número específico (ex.: '$15.760 a cada duas semanas')"
+    - bloco: 5
+      conteudo: "CTA leve para assistir/ver tudo"
+  timing_video_demonstracao_90s:
+    # Timing exato por bloco para vídeo de demonstração.
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+    interrupcao_de_padrao: "5 segundos (som/visual)"
+    afirmacao_de_autoridade: "10 segundos"
+    demonstracao_real: "40 segundos (passo a passo com números)"
+    prova_social_testemunho: "20 segundos"
+    cta_suave: "15 segundos"
+  regra_pos_abertura: "CTAs suaves só APÓS desarmar a reatância; depois prova social/credibilidade; fechamento com opções (DIY vs compra) e push-pull."
+  # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PRINCÍPIOS DE ATENÇÃO
+# Por que os primeiros segundos precisam de estímulo primitivo, não de argumento.
+# ─────────────────────────────────────────────────────────────────────────────
+principios_de_atencao:
+  - nome: "Filtros reptilianos"
+    principio: "O cérebro filtra estímulos por ameaça/atenção. Headlines e aberturas precisam atravessar esses filtros (novidade, choque, relevância pessoal) ANTES de qualquer argumento racional. Os primeiros segundos do criativo pedem estímulo primitivo (som, choque, novidade), não argumento."
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+  - nome: "Novidade"
+    principio: "O cérebro presta atenção ao novo. Palavras que indicam novidade ('novo', 'pela primeira vez na história') atravessam o filtro de atenção e aumentam CTR."
+    angulo_relacionado: ANG-01
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+  - nome: "Curiosidade sem promessa"
+    principio: "Em mercados saturados de promessas, a curiosidade pura (sem promessa) reduz reatância e puxa cliques — provoca a pergunta sem prometer resultado."
+    angulo_relacionado: ANG-12
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+  - nome: "Violação de expectativa"
+    principio: "Headlines que geram 'como isso é possível?' forçam a leitura. Dizer o oposto do senso comum cria dissonância que obriga a continuar."
+    angulo_relacionado: ANG-05
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+  - nome: "Personalização = atenção"
+    principio: "Dados do público (nome, cidade/estado, faixa etária, hobby) elevam atenção e relevância percebida. Chamar o público-alvo pelo identificador na primeira linha do anúncio (ex.: 'Atenção, cidadãos dos EUA com 50 anos ou mais,')."
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+  - nome: "Gatilho do proibido"
+    principio: "Hooks que soam como revelação proibida geram atenção ('might get fired for exposing this... feels forbidden'). Padrão comprovado: revelação que 'não deveria' ser feita — base do formato retail-expose."
+    angulo_relacionado: ANG-11
+    # [fonte: EXTRACT-MOD-09-13.md]
+  - nome: "Mostrar > Dizer"
+    principio: "Demonstrações visuais/empíricas, comportamento observável e validação por terceiros (clipes de TV, testes independentes) são mais persuasivos que afirmações diretas. Criativos de demonstração superam criativos de afirmação."
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# EYEBROW (SOBRANCELHA) — linha acima da headline
+# Funciona como primeira linha do anúncio e abrigo de disclaimers.
+# [fonte: EXTRACT-EVALDO-S09-11.md]
+# ─────────────────────────────────────────────────────────────────────────────
+eyebrow:
+  funcoes:
+    - funcao: "Autoridade"
+      exemplo: "Analista de ações número um da América diz:"
+    - funcao: "Urgência"
+      exemplo: "Previsão urgente da mesa de Ray Blanco"
+    - funcao: "Novidade"
+      exemplo: "Novo e surpreendente lançamento médico:"
+    - funcao: "Personalização"
+      exemplo: "Atenção, cidadãos dos EUA com 50 anos ou mais,"
+    - funcao: "Data/prazo"
+      exemplo: "Aja antes de 20 de julho"
+  uso_para_compliance: "Remover conteúdo legal da headline colocando a declaração legal/precaução na sobrancelha."
+  heuristicas:
+    - "Eyebrows com autoridade, urgência ou personalização tendem a subir o CTR"
+    - "Data/prazo na sobrancelha aumenta urgência"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PROCESSO DE GERAÇÃO — da ideia central à headline vencedora (10 passos)
+# [fonte: EXTRACT-EVALDO-S09-11.md]
+# ─────────────────────────────────────────────────────────────────────────────
+processo_de_geracao:
+  passos:
+    - "1. Liste a ideia central da oferta (one belief / Big Promise)"
+    - "2. Aplique um a um os 13 ângulos sobre essa ideia"
+    - "3. Para cada ângulo, escreva múltiplas headlines TOTALMENTE diferentes (não pequenas variações)"
+    - "4. Inclua versões com aspas (testes indicam que aspas superam sem aspas)"
+    - "5. Gere eyebrows personalizadas focando autoridade, urgência ou público (idade, estado, hobby)"
+    - "6. Combine elementos vencedores de headlines distintas em híbridos"
+    - "7. Priorize headlines RADICALMENTE diferentes nos testes A/B"
+    - "8. Teste em amostras e mantenha as que convertem melhor"
+    - "9. Se o jurídico exigir atenuação (ex.: previsões), mova a declaração legal para a sobrancelha"
+    - "10. Escale a vencedora e continue iterando"
+  volume:
+    minimo_por_oferta: 20   # escrever 20+ headlines pelos 13 ângulos com diversidade radical
+    maximo_exercicio: 100   # heurística de volume: exercício de "escrever 100 headlines"
+    exercicio_padrao: 50    # exercício sugerido: 50 headlines pelas 13 categorias
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+  prompt_gerador: >-
+    Você é especialista em headlines. Para o produto [NOME DO PRODUTO] que faz
+    [benefício curto], público-alvo [descrição], gere 10 headlines por cada um dos
+    13 ângulos abaixo: (1) Novidade, (2) Grátis, (3) Pergunta intrigante,
+    (4) História pessoal, (5) Violar expectativas, (6) Resultado final,
+    (7) Aviso urgente, (8) Previsão chocante, (9) Posicionar como notícia,
+    (10) Fácil e rápido, (11) Controvérsia, (12) Curiosidade sem promessa,
+    (13) Emoção social. Para cada headline, inclua variação com aspas e sugestão
+    de sobrancelha (eyebrow) personalizada para idade ou estado.
+  # [fonte: EXTRACT-EVALDO-S09-11.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# REGRAS DE TESTE DOS ÂNGULOS
+# ─────────────────────────────────────────────────────────────────────────────
+regras_de_teste:
+  - regra: "Variações radicalmente diferentes"
+    detalhe: "Priorizar nos testes A/B headlines de ângulos DISTINTOS, não micro-variações do mesmo ângulo."
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+  - regra: "Par safe + intrigante obrigatório"
+    detalhe: "Creatives que aumentam cliques podem reduzir conversão na ponta (clickbait prejudica vendas). Fluxo: começar safe → provar conversão → só então testar intrigante → escalar apenas o que mantém conversão. Nunca substituir 100% do tráfego por variações clickbait sem validar conversão final."
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+  - regra: "Amostra mínima antes de concluir"
+    detalhe: "A/B com mínimo de 800 cliques (faixa de decisão 800-1000 cliques) antes de declarar vencedor. O mercado é a verdade final — nenhuma opinião substitui teste."
+    # [fonte: EXTRACT-EVALDO-S09-11.md]
+  - regra: "Testar com e sem aspas"
+    detalhe: "Sempre incluir a variação com aspas de cada headline candidata — testes indicam que aspas superam sem aspas."
+    # [fonte: EXTRACT-EVALDO-S09-11.md]

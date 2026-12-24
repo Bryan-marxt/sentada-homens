@@ -1,0 +1,46 @@
+{
+  "squad": "maquina-de-anuncios",
+  "version": "2.0.0",
+  "product": null,
+  "campanha": {
+    "destino": null,
+    "plataformas": [],
+    "formatos_disponiveis": [],
+    "formatos_em_teste": [],
+    "arquetipos": [],
+    "nicho": null
+  },
+  "modo_conservador": false,
+  "rodada_atual": 1,
+  "rodadas": [
+    {
+      "numero": 1,
+      "status": "IDLE",
+      "outputs_dir": "output/rodada-01/",
+      "pecas_entregues": 0,
+      "arquetipos_em_teste": [],
+      "formatos_em_teste": [],
+      "metricas_importadas": false,
+      "vencedores": []
+    }
+  ],
+  "hook_bank": {
+    "total": 0,
+    "testados": 0,
+    "vencedores": [],
+    "descartados": 0
+  },
+  "pipeline": {
+    "current_step": null,
+    "current_agent": null,
+    "status": "IDLE",
+    "fase": null,
+    "checkpoints_approved": [],
+    "gates_log": []
+  },
+  "session": {
+    "started_at": null,
+    "last_action_at": null,
+    "is_active": false
+  }
+}

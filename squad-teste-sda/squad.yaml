@@ -1,0 +1,149 @@
+# =============================================================================
+# SQUAD — MÁQUINA DE ADS MILIONÁRIOS v2.0.0
+# Manifesto do squad: hierarquia, agentes, data files, protocolos, templates
+# e regras de orquestração. Pipeline detalhado em pipeline/pipeline.yaml.
+# =============================================================================
+
+name: Máquina de ADS Milionários
+code: maquina-de-anuncios
+version: 2.0.0
+author: Antoni Dinamar
+team: Equipe Antoni Dinamar
+description: >
+  Squad de alta performance para produção de anúncios de imagem e vídeo em lote —
+  e SOMENTE anúncios (nada de VSL, advertorial, landing page ou e-mail). Comandado
+  pelo Capitão (orquestrador-chefe Tier 0) que conduz 8 especialistas em pipeline de
+  16 steps com 3 fases: FUNDAÇÃO (diagnóstico de 8 perguntas, recon em 5 frentes com
+  caracterização do destino do clique, mapa de ângulos + brief de criativos, e
+  modelagem de arquitetura — Estêvão seleciona esqueletos validados e entrega
+  blueprints beat-a-beat por ângulo × arquétipo × formato), PRODUÇÃO EM LOTE (hook
+  bank de 80+ hooks ANTES de qualquer peça, scripts de vídeo e ads de imagem em
+  paralelo, review por lote com filtro anti-IA, compliance, congruência estrutural
+  e essenciais Makepeace, matriz de teste {ângulo × arquétipo × formato × hook} +
+  plano de lançamento com nomenclatura única por peça) e ITERAÇÃO (/rodada: importar
+  métricas, diagnóstico kill/scale/iterate no modo ANDROMEDA, direção da próxima
+  rodada). Lotes de 30-50+ variações, 10 gates automáticos (GA-01..GA-10),
+  5 checkpoints (C1-C5) e hook-bank persistente entre rodadas. Filosofia: não invente
+  esqueleto — modele um campeão de 10M+ views e troque a pele; anúncios são bateria
+  de artilharia — volume, medição e recarga com correção de mira.
+icon: 🎖️
+performance_mode: alta-performance
+created: 2026-07-02
+updated: 2026-07-03
+
+# === HIERARQUIA TIER ===
+tiers:
+  tier_0_command:
+    name: "Comando"
+    agents:
+      - capitao                         # 🎖️ Capitão — Orquestrador-Chefe
+  tier_1_operations:
+    name: "Operações"
+    agents:
+      - recon                           # 📡 Rita Radar
+      - angle-strategist                # 🧭 Helena Ângulo
+      - structure-modeler               # 🏛️ Estêvão Estrutura
+      - hook-master                     # 🪝 Gustavo Gancho
+      - video-scripter                  # 🎬 Vitor Vídeo
+      - static-creator                  # 🖼️ Sofia Estática
+      - test-strategist                 # 🎯 Dante Dados
+      - reviewer                        # 🛡️ Vera Veredito
+
+agents:
+  - agents/capitao/agent.md             # 🎖️ CAPITÃO — Orquestrador-Chefe (Tier 0): diagnóstico, checkpoints C1-C5, gestão de rodadas, RESUMO-RODADA
+  - agents/recon/agent.md               # 📡 Rita Radar — pesquisa + espionagem em 5 frentes (avatar verbatim, ad libraries, comentários/objeções, awareness, destino do clique)
+  - agents/angle-strategist/agent.md    # 🧭 Helena Ângulo — mapa de ângulos (13 ângulos × awareness × 6 eixos), brief de criativos, dimensionamento da matriz
+  - agents/structure-modeler/agent.md   # 🏛️ Estêvão Estrutura — modela arquiteturas validadas (7 arquétipos) em blueprints beat-a-beat por ângulo × arquétipo × formato (step-03b, entre Helena e o C2)
+  - agents/hook-master/agent.md         # 🪝 Gustavo Gancho — hook bank de 80+ hooks em 10-12 categorias; curador do banco entre rodadas
+  - agents/video-scripter/agent.md      # 🎬 Vitor Vídeo — scripts com shot list e tempos (UGC, reply video, retail-expose, vídeo-ad modular, slideshow)
+  - agents/static-creator/agent.md      # 🖼️ Sofia Estática — ads de imagem atômicos (headline + primary text + direção visual + prompt de imagem + specs)
+  - agents/test-strategist/agent.md     # 🎯 Dante Dados — matriz de teste, nomenclatura, plano de lançamento, diagnóstico de performance
+  - agents/reviewer/agent.md            # 🛡️ Vera Veredito — review POR LOTE: anti-IA, compliance/claims, congruência criativo→destino, congruência estrutural/4 invariantes (GA-09), essenciais Makepeace (GA-10)
+
+skills:
+  - web_search
+  - web_fetch
+
+data:
+  # Knowledge files (.md — agente APRENDE)
+  - pipeline/data/tone-of-voice.md
+  - pipeline/data/quality-criteria-ads.md       # rubrica de lote da Vera (10 critérios)
+  # Data files (.yaml — agente CONSULTA)
+  - pipeline/data/anti-ia-blacklist.yaml        # blacklist de 131 termos (filtro anti-IA)
+  - pipeline/data/objections-playbook.yaml
+  - pipeline/data/retargeting-tiers.yaml
+  - pipeline/data/hook-formulas.yaml            # fórmulas + hooks fragmentados, Nope Sequence, curiosity statements
+  - pipeline/data/benchmarks-ads.yaml           # watch time 22s/54s/2min, hook rate 3s, 800-1000 cliques, TikTok 8%/30s
+  - pipeline/data/formatos-plataforma.yaml      # durações, aspect ratio, safe zones, limites por plataforma
+  - pipeline/data/eixos-de-variacao.yaml        # 6 eixos de variação de criativos
+  - pipeline/data/angulos-headline.yaml         # 13 ângulos + DIC + interrupção de padrão
+  - pipeline/data/compliance-claims.yaml        # proibições por plataforma × nicho + disclaimers
+  # === v2.0 — arquitetura, formato e conhecimento destilado (PORTÁVEL) ===
+  - pipeline/data/estruturas-invisiveis.yaml    # 52 beats (hook/mecanismo/prova/oferta) + 3 padrões de sequência (Estêvão, Vitor, Helena)
+  - pipeline/data/formatos-criativos.yaml       # 15 formatos + Reaction Ads com quando_usar e convenções (Vitor, Sofia, Helena, Dante)
+  # Knowledge destilado (.md — agente APRENDE)
+  - pipeline/data/arquiteturas-validadas.md     # 7 arquétipos + esqueletos + fontes-validação (views) + variações + anti-padrões + 4 invariantes (Estêvão, Helena, Vitor, Dante)
+  - pipeline/data/makepeace-177-destilado.md    # essenciais Makepeace: desejo + USP + urgência + ação; Switch Sides; Dominant Emotion (Gustavo, Helena, Vitor, Vera, Dante)
+  - pipeline/data/makepeace-killer-e-falhas.md  # modos de falha e "killers" de anúncio — critério do GA-10 (Vera)
+  - pipeline/data/playbook-saude.md             # playbook do nicho saúde (Helena, Vitor, Sofia, Vera)
+  - pipeline/data/metodologia-copy10x.md
+  - pipeline/data/precedencia-doutrinas.md   # arbitragem VVN × arquétipos × blacklist + regra única de kill (conceito=gasto, peça=amostra)        # doutrina Teoria do Ecossistema + vender o clique vs a solução (todos)
+  - pipeline/data/metodo-vvn-destilado.md       # Acreditabilidade > Curiosidade, Índice Prolífico, Loop de Morte (Vera, Dante, Estêvão)
+  - pipeline/data/copywriter-senior-destilado.md # 10 mestres, padrões por formato, anti-IA (Gustavo, Vitor, Sofia)
+  - pipeline/data/andromeda-destilado.md        # ANDROMEDA, HYDRA, kill thresholds, DSL vs VSL (Dante)
+
+protocols:
+  - pipeline/protocols/delegacao.md             # handoff em 7 campos entre agentes
+  - pipeline/protocols/diagnostico-briefing.md  # 8 perguntas do Capitão (step-01)
+  - pipeline/protocols/gates.md                 # GA-01..GA-10 com critérios numéricos
+  - pipeline/protocols/filtro-autenticidade.md  # anti-IA aplicado a headline/script
+  - pipeline/protocols/voice-instillation-lite.md  # só quando expert/UGC real grava
+  - pipeline/protocols/nomenclatura.md          # ID único: R{rodada}-{angulo}-{formato}-{hook}
+  - pipeline/protocols/leitura-de-metricas.md   # template de coleta + regras kill/scale/iterate
+
+templates:
+  squad: core/templates/squad/
+  files:
+    # Vídeo
+    - core/templates/squad/ugc-script-template.md
+    - core/templates/squad/reply-video-template.md
+    - core/templates/squad/retail-expose-template.md
+    - core/templates/squad/video-ad-modular-template.md
+    - core/templates/squad/adhd-hook-framework.md
+    - core/templates/squad/nope-sequence.md
+    - core/templates/squad/short-vsl-3-7min-generator.md    # base dos vídeo-ads 1-4min
+    - core/templates/squad/short-form-vsl-generator.md      # base dos vídeo-ads 1-4min
+    # Imagem
+    - core/templates/squad/static-ad-template.md
+    - core/templates/squad/carousel-template.md
+    - core/templates/squad/image-prompt-template.md
+    # Estratégia e teste
+    - core/templates/squad/hook-bank-template.md
+    - core/templates/squad/brief-de-criativos-template.md
+    - core/templates/squad/matriz-de-teste-template.md
+
+pipeline: pipeline/pipeline.yaml
+
+# === ORQUESTRAÇÃO ===
+orchestration:
+  master_agent: capitao
+  always_invoke_first: true         # Capitão aparece em TODO comando
+  except_in:                        # Exceções (skills avulsas — não invocam o Capitão)
+    - hook-blitz
+    - reply-videos
+    - retail-expose
+  user_address: "comandante"        # Como o Capitão chama o usuário
+  voice_perspective: "third_person" # Capitão fala em 3ª pessoa
+
+# === V2.0.0 — COMPOSIÇÃO ===
+composicao_v2:
+  agentes: 9              # 1 Tier 0 (Capitão) + 8 Tier 1 (especialistas, inc. Estêvão Estrutura)
+  steps_pipeline: 16      # 13 fundação/produção (01-04 + step-03b + 05-12) + 3 iteração (R1-R3)
+  checkpoints: 5          # C1-C5 (4 na rodada 1; 2 por rodada N: C5 + C4)
+  gates_automaticos: 10   # GA-01..GA-10 (critérios numéricos em pipeline/protocols/gates.md; GA-06 PRIMÁRIO)
+  modos: 4                # default, imagem_only, video_only, rodada (+ modo ANDROMEDA no diagnóstico do Dante)
+  skills: 8               # 4 sistema (run/status/resume/next) + /rodada + 3 avulsas (hook-blitz/reply-videos/retail-expose)
+  protocolos: 7
+  data_files: 22          # 11 base + 10 v2.0 (arquitetura, formato, Makepeace, playbook-saúde, copy10x, VVN, copywriter-sênior, ANDROMEDA)
+  templates: 14
+  saida_exclusiva: "anúncios de imagem e vídeo — em lotes de 30-50+ variações por rodada"

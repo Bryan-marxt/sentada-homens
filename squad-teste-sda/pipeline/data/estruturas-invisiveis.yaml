@@ -1,0 +1,1022 @@
+# ============================================================================
+# ESTRUTURAS INVISÍVEIS — Taxonomia de Beats de Persuasão
+# ============================================================================
+# O QUE É ISTO: a decomposição de anúncios campeões em BEATS — unidades
+#        funcionais de persuasão. Um anúncio não é "texto", é uma SEQUÊNCIA de
+#        beats, cada um fazendo um trabalho específico na mente do lead.
+#        Trocar o nicho e manter a sequência de beats = replicar o vencedor.
+#
+# BASE: padrões estruturais destilados de anúncios de vídeo de alta performance
+#        em resposta direta. Nichos cobertos: intestino, emagrecimento, próstata,
+#        relacionamento, rejuvenescimento/melasma, diabetes, zumbido.
+#        Cada beat vem com um EXEMPLO ILUSTRATIVO (paráfrase genérica ou caso
+#        fictício em pt-BR) que ensina a função — não é transcrição de peça real.
+#
+# ESTRUTURA: beats agrupados por FASE do anúncio.
+#   - abertura_hook        : primeiros 3-8s, ganhar a atenção e o "continue"
+#   - desenvolvimento_mec  : problema, mecanismo, causa raiz, solução
+#   - prova                : credibilidade que torna o claim acreditável
+#   - oferta_cta           : transição, produto, escassez, chamada à ação
+#
+# GLOSSÁRIO DE SIGLAS:
+#   MUP  = Mecanismo Único do Problema (a causa raiz "real" e desconhecida)
+#   MSOL = Mecanismo Único da Solução (o "como" novo que resolve o MUP)
+#   RW   = Reason Why (a razão/mecanismo que sustenta um claim)
+#   CTA  = Call To Action
+#
+# Cada beat tem: id, nome, funcao, quando_usar, sinais, exemplos (ILUSTRATIVOS).
+# Os beats de maior uso trazem também contra_exemplo (linha ruim + porquê) —
+# derivados dos ANTI-PADRÕES ❌ de arquiteturas-validadas.md [padrao-de-mercado].
+# Beats de modo CLÁSSICO com risco de conta trazem o campo arbitragem
+# (ver precedencia-doutrinas.md, Conflito 1).
+# ============================================================================
+
+meta:
+  fonte: "Taxonomia de beats destilada de anúncios de vídeo de alta performance em resposta direta"
+  faixa_performance: "peças de altíssimo alcance validadas em mídia paga"
+  nichos: [intestino, emagrecimento, prostata, relacionamento, rejuvenescimento, melasma, diabetes, zumbido]
+  total_beats: 52
+  distribuicao_beats:
+    fase_abertura_hook: 10
+    fase_desenvolvimento_mecanismo: 20
+    fase_prova: 8
+    fase_oferta_cta: 14
+  principio_central: >
+    Um anúncio campeão é uma SEQUÊNCIA de beats funcionais, não um texto criativo.
+    O beat define O QUE aquela linha faz na mente do lead. Modelar = manter a
+    sequência de beats e trocar o conteúdo pelo novo nicho/oferta.
+  siglas:
+    MUP: "Mecanismo Único do Problema — a causa raiz real, desconhecida, que reframa o problema"
+    MSOL: "Mecanismo Único da Solução — o 'como' novo que ataca o MUP"
+    RW: "Reason Why — razão/mecanismo que dá lastro a um claim"
+    CTA: "Call To Action"
+
+# ============================================================================
+# FASE 1 — ABERTURA / HOOK
+# Objetivo: fisgar em 3-8s. Ganhar a atenção e o comando "continue assistindo".
+# ============================================================================
+fase_abertura_hook:
+
+  - id: HOOK-CURIO
+    nome: "Curiosidade / Violar Expectativas"
+    funcao: >
+      Abre um loop aberto no cérebro do lead que só fecha continuando a assistir.
+      Instala uma pergunta ou afirmação que contradiz o que o lead acredita saber.
+    quando_usar: "Como PRIMEIRA linha, quando o lead ainda não tem motivo pra parar o scroll."
+    sinais:
+      - "Afirmação negativa contraintuitiva ('Não faça X antes de ver isto')"
+      - "'Isso muda tudo o que sabemos sobre ___'"
+      - "Cria estranheza deliberada"
+    exemplos:
+      - nicho: "Emagrecimento"
+        linha: "Não tome aquele chá de sempre antes de ver isto."
+      - nicho: "Zumbido"
+        linha: "Isso muda tudo o que a gente achava que sabia sobre zumbido."
+
+  - id: HOOK-PARADOX
+    nome: "Pergunta Paradoxal"
+    funcao: >
+      Faz o lead se surpreender com uma relação improvável (ingrediente banal x
+      resultado grande), abrindo curiosidade e sugerindo que existe um segredo simples.
+    quando_usar: "Abertura de nichos de saúde onde a solução é uma 'coisinha simples'."
+    sinais:
+      - "'Quem poderia imaginar que [algo pequeno] poderia [resultado grande]?'"
+      - "'Você sabia que [condição] não tem nada a ver com [causa óbvia]?'"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Quem poderia imaginar que esse ingrediente tão banal ajudaria a estabilizar a glicose?"
+      - nicho: "Diabetes"
+        linha: "Você sabia que o tipo 2 pode não ter nada a ver com quantos carboidratos você come?"
+
+  - id: HOOK-INGRED
+    nome: "Ingrediente Incomum / Contrarian"
+    funcao: >
+      Ancora a solução num ingrediente estranho, banal ou 'que você já tem em casa',
+      gerando curiosidade + baixa barreira percebida ('é fácil e barato').
+    quando_usar: "Aberturas de saúde/beleza com receita caseira; combina com HOOK-PARADOX."
+    sinais:
+      - "'adicionar um ingrediente incomum a um copo de água morna'"
+      - "'um simples truque com açúcar'"
+      - "Ingrediente contra-intuitivo pro nicho (açúcar pra diabetes)"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "Você sabia que juntar um ingrediente inusitado a um copo de água morna pode renovar a pele quase da noite para o dia?"
+      - nicho: "Diabetes"
+        linha: "Existe um truque simples, feito com uma pitada de açúcar, que qualquer um faz em casa para equilibrar a glicose."
+
+  - id: HOOK-RECEITA
+    nome: "Receita/Truque Simples + Resultado Final"
+    funcao: >
+      Entrega imediatamente uma promessa-receita concreta e o resultado final,
+      criando uma imagem mental de facilidade e transformação rápida.
+    quando_usar: "Formato 'receitinha/wiki-how'; hook que já mostra o método e o payoff."
+    sinais:
+      - "'Beber [X] antes de dormir [resultado]'"
+      - "'Tente este ritual de X minutos'"
+      - "Verbo de ação + tempo curto + reversão do problema"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Beber água morna antes de dormir reinicia o açúcar no sangue e reverte o tipo 2."
+      - nicho: "Rejuvenescimento"
+        linha: "Faça este ritual matinal de 10 minutos hoje à noite para reverter os sinais de envelhecimento."
+
+  - id: HOOK-CONTINUE
+    nome: "Hook de Continue / É Pra Você"
+    funcao: >
+      Qualifica o lead certo e dá uma ordem explícita de continuar prestando atenção,
+      transformando espectador passivo em participante engajado.
+    quando_usar: "Logo após o gancho de abertura, para 'travar' a audiência-alvo."
+    sinais:
+      - "'Então, se você [tem o problema], ouça isso'"
+      - "'preste muita atenção'"
+    exemplos:
+      - nicho: "Intestino"
+        linha: "Então, se você vive constipado ou inchado, presta atenção nisto aqui."
+      - nicho: "Rejuvenescimento"
+        linha: "Se você quer sumir com as rugas rápido, sem perder o aspecto natural, precisa entender a causa raiz da pele envelhecida."
+
+  - id: HOOK-IDENT
+    nome: "Identificação de Grupo / Idade da Persona"
+    funcao: >
+      Faz o lead sentir 'estão falando comigo' ao listar dores/idade específicas,
+      aumentando relevância e permanência.
+    quando_usar: "Aberturas ou logo após hook, para estreitar o público e criar espelho."
+    sinais:
+      - "'Se você vem tendo [sintoma], [sintoma], [sintoma]...'"
+      - "'Eu recentemente completei 65 anos'"
+      - "'ei você' + descrição do estado do lead"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "Se você anda notando mais rugas, mais linhas finas e marcas de expressão, ou se a flacidez te faz sentir mais velha…"
+      - nicho: "Rejuvenescimento"
+        linha: "Se a sua pele já está envelhecida, então evite beber água gelada."
+
+  - id: HOOK-HIST
+    nome: "História Emocional de Abertura + Medo"
+    funcao: >
+      Abre com uma micro-história chocante que dramatiza a pior consequência do
+      problema, gerando medo visceral e prendendo pela narrativa.
+    quando_usar: "Formato normal/cinematográfico; quando o medo é o motor emocional do nicho."
+    sinais:
+      - "Cena concreta com personagem (mãe, paciente) + desfecho grave (hospital, cirurgia)"
+      - "Detalhe físico desconfortável"
+    exemplos:
+      - nicho: "Intestino"
+        linha: "Depois de três dias sem ir ao banheiro, minha mãe foi parar no hospital para remover cirurgicamente o que estava preso no intestino dela."
+      - nicho: "Relacionamento"
+        linha: "Alguma mulher já mentiu pra você, brincou com seus sentimentos, te traiu, sumiu sem explicação e te fez sentir como se você não valesse nada?"
+
+  - id: HOOK-CONTRARIAN
+    nome: "Contrarian / Quebra de Crença"
+    funcao: >
+      Ataca de frente uma crença dominante do nicho, posicionando o comunicador
+      como quem sabe a verdade que 'ninguém conta'.
+    quando_usar: "Quando o lead tem uma crença arraigada errada que precisa ser demolida cedo."
+    sinais:
+      - "'Pare de fazer X'"
+      - "'não tem porquê fazer [solução padrão]'"
+      - "'[condição] não tem nada a ver com [seus órgãos/causa óbvia]'"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "Gente, sinceramente, não tem por que gastar com aquele procedimento estético caro hoje em dia."
+      - nicho: "Zumbido"
+        linha: "Problemas de audição não têm nada a ver com os seus ouvidos."
+    contra_exemplo:
+      linha: "Tudo o que você sabe está errado."
+      por_que: "contrarian sem alvo — não nomeia QUAL crença quebra nem sobre o quê; vira provocação genérica que não segura o scroll. Sempre atacar UMA crença específica do nicho."
+
+  - id: HOOK-ONETHING
+    nome: "The One Thing"
+    funcao: >
+      Reduz toda a complexidade a UMA única coisa que importa, criando foco absoluto
+      e a sensação de que existe um atalho definitivo.
+    quando_usar: "Quando quer simplicidade radical; promete que há só um segredo/alavanca."
+    sinais:
+      - "'a única coisa que você precisa fazer'"
+      - "'Aqui está o grande segredo sobre ___'"
+    exemplos:
+      - nicho: "Relacionamento"
+        linha: "Olha o grande segredo sobre as mulheres: a gente quer que você flerte com a gente..."
+      - nicho: "Diabetes"
+        linha: "Ninguém comenta isso, mas se você tem glicemia alta, a única coisa que precisa fazer a partir de hoje é isto aqui."
+
+  - id: HOOK-PROVASOCIAL-OPEN
+    nome: "Prova Social de Abertura"
+    funcao: >
+      Abre com números/multidão já fazendo o método, ativando prova social e FOMO
+      antes mesmo de explicar o quê.
+    quando_usar: "Hooks que querem credibilidade instantânea via 'milhares já fazem'."
+    sinais:
+      - "'12.700 franceses reduziram...'"
+      - "'Milhares de pessoas estão aparentemente recuperando...'"
+    exemplos:
+      - nicho: "Próstata"
+        linha: "Mais de 12 mil homens já reduziram bastante os problemas de próstata com uma pequena mudança na rotina diária."
+      - nicho: "Diabetes"
+        linha: "Milhares de pessoas estão retomando o controle do açúcar no sangue toda noite enquanto dormem, adicionando um ingrediente incomum a um copo de água morna antes de deitar."
+
+# ============================================================================
+# FASE 2 — DESENVOLVIMENTO / MECANISMO
+# Objetivo: reframar o problema (MUP), invalidar o que o lead já tentou, e
+# apresentar o mecanismo da solução (MSOL) como novo, único e inevitável.
+# ============================================================================
+fase_desenvolvimento_mecanismo:
+
+  - id: DEV-INVALIDA
+    nome: "Invalidando Outras Soluções"
+    funcao: >
+      Destrói as soluções que o lead já tentou ou conhece, criando um vácuo que só
+      o MSOL preenche. Remove a objeção 'já tentei isso e não funcionou'.
+    quando_usar: "Repetidamente ao longo do anúncio, sempre antes de apresentar a solução 2.0."
+    sinais:
+      - "'não é engolindo [X] ou [Y]'"
+      - "'não importa que [medicação/tratamento] você use, você está tratando os sintomas'"
+      - "Nega fibra, água, laxante, colágeno, aparelho, cremes"
+    exemplos:
+      - nicho: "Intestino"
+        linha: "E não é engolindo copo atrás de copo de fibra, porque isso só piora a situação."
+      - nicho: "Zumbido"
+        linha: "Não importa que aparelho auditivo você use ou que tratamento tente, você está só tratando o sintoma, nunca a verdadeira causa raiz."
+    contra_exemplo:
+      linha: "Nada do que você tentou funciona de verdade."
+      por_que: "invalida sem nomear O QUE falhou nem POR QUE — vira antítese oca; sempre nomear a solução 1.0 e o limite específico dela."
+
+  - id: DEV-SPOILER-MUP
+    nome: "Spoiler do MUP (Mecanismo Único do Problema)"
+    funcao: >
+      Revela que a causa raiz REAL do problema não é o que o lead pensa — é algo novo,
+      específico e desconhecido. Reframa o problema e prepara terreno pro MSOL exclusivo.
+    quando_usar: "Coração do anúncio; após invalidar soluções, para explicar 'por que nada funcionou'."
+    sinais:
+      - "'a verdadeira causa raiz é [mecanismo específico e estranho]'"
+      - "'uma única causa raiz'"
+      - "Nomeia o vilão biológico (proteína canibal, células pegajosas, cabelo nervoso)"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "O que a maioria das mulheres não sabe é que existe uma enzima na nossa pele, apelidada de 'proteína que devora o colágeno'."
+      - nicho: "Diabetes"
+        linha: "Descobriram que a verdadeira causa raiz parece ser o acúmulo de um muco pegajoso bloqueando a área onde o açúcar deveria drenar dos rins..."
+    contra_exemplo:
+      linha: "A verdadeira causa do seu problema é algo que ninguém te conta."
+      por_que: "promete causa raiz sem nomeá-la nem dar pista concreta — curiosidade vazia sem mecanismo; o beat exige um vilão específico e nomeável (enzima, muco, fibra nervosa)."
+
+  - id: DEV-EXPLICA-MUP
+    nome: "Explicação do MUP / Mecanismo do Problema + Analogia"
+    funcao: >
+      Detalha COMO o mecanismo do problema opera, usando analogias do cotidiano para
+      dar 'acreditabilidade' e sensação de entendimento científico.
+    quando_usar: "Logo após o Spoiler do MUP, para o lead 'engolir' a nova causa raiz."
+    sinais:
+      - "'Veja, os músculos ao redor do seu sistema digestivo... da mesma maneira que você aperta a pasta de dente'"
+      - "Explica o processo passo a passo com metáfora concreta"
+    exemplos:
+      - nicho: "Intestino"
+        linha: "Os músculos em volta do sistema digestivo empurram a comida pelo estômago, igual quando você espreme o tubo de pasta de dente."
+      - nicho: "Rejuvenescimento"
+        linha: "Essa enzima se multiplica conforme envelhecemos e vai consumindo o colágeno de dentro da pele sem parar."
+
+  - id: DEV-VERDADEIRA-CAUSA
+    nome: "A Verdadeira Causa"
+    funcao: >
+      Declara categoricamente a causa raiz descoberta, contrastando com as causas
+      'falsas' que o lead acreditava (idade, genética, dieta).
+    quando_usar: "Fecho do bloco de mecanismo do problema; sela a nova crença."
+    sinais:
+      - "'E não tem nada a ver com [causa óbvia], mas sim [mecanismo real]'"
+      - "'a verdadeira causa raiz do [problema]'"
+    exemplos:
+      - nicho: "Zumbido"
+        linha: "E não tem nada a ver com barulho alto, com os seus ouvidos, com idade ou genética, mas sim com fibras nervosas defeituosas entre o ouvido e o cérebro."
+      - nicho: "Diabetes"
+        linha: "Os cientistas ficaram chocados ao descobrir que o tipo 2 e o descontrole do açúcar vinham de uma única causa raiz."
+
+  - id: DEV-CONSEQ-MUP
+    nome: "Consequências do MUP / Aprofundar Medos"
+    funcao: >
+      Escala o medo mostrando o que acontece se o problema não for resolvido —
+      espiral de piora, complicações graves, perda de autonomia. Cria urgência emocional.
+    quando_usar: "Após explicar o MUP; ou perto do CTA para justificar agir agora."
+    sinais:
+      - "'Eventualmente, vai ficar cada vez mais difícil...'"
+      - "'colocando você em risco de [complicação], [complicação]...'"
+      - "'antes que perceba, você está sendo enviado para o lar dos idosos'"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Com o tempo, fica cada vez mais difícil controlar o açúcar oscilante, te colocando em risco de perda de visão, problemas no coração, neuropatia dolorosa e por aí vai."
+      - nicho: "Zumbido"
+        linha: "É aí que a família começa a duvidar se você ainda consegue se cuidar sozinho e, quando você vê, já está indo pra uma casa de repouso."
+    contra_exemplo:
+      linha: "Se você não agir agora, sua vida vai desmoronar e tudo só vai piorar."
+      por_que: "terrorismo genérico — medo sem consequência específica do MUP não é urgência, é gritaria; escalar medo exige complicações concretas e plausíveis do problema, com lastro."
+    arbitragem: "Beat de modo CLÁSSICO. Vetado em sofisticação 4-5 e em destino de confiança (metodo-vvn-destilado.md). Exige lastro no claims-map + par safe (GA-05). Ver precedencia-doutrinas.md, Conflito 1."
+
+  - id: DEV-REASON-WHY
+    nome: "Reason Why (RW)"
+    funcao: >
+      Dá a razão/mecanismo por trás de um claim, transformando afirmação vazia em
+      argumento com lastro lógico. É o 'porque' que sustenta a crença.
+    quando_usar: "Sempre que fizer um claim que o lead poderia questionar; par cada benefício, um RW."
+    sinais:
+      - "'Isso é graças a algo chamado [mecanismo]'"
+      - "'Isso é um problema porque quando [X], então [Y]'"
+    exemplos:
+      - nicho: "Emagrecimento"
+        linha: "RW: Isso acontece por causa de um composto chamado ácido acético, que mexe com certos hormônios da fome e faz você comer menos calorias."
+      - nicho: "Intestino"
+        linha: "Quando o intestino não vai bem, o movimento de empurrar, chamado peristaltismo, fica mais lento."
+
+  - id: DEV-SPOILER-MSOL
+    nome: "Spoiler do MSOL (Mecanismo Único da Solução)"
+    funcao: >
+      Prenuncia a solução como um método NOVO, único, simples e rápido, sem entregá-la
+      inteira — cria o gap de curiosidade que só a VSL/página fecha.
+    quando_usar: "Após estabelecer o MUP; ponte entre problema e oferta."
+    sinais:
+      - "'eles revelaram uma técnica simples de X segundos'"
+      - "'existe uma maneira muito mais rápida e eficaz'"
+      - "'Existe uma maneira mais fácil…'"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Eles revelaram um ritual simples de 10 segundos, que você já começa hoje à noite, para trazer o açúcar de volta ao normal, não importa a idade ou o estágio."
+      - nicho: "Rejuvenescimento"
+        linha: "Existe um mecanismo biológico no seu corpo capaz de rejuvenescer a pele, encher as células de colágeno novo e te deixar anos mais jovem."
+    contra_exemplo:
+      linha: "Existe uma solução incrível que vai mudar a sua vida."
+      por_que: "tease sem atributo concreto (tempo, formato, onde age) — 'incrível' é adjetivo, não mecanismo; o spoiler precisa de especificidade (ritual de 10 segundos, hoje à noite) sem entregar tudo."
+
+  - id: DEV-EXPLICA-MSOL
+    nome: "Explicação / Benefícios do MSOL"
+    funcao: >
+      Descreve o que o mecanismo da solução faz no corpo/vida e os benefícios diretos,
+      construindo o desejo pelo resultado e a lógica de por que funciona.
+    quando_usar: "Depois do spoiler do MSOL, para transformar curiosidade em desejo concreto."
+    sinais:
+      - "'Funciona acalmando os nervos, reduzindo a inflamação...'"
+      - "'ele libera um dos principais genes durante o envelhecimento, aumentando a produção de colágeno'"
+    exemplos:
+      - nicho: "Zumbido"
+        linha: "Funciona acalmando os nervos, reduzindo a inflamação e ajudando a enviar os sinais certos de volta ao cérebro."
+      - nicho: "Rejuvenescimento"
+        linha: "Outros estudos mostram que ele ativa um dos principais genes ligados ao envelhecimento, aumentando a produção de colágeno."
+
+  - id: DEV-SOLUCAO-2.0
+    nome: "Invalida Solução 1.0 → Apresenta Solução 2.0"
+    funcao: >
+      Constrói uma escada: valida parcialmente uma solução conhecida, mostra seu limite,
+      e apresenta a versão superior como o verdadeiro caminho. Move o lead sem confrontá-lo.
+    quando_usar: "Quando o lead já acredita numa solução parcial (vinagre, colágeno, procedimento estético)."
+    sinais:
+      - "'certas variedades têm [benefício], mas [a que você usa] não'"
+      - "'Método 2.0 = melhor que 1.0'"
+    exemplos:
+      - nicho: "Emagrecimento"
+        linha: "Alguns vinagres, como o balsâmico, têm muitos polifenóis, mas o comum não tem quase nada. [...] E há algo bem mais poderoso do que qualquer vinagre: o azeite de oliva."
+      - nicho: "Rejuvenescimento"
+        linha: "Tem gente chamando isso de 'preenchimento natural' — a versão 2.0 que supera o procedimento tradicional 1.0."
+
+  - id: DEV-DESCOBERTA-CIENT
+    nome: "Descoberta Científica"
+    funcao: >
+      Ancora o mecanismo numa descoberta recente de instituição/pesquisador de prestígio,
+      dando novidade + autoridade científica ao MUP/MSOL.
+    quando_usar: "Para dar lastro 'oficial' à nova causa raiz e à solução."
+    sinais:
+      - "'Cientistas de ponta de uma renomada universidade fizeram uma descoberta chocante'"
+      - "'um estudo publicado por uma equipe de um centro de pesquisa de prestígio'"
+      - "Data específica ('houve uma descoberta em 2021')"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Cientistas de uma universidade europeia de ponta fizeram uma descoberta chocante ao pesquisar uma área pouco conhecida do pâncreas."
+      - nicho: "Zumbido"
+        linha: "Pesquisadores de um instituto renomado fizeram uma descoberta surpreendente ao estudar uma região pouco explorada do cérebro."
+
+  - id: DEV-PONTE-ESPERANCA
+    nome: "Ponte Para a Esperança"
+    funcao: >
+      Vira a chave emocional do medo para o alívio: 'felizmente, agora há uma solução'.
+      Marca a transição da dor para o desejo, momento em que o lead relaxa e abre.
+    quando_usar: "Exatamente após aprofundar medos, antes de revelar a descoberta/solução."
+    sinais:
+      - "'Felizmente para você, agora há uma solução.'"
+      - "'…você pode reverter tudo isso'"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Felizmente para você, agora existe uma solução."
+      - nicho: "Zumbido"
+        linha: "Felizmente, hoje já existe uma saída."
+
+  - id: DEV-INIMIGO-COMUM
+    nome: "Inimigo Comum"
+    funcao: >
+      Cria um vilão externo (indústria farmacêutica, médicos, indústria de beleza) que
+      lucra mantendo o lead doente. Transfere culpa, explica por que a solução foi 'escondida'.
+    quando_usar: "Para explicar por que o lead nunca soube disso; junto com escassez perto do CTA."
+    sinais:
+      - "'a indústria bilionária já tentou remover este vídeo'"
+      - "'sofreu enorme pressão por parte de [urologistas/farmacêuticas]'"
+      - "'esses profissionais querem que você continue sofrendo'"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "A indústria farmacêutica bilionária já derrubou esta apresentação da internet duas vezes, numa tentativa desesperada de proteger o próprio lucro."
+      - nicho: "Melasma"
+        linha: "Esses profissionais querem que você continue sofrendo com as manchas. Afinal, é assim que eles te empurram mais produtos e enchem o próprio bolso."
+    contra_exemplo:
+      linha: "Eles não querem que você saiba disso."
+      por_que: "conspiração sem dono — 'eles' não nomeado não transfere culpa nem explica por que o lead nunca soube; além de fraco, é padrão de risco de conta (ver arbitragem)."
+    arbitragem: "Beat de modo CLÁSSICO. Vetado em sofisticação 4-5 e em destino de confiança (metodo-vvn-destilado.md). Exige lastro no claims-map + par safe (GA-05). Ver precedencia-doutrinas.md, Conflito 1."
+
+  - id: DEV-COMBATE-CAUSA-RAIZ
+    nome: "Combate à Causa Raiz"
+    funcao: >
+      Diferencia o MSOL das soluções paliativas afirmando que ele ataca a ORIGEM, não o
+      sintoma — usando a metáfora 'arrancar pela raiz vs cortar as folhas'.
+    quando_usar: "Para elevar o método acima de tudo que só 'mascara' o problema."
+    sinais:
+      - "'mira na origem profunda'"
+      - "'Você mira na causa raiz, em vez de usar algo temporário'"
+      - "Metáfora da planta/raiz"
+    exemplos:
+      - nicho: "Próstata"
+        linha: "A força dessa nova técnica está em atacar a origem profunda do inchaço da próstata."
+      - nicho: "Rejuvenescimento"
+        linha: "Se você quisesse matar uma planta, não cortaria as folhas [...] arrancaria pela raiz [...] Aqui você mira na causa raiz das rugas, em vez de só cobrir com algo temporário."
+
+  - id: DEV-FUNCIONA-QUALQUER
+    nome: "Funciona Para Qualquer Um"
+    funcao: >
+      Remove a objeção 'meu caso é diferente/pior' afirmando que o método funciona
+      independentemente de idade, gravidade ou condição. Universaliza o resultado.
+    quando_usar: "Após apresentar o MSOL; sempre que o lead possa se achar 'exceção'."
+    sinais:
+      - "'independentemente da sua idade ou condição atual'"
+      - "'não importa o grau [...] nem se você sofre disso há 1, 5 ou 10 anos'"
+      - "'funciona para qualquer um'"
+    exemplos:
+      - nicho: "Zumbido"
+        linha: "Pode trazer alívio, não importa a idade, a condição de saúde ou há quanto tempo você convive com o zumbido."
+      - nicho: "Melasma"
+        linha: "Não importa o grau das suas manchas, nem se você sofre com isso há 1, 5 ou 10 anos."
+
+  - id: DEV-SIMPLICIDADE
+    nome: "Simplicidade / Rapidez do Método"
+    funcao: >
+      Reduz o esforço percebido a quase zero (segundos por dia, em casa, sem esforço),
+      demolindo a objeção 'é difícil/trabalhoso/vai tomar meu tempo'.
+    quando_usar: "Recorrente; sempre que reforçar o MSOL ou perto do CTA."
+    sinais:
+      - "'leva apenas alguns segundos por dia'"
+      - "'que qualquer um pode fazer em casa'"
+      - "'funciona durante o seu sono'"
+    exemplos:
+      - nicho: "Próstata"
+        linha: "Uma técnica muito simples, que age enquanto você dorme e funciona ainda melhor depois dos 50."
+      - nicho: "Rejuvenescimento"
+        linha: "É um método rapidíssimo pra sumir com as rugas, inspirado numa tradição oriental antiga, e leva literalmente 60 segundos."
+
+  - id: DEV-QUALIFICADOR
+    nome: "Qualificador / É Pra Você"
+    funcao: >
+      Estreita o público listando sintomas/perfil específicos, fazendo o lead certo se
+      auto-selecionar ('isso é exatamente eu') e aumentar comprometimento com o resto.
+    quando_usar: "No meio do anúncio, antes de revelar mecanismo ou solução completos."
+    sinais:
+      - "'Se você é do tipo 2 e luta com [sintoma], [sintoma], então preste atenção'"
+      - "'se você ou um ente querido estão experimentando [sintoma]'"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Se você é do tipo 2 e sofre com ganho de peso sem explicação, formigamento nas mãos e nos pés ou cansaço o tempo todo, então presta muita atenção..."
+      - nicho: "Zumbido"
+        linha: "Se você ou alguém que você ama convive com aquele zumbido agonizante, aquele chiado ou assobio no ouvido, então precisa ver isto."
+
+  - id: DEV-QUEBRA-OBJECAO
+    nome: "Quebra de Objeção / Segurança"
+    funcao: >
+      Antecipa e neutraliza objeções (é seguro, não é químico, não é invasivo, não exige
+      habilidade), removendo barreiras à crença e à ação.
+    quando_usar: "Após apresentar o método; onde o lead pode ter medo ou dúvida técnica."
+    sinais:
+      - "'esta nova técnica não requer substâncias químicas, intervenções cirúrgicas'"
+      - "'não tem nada a ver com boa aparência, altura, status, dinheiro ou sorte'"
+      - "'não irrita a pele, não requer habilidades especiais'"
+    exemplos:
+      - nicho: "Próstata"
+        linha: "Essa nova técnica não exige nenhum químico, nada de cirurgia ou procedimento invasivo, e age sobre tudo o que envolve o inchaço da próstata..."
+      - nicho: "Relacionamento"
+        linha: "Não tem absolutamente nada a ver com aparência, altura, status, dinheiro ou sorte."
+
+  - id: DEV-CETICISMO
+    nome: "Entendendo o Ceticismo"
+    funcao: >
+      Reconhece a desconfiança do lead ('parece bom demais', 'sou o maior cético'),
+      espelhando sua resistência para desarmá-la e aumentar a receptividade.
+    quando_usar: "Quando o claim é ousado; imediatamente antes ou depois de prova pessoal."
+    sinais:
+      - "'Eu sei que parece bom demais para ser verdade'"
+      - "'Sou uma das maiores céticas por aí'"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Eu sei que parece bom demais pra ser verdade, mas se você quer mesmo se livrar do tipo 2 o quanto antes, vai querer ouvir esse segredo..."
+      - nicho: "Rejuvenescimento"
+        linha: "Olha, eu sou uma das pessoas mais céticas que existem."
+
+  - id: DEV-ESCASSEZ-INFO
+    nome: "Escassez de Informação"
+    funcao: >
+      Posiciona o conhecimento como raro ('99% não sabe', 'a maioria nunca descobrirá'),
+      elevando o valor percebido e o privilégio de estar assistindo.
+    quando_usar: "Meio do anúncio, para valorizar o segredo antes de entregá-lo."
+    sinais:
+      - "'99% das mulheres não têm ideia'"
+      - "'a maioria das mulheres nunca descobrirá isso'"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "99% das mulheres não fazem ideia de qual é a melhor forma de acabar com as rugas."
+      - nicho: "Rejuvenescimento"
+        linha: "Mas a maioria nunca vai descobrir isso e, enquanto você não atacar a fonte, vai ter que conviver com o envelhecimento dia após dia..."
+    arbitragem: "Beat de modo CLÁSSICO. Vetado em sofisticação 4-5 e em destino de confiança (metodo-vvn-destilado.md). Exige lastro no claims-map + par safe (GA-05). Ver precedencia-doutrinas.md, Conflito 1."
+
+  - id: DEV-SUPERESTRUTURA
+    nome: "Superestrutura (Segredo dos Famosos/Hollywood)"
+    funcao: >
+      Empresta status/aspiração ligando o método a celebridades, Hollywood ou elites,
+      sugerindo acesso a um segredo antes reservado aos privilegiados.
+    quando_usar: "Nichos de beleza/relacionamento; para elevar desejo por associação."
+    sinais:
+      - "'um segredo dos famosos'"
+      - "'As celebridades queriam que este truque fosse mantido em segredo'"
+      - "'A maioria pensa que os famosos dependem de procedimentos caros'"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "Estou animado para dividir um segredo dos famosos que deixou o pescoço das minhas clientes mais firme, mais liso e mais durinho..."
+      - nicho: "Rejuvenescimento"
+        linha: "As celebridades queriam manter esse truque antienvelhecimento em segredo, com tempo mínimo e resultado máximo."
+
+# ============================================================================
+# FASE 3 — PROVA
+# Objetivo: tornar o claim acreditável. Sem prova, todo o mecanismo vira alarde.
+# ============================================================================
+fase_prova:
+
+  - id: PROVA-EXPERT
+    nome: "Apresentação do Expert / Autoridade"
+    funcao: >
+      Introduz o especialista com credenciais de prestígio (médico renomado de um grande
+      centro, cirurgião de clínica conceituada, pesquisador premiado), emprestando autoridade ao método.
+    quando_usar: "Ao revelar quem descobriu/criou a solução; ancora a credibilidade."
+    sinais:
+      - "'criado pela Dra. [Nome], uma das principais médicas de [especialidade]'"
+      - "'Meu nome é Dr. [Nome], co-fundador do prestigiado [instituição]'"
+      - "Cargo + instituição + tempo de experiência"
+    exemplos:
+      - nicho: "Intestino"
+        linha: "É o chamado método intestinal de 7 segundos, criado por uma médica de referência em saúde intestinal de um grande centro urbano."
+      - nicho: "Rejuvenescimento"
+        linha: "Meu nome é Dr. [Nome], cofundador e diretor de uma clínica de cirurgia estética muito conceituada."
+
+  - id: PROVA-PESSOAL
+    nome: "Prova Pessoal"
+    funcao: >
+      O comunicador afirma usar/ter testado o método pessoalmente, transferindo confiança
+      pela experiência em primeira pessoa ('eu mesma faço, funciona em mim').
+    quando_usar: "Para humanizar o claim e reduzir a distância com o lead."
+    sinais:
+      - "'eu, pessoalmente, tomo [X] todos os dias'"
+      - "'posso dizer pela minha experiência pessoal que funciona como mágica'"
+      - "'Eu não acreditava que isso funcionaria até eu tentar por mim mesma'"
+    exemplos:
+      - nicho: "Emagrecimento"
+        linha: "É por isso que eu, pessoalmente, tomo uma dose de azeite de oliva de qualidade todo dia..."
+      - nicho: "Relacionamento"
+        linha: "E posso dizer, pela minha própria experiência, que essa fórmula funciona como mágica."
+
+  - id: PROVA-SOCIAL
+    nome: "Prova Social"
+    funcao: >
+      Usa multidão + números específicos de pessoas obtendo resultado para ativar 'se
+      tantos fazem e funciona, funciona pra mim'. Reduz risco percebido.
+    quando_usar: "Recorrente; especialmente perto do CTA para empurrar a decisão."
+    sinais:
+      - "'Mais de 100 mil pessoas já estão fazendo'"
+      - "'milhares de mulheres pelo país inteiro'"
+      - "Número preciso e alto"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Mais de cem mil pessoas de todas as idades já usam essa solução natural e finalmente conseguem controlar o açúcar..."
+      - nicho: "Zumbido"
+        linha: "Quase duzentas mil pessoas de todas as idades já fazem essa solução de 10 segundos..."
+    contra_exemplo:
+      linha: "Milhões de pessoas no mundo todo já aprovaram esse método."
+      por_que: "número redondo e vago sem recorte concreto (quem, fazendo o quê) não gera crença — e número inventado é vetado: prova social real passa pelo claims-map (GA-05)."
+
+  - id: PROVA-DEPOIMENTO
+    nome: "Prova por Depoimento"
+    funcao: >
+      Cita um cliente nomeado (nome + idade + cidade) contando sua transformação em
+      primeira pessoa, dando rosto e especificidade à prova social.
+    quando_usar: "Para concretizar a prova social com uma história crível e específica."
+    sinais:
+      - "'Como o [Nome], [idade], de [cidade], que contou: ...'"
+      - "Nome + idade + local + fala entre aspas (usar cliente fictício ou depoimento real autorizado)"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Como o Roberto, 63, do interior, que contou: 'Quando testei esse método, foi como se tudo se encaixasse e, em pouco tempo, revertí meu tipo 2...' (exemplo ilustrativo)"
+      - nicho: "Zumbido"
+        linha: "O Marcos, do litoral, disse: 'Eu achava que não tinha jeito, mas voltei à minha vida normal depois de 10 anos...' (exemplo ilustrativo)"
+
+  - id: PROVA-DEMONSTRATIVA
+    nome: "Prova Demonstrativa"
+    funcao: >
+      Faz o lead 'ver' o problema/resultado em si mesmo com um dado quantificado que ele
+      pode aplicar à própria vida ('você pode ter vários quilos presos no intestino agora mesmo').
+    quando_usar: "Para tornar o problema tangível e imediato no corpo do lead."
+    sinais:
+      - "'você poderia ter até X [do problema] revestindo [órgão] agora mesmo'"
+      - "'Olhe para esta garota... você vê garotas como esta o tempo todo'"
+    exemplos:
+      - nicho: "Intestino"
+        linha: "Se você tem mais de 50 anos, mesmo indo ao banheiro todo dia, pode ter vários quilos presos revestindo as paredes do intestino agora mesmo."
+      - nicho: "Relacionamento"
+        linha: "Olha essa moça. Não, sério, repara nela. Ela é linda, né? Tenho certeza de que você vê mulheres assim o tempo todo..."
+
+  - id: PROVA-BIOLOGICA
+    nome: "Prova Biológica"
+    funcao: >
+      Fundamenta o resultado numa 'programação biológica' inevitável, tornando o efeito
+      apresentado como lei da natureza — não uma promessa, mas um fato do corpo.
+    quando_usar: "Nichos de atração/saúde; para dar inevitabilidade ao mecanismo."
+    sinais:
+      - "'devido à nossa programação biológica, não podemos resistir'"
+      - "'acessar o cérebro primitivo'"
+    exemplos:
+      - nicho: "Relacionamento"
+        linha: "Nós, mulheres, por causa da nossa programação biológica, não conseguimos resistir a um homem que usa essa fórmula com a gente, de propósito ou até sem querer."
+      - nicho: "Relacionamento"
+        linha: "Essa fórmula acessa o cérebro primitivo da mulher e aperta exatamente os botões certos, o que faz ela se sentir irresistivelmente atraída por você."
+
+  - id: PROVA-CIENTIFICA
+    nome: "Prova Científica / Estudo"
+    funcao: >
+      Cita estudos, número de pacientes, tomografias, anos de pesquisa — dados que
+      conferem rigor e reduzem a percepção de 'golpe/promessa vazia'.
+    quando_usar: "Para lastrear o MUP/MSOL com aparência de ciência revisada."
+    sinais:
+      - "'Após 47 anos de estudos realizados em mais de 2.400 pacientes'"
+      - "'um estudo publicado por uma equipe de especialistas em biologia celular de um centro de ponta'"
+      - "Números de estudos/pacientes/scans"
+    exemplos:
+      - nicho: "Zumbido"
+        linha: "Depois de décadas de estudos em milhares de pacientes com zumbido e inúmeras tomografias, cientistas de um instituto de ponta descobriram que, na maioria dos casos, o zumbido está ligado ao declínio cognitivo..."
+      - nicho: "Diabetes"
+        linha: "Um estudo publicado por uma equipe de biologia celular de um centro de pesquisa renomado revelou que o açúcar alto no sangue pode ter menos relação com o quanto de açúcar você come..."
+    contra_exemplo:
+      linha: "Estudos comprovam que funciona."
+      por_que: "'estudos' sem equipe, área, tempo de pesquisa ou N de pacientes é a assinatura da promessa vazia — o beat exige o dado que dá rigor, e todo claim citável passa pelo claims-map (GA-05)."
+
+  - id: PROVA-CREDIBILIDADE-MIDIA
+    nome: "Credibilidade de Mídia/TV"
+    funcao: >
+      Empresta autoridade de terceiros (TV, imprensa, influenciadores) para validar o
+      expert/produto — 'se apareceu na mídia, é real'.
+    quando_usar: "Para reforçar a autoridade do expert ou a popularidade do produto."
+    sinais:
+      - "'Ela está na TV o tempo todo'"
+      - "'chamou a atenção da mídia, inúmeros influenciadores... publicaram críticas'"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "Esse ritual foi revelado por uma especialista em skincare de celebridades, que aparece na TV o tempo todo..."
+      - nicho: "Rejuvenescimento"
+        linha: "O sérum chamou tanta atenção da mídia que vários influenciadores, blogueiros e até reportagens publicaram avaliações elogiosas."
+
+# ============================================================================
+# FASE 4 — OFERTA / CTA
+# Objetivo: transicionar pro produto, criar desejo pela transformação, empurrar
+# a ação com escassez e chamada clara.
+# ============================================================================
+fase_oferta_cta:
+
+  - id: OFF-PRODUCT-BUILDING
+    nome: "Product Building"
+    funcao: >
+      Narra a origem do produto/método (jornada do expert, frustração com o que existia,
+      criação da solução), gerando desejo e legitimidade antes de mostrar o produto.
+    quando_usar: "Anúncios de produto físico/dispositivo; antes de revelar/nomear o produto."
+    sinais:
+      - "'passei anos estudando inúmeras cremes... mas continuei frustrado'"
+      - "'ela tomou a ousada decisão de resolver a questão por conta própria'"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "Foi por isso que passei anos estudando dezenas de cremes, séruns, rotinas de skincare e até exercícios... Mas continuava frustrado com tudo o que testava."
+      - nicho: "Rejuvenescimento"
+        linha: "Convencida de que tratamento antienvelhecimento não deveria ser privilégio de rico, ela tomou a decisão ousada de resolver o problema por conta própria."
+
+  - id: OFF-APRESENTA-PRODUTO
+    nome: "Apresentação / Explicação de Produto"
+    funcao: >
+      Nomeia e descreve o produto e como ele funciona tecnicamente, transformando o
+      método abstrato em objeto concreto e comprável.
+    quando_usar: "Após product building; em anúncios de produto físico."
+    sinais:
+      - "'Esta descoberta da juventude se chama [nome do seu produto]'"
+      - "'Ela batizou de varinha de lifting facial [nome do seu produto]'"
+      - "Nome próprio do produto + o que faz"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "Essa descoberta da juventude se chama [nome do seu sérum para o pescoço]."
+      - nicho: "Rejuvenescimento"
+        linha: "Ela batizou de [nome da sua varinha de lifting], a ferramenta mais poderosa já criada contra os sinais de envelhecimento..."
+
+  - id: OFF-DIFERENCIACAO
+    nome: "Diferenciação do Produto"
+    funcao: >
+      Distingue este produto dos concorrentes ('nem todos são iguais', 'o que procurar'),
+      posicionando-o como a versão certa/superior e desqualificando alternativas.
+    quando_usar: "Quando há uma categoria comoditizada (azeite, creme) e é preciso destacar."
+    sinais:
+      - "'nem todos os [produtos] são criados iguais'"
+      - "'Aqui está o que procurar ao comprar...'"
+    exemplos:
+      - nicho: "Emagrecimento"
+        linha: "Mas nem todo azeite de oliva é igual. Olha o que procurar na hora de comprar um azeite realmente potente..."
+      - nicho: "Rejuvenescimento"
+        linha: "É o único creme firmador para o pescoço que eu recomendo, com resultados que surpreendem meus clientes toda vez."
+
+  - id: OFF-ANCORAGEM
+    nome: "Ancoragem de Preço"
+    funcao: >
+      Estabelece um preço alto de referência (mercado, concorrente, sessão de clínica)
+      antes de revelar o preço real baixo, fazendo a oferta parecer uma pechincha.
+    quando_usar: "Antes de revelar o preço; em ofertas de produto físico."
+    sinais:
+      - "'outros cremes são vendidos por até mil reais'"
+      - "'tratamentos de consultório que custam centenas de reais por sessão'"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "Outros cremes firmadores chegam a custar mil reais em lojas de luxo. [...] No nosso site, o preço é uma fração disso por tubo..."
+      - nicho: "Rejuvenescimento"
+        linha: "É a mesma tecnologia que dermatologistas usam em tratamentos caros de consultório, que custam centenas de reais por sessão, mas [...] por uma fração do preço."
+
+  - id: OFF-BENEFICIO-PRECO
+    nome: "Benefício de Preço / Invalidação por Custo"
+    funcao: >
+      Ataca o custo das alternativas (medicamentos caros, cremes, cirurgia) e posiciona o
+      método como muito mais barato ou até gratuito de fazer em casa.
+    quando_usar: "Recorrente perto do CTA; remove a objeção 'deve ser caro'."
+    sinais:
+      - "'você não precisará gastar centenas de reais'"
+      - "'Muito mais barato do que esses cremes e colágenos'"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Você não vai precisar de médico nem gastar centenas de reais, porque é algo que dá pra fazer tranquilamente em casa."
+      - nicho: "Rejuvenescimento"
+        linha: "Um ritual simples, caseiro, que leva menos de um minuto. Muito mais barato que esses cremes e colágenos que vendem na internet..."
+
+  - id: OFF-FUTURE-PACING
+    nome: "Future Pacing"
+    funcao: >
+      Projeta o lead num futuro pós-transformação vívido ('imagine só...'), fazendo-o
+      experimentar antecipadamente o resultado e amplificando o desejo de agir.
+    quando_usar: "Perto do CTA; para converter desejo em urgência emocional."
+    sinais:
+      - "'Imagine só, não mais [dor]...'"
+      - "'seu marido vai te procurar cada dia mais'"
+      - "Cena futura sensorial e emocional"
+    exemplos:
+      - nicho: "Diabetes"
+        linha: "Imagina só: nunca mais depender de remédio caro que não resolve e, o melhor, finalmente viver livre daquela luta diária pra controlar o açúcar no sangue."
+      - nicho: "Rejuvenescimento"
+        linha: "Imagina só… É como se você olhasse no espelho e visse o seu rosto voltando no tempo… E o seu parceiro te olhando com mais desejo a cada dia…"
+
+  - id: OFF-COMPRA-VS-NAO
+    nome: "O Que Acontece se Compra vs Não Compra"
+    funcao: >
+      Contrasta explicitamente os dois futuros — o dos poucos que usam o método (ganho)
+      versus a maioria que não usa (perda/vergonha) — forçando escolha binária.
+    quando_usar: "Perto do CTA; para dramatizar o custo da inação."
+    sinais:
+      - "'Os poucos homens que usam esta fórmula...' vs 'a maioria que desconhece...'"
+      - "Dois parágrafos espelhados: ganho x perda"
+    exemplos:
+      - nicho: "Relacionamento"
+        linha: "Os poucos homens que usam essa fórmula geram química na hora... Já a maioria, que nem sabe que ela existe, infelizmente acaba na zona da amizade ou, pior, sendo visto como esquisito."
+      - nicho: "Relacionamento"
+        linha: "Os poucos que usam essa fórmula criam química instantânea com qualquer mulher que escolherem. [...] Já a maioria, que não conhece a fórmula, acaba na friendzone ou, pior ainda, sendo evitado."
+
+  - id: OFF-BULLETS-BONUS
+    nome: "Bullets / Bônus"
+    funcao: >
+      Empilha entregáveis e presentes adicionais em lista rápida, aumentando o valor
+      percebido da oferta e a razão pra clicar agora.
+    quando_usar: "Na construção da oferta; especialmente formatos podcast/aula gratuita."
+    sinais:
+      - "'E assistindo hoje vou dar esses 2 presentinhos...'"
+      - "Lista com ✓ de entregáveis nomeados e curiosos"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "✓ O shake da 'Rainha do Egito', rico em flavonoides, que pode multiplicar a hidratação natural da pele... ✓ E a Máscara de 1 Ingrediente que faz as rugas 'fugirem' do seu rosto..."
+      - nicho: "Rejuvenescimento"
+        linha: "Eu também vou revelar 3 segredos pouco conhecidos da sua pele que ajudam a suavizar o pé de galinha, o bigode chinês e a flacidez..."
+
+  - id: OFF-CTA-BUILDING
+    nome: "CTA Building / Construção do CTA"
+    funcao: >
+      Prepara o terreno para a chamada, justificando por que o expert vai liberar o
+      conteúdo (gratidão, teste, demanda), transicionando suave para o clique.
+    quando_usar: "Imediatamente antes do CTA direto."
+    sinais:
+      - "'Decidi gravar uma aula gratuita ensinando...'"
+      - "'como tem muita gente me pedindo, vou liberar o link'"
+      - "'É por isso que o principal cientista fez um curto vídeo gratuito'"
+    exemplos:
+      - nicho: "Emagrecimento"
+        linha: "Decidi gravar uma aula gratuita ensinando a fazer esse azeite especial em casa, pra você começar hoje mesmo…"
+      - nicho: "Diabetes"
+        linha: "Como tem muita gente me pedindo, vou liberar o link da apresentação que mostra como reverter o tipo 2, pra quem quiser ver e sair dessa prisão."
+    contra_exemplo:
+      linha: "E agora eu tenho uma oferta imperdível pra você."
+      por_que: "anuncia que vai vender em vez de justificar a liberação do conteúdo — mata a transição suave; o building dá um MOTIVO (gratidão, demanda, aula gravada) para o link existir."
+
+  - id: OFF-CTA-DIRETO
+    nome: "CTA Direto"
+    funcao: >
+      Dá a instrução explícita e literal de clicar/assistir agora, com verbo de comando e
+      referência ao botão. É o pedido de ação sem rodeios.
+    quando_usar: "Fecho de cada bloco de oferta; repetido várias vezes no anúncio."
+    sinais:
+      - "'Toque no botão abaixo deste vídeo para ver [X] agora'"
+      - "'Clique no botão azul Assistir Agora'"
+    exemplos:
+      - nicho: "Intestino"
+        linha: "Toque no botão abaixo deste vídeo para ver o método intestinal de 7 segundos."
+      - nicho: "Diabetes"
+        linha: "Toque no botão azul 'Assistir Agora' aqui embaixo antes que seja tarde demais."
+    contra_exemplo:
+      linha: "Acesse já o nosso site e saiba mais sobre nossos produtos."
+      por_que: "CTA institucional sem verbo de comando nem referência ao botão — e mandar pra site externo adiciona fricção (anti-padrão documentado em arquiteturas-validadas.md: CTA para site próprio em vez de botão nativo perde o lead)."
+
+  - id: OFF-CTA-INDIRETO-DISFARCADO
+    nome: "CTA Indireto / Disfarçado"
+    funcao: >
+      Esconde a chamada dentro de um diálogo natural (formato podcast/corte), pedindo pro
+      'editor colocar o link', o que soa orgânico e não-publicitário — reduz resistência ao ad.
+    quando_usar: "Formatos de podcast/corte/depoimento onde o CTA explícito quebraria a ilusão."
+    sinais:
+      - "'pede para a equipe colocar o link do vídeo'"
+      - "'Editor, pode colocar no botão aí na tela'"
+      - "CTA embutido em fala casual entre duas pessoas"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "Você aí de casa que está assistindo, vou pedir pra equipe colocar o link do vídeo onde eu ensino a fazer esse ritual."
+      - nicho: "Emagrecimento"
+        linha: "Editor, coloca aí no botão na tela a aula gratuita pra galera aprender essa receitinha e secar a barriga."
+    contra_exemplo:
+      linha: "Clique no link abaixo para comprar agora com desconto."
+      por_que: "CTA explícito de venda dentro do formato disfarçado quebra a ilusão de conversa orgânica — o beat só funciona se a chamada soar casual ('pede pra equipe colocar o link')."
+
+  - id: OFF-ESCASSEZ
+    nome: "Escassez"
+    funcao: >
+      Cria pressão temporal/limite de acesso (vai sair do ar, vagas limitadas, indústria
+      quer derrubar), empurrando a decisão para AGORA em vez de 'depois'.
+    quando_usar: "Perto do CTA final; frequentemente colada ao Inimigo Comum."
+    sinais:
+      - "'Este vídeo não estará disponível para sempre'"
+      - "'antes que seja tarde demais'"
+      - "'acessos limitados por conta da transmissão de banda'"
+    exemplos:
+      - nicho: "Relacionamento"
+        linha: "Este vídeo não vai ficar no ar pra sempre, porque se todo homem na rua tivesse essa fórmula, ela perderia o valor."
+      - nicho: "Rejuvenescimento"
+        linha: "Por ser uma transmissão numa plataforma terceirizada, os acessos são limitados... Garanta sua vaga antes que lote."
+    contra_exemplo:
+      linha: "Vagas limitadas! Corre que está acabando!"
+      por_que: "escassez sem razão crível — sem o PORQUÊ do limite (banda da transmissão, lote de produção), soa golpe e quebra a acreditabilidade; escassez válida sempre tem justificativa concreta."
+    arbitragem: "Beat de modo CLÁSSICO. Vetado em sofisticação 4-5 e em destino de confiança (metodo-vvn-destilado.md). Exige lastro no claims-map + par safe (GA-05). Ver precedencia-doutrinas.md, Conflito 1."
+
+  - id: OFF-OFERTA-DESCONTO
+    nome: "Oferta / Desconto por Tempo Limitado"
+    funcao: >
+      Revela um desconto agressivo condicionado a agir rápido (60% off nas próximas 24h),
+      combinando valor com urgência para fechar a venda de produto.
+    quando_usar: "Anúncios de produto físico com venda direta na página."
+    sinais:
+      - "'oferecendo uma venda de boas-vindas de 60% para quem encomendar nas próximas 24 horas'"
+      - "'desconto especial por tempo limitado para os espectadores deste vídeo'"
+    exemplos:
+      - nicho: "Rejuvenescimento"
+        linha: "Ela triplicou a produção e está com uma oferta de boas-vindas de 60% de desconto pra quem pedir nas próximas 24 horas."
+      - nicho: "Rejuvenescimento"
+        linha: "Estou com um desconto especial por tempo limitado, só pra quem está assistindo a este vídeo, pra você experimentar por um valor bem menor."
+
+  - id: OFF-PROMESSA-BENEFICIOS
+    nome: "Promessa / Benefícios Finais"
+    funcao: >
+      Reafirma o resultado prometido em termos concretos e emocionais logo antes/depois do
+      CTA, cristalizando o motivo de clicar (o que o lead ganha).
+    quando_usar: "Colada ao CTA; fecha o argumento de valor."
+    sinais:
+      - "'você pode até se sentir vários quilos mais leve quase instantaneamente'"
+      - "'revela exatamente como restaurar uma pele bonita após os 40 anos'"
+    exemplos:
+      - nicho: "Intestino"
+        linha: "Vai destravar o intestino, limpar tudo por dentro, e você pode até se sentir vários quilos mais leve quase na hora."
+      - nicho: "Rejuvenescimento"
+        linha: "Uma pequena mudança na sua rotina matinal pode suavizar anos de rugas, manchas escuras, marcas de acne e até gordura na barriga em questão de semanas."
+
+# ============================================================================
+# NOTAS DE SEQUENCIAMENTO (padrões recorrentes observados no swipe)
+# ============================================================================
+padroes_de_sequencia:
+  esqueleto_saude_dr_classico:
+    descricao: "O 'controle' dominante nos nichos de saúde (intestino, diabetes, zumbido, próstata)."
+    sequencia:
+      - HOOK-PARADOX_ou_HOOK-INGRED
+      - HOOK-CONTINUE
+      - DEV-QUALIFICADOR
+      - DEV-INVALIDA
+      - DEV-SPOILER-MUP
+      - DEV-EXPLICA-MUP
+      - DEV-CONSEQ-MUP
+      - DEV-PONTE-ESPERANCA
+      - DEV-DESCOBERTA-CIENT
+      - DEV-VERDADEIRA-CAUSA
+      - DEV-SPOILER-MSOL
+      - DEV-FUNCIONA-QUALQUER
+      - PROVA-SOCIAL
+      - OFF-CTA-DIRETO
+      - OFF-BENEFICIO-PRECO
+      - OFF-FUTURE-PACING
+      - DEV-INIMIGO-COMUM
+      - OFF-ESCASSEZ
+      - OFF-CTA-DIRETO
+    exemplos_ads: ["Diabetes", "Diabetes (variação)", "Zumbido"]
+
+  esqueleto_formula_relacionamento:
+    descricao: "O controle de relacionamento/atração (fórmula de sedução), replicado em 4+ ads."
+    sequencia:
+      - HOOK-CONTRARIAN_ou_HOOK-ONETHING
+      - DEV-INVALIDA
+      - DEV-SPOILER-MSOL
+      - PROVA-BIOLOGICA
+      - DEV-QUEBRA-OBJECAO
+      - DEV-SIMPLICIDADE
+      - PROVA-PESSOAL
+      - PROVA-SOCIAL
+      - OFF-COMPRA-VS-NAO
+      - OFF-CTA-DIRETO
+      - OFF-ESCASSEZ
+      - OFF-CTA-DIRETO
+    exemplos_ads: ["Relacionamento", "Relacionamento (variação)", "Relacionamento (variação)"]
+
+  esqueleto_podcast_disfarcado:
+    descricao: "Formato corte-de-podcast (BR), CTA disfarçado como conversa natural."
+    sequencia:
+      - HOOK-CONTRARIAN_ou_HOOK-CURIO
+      - DEV-SUPERESTRUTURA
+      - DEV-DESCOBERTA-CIENT
+      - DEV-INVALIDA
+      - PROVA-PESSOAL
+      - OFF-BULLETS-BONUS
+      - OFF-CTA-BUILDING
+      - OFF-CTA-INDIRETO-DISFARCADO
+      - OFF-ESCASSEZ
+    exemplos_ads: ["Rejuvenescimento", "Rejuvenescimento (variação)", "Relacionamento", "Emagrecimento"]
+
+# ============================================================================
+# COMO ISSO MELHORA O SQUAD
+# ============================================================================
+como_isso_melhora_o_squad: |
+  Este ativo é a TAXONOMIA OPERACIONAL de persuasão do squad — vira vocabulário
+  compartilhado entre os agentes de roteiro, ângulo e review.
+
+  1) VITOR VÍDEO (scripts de vídeo) — BENEFICIÁRIO PRIMÁRIO:
+     Novo data file de referência. Em vez de escrever "de intuição", Vitor monta
+     roteiros ENCADEANDO beats (fase_abertura → fase_oferta_cta). Os três
+     `padroes_de_sequencia` viram ESQUELETOS PRONTOS: escolhe o esqueleto pelo
+     nicho/formato e preenche cada beat com o conteúdo da oferta. Isso muda o STEP
+     de escrita de "gerar texto" para "montar sequência de beats validada".
+
+  2) GUSTAVO GANCHO (hook bank) — enriquece knowledge:
+     A `fase_abertura_hook` são 10 TIPOS de hook validados com exemplos reais.
+     Gustavo passa a classificar cada gancho do banco por id (HOOK-PARADOX,
+     HOOK-INGRED, HOOK-ONETHING...), garantindo diversidade de abertura e
+     rastreabilidade de qual tipo performou.
+
+  3) HELENA ÂNGULO (ângulos + matriz) — enriquece knowledge:
+     Beats como DEV-SPOILER-MUP, DEV-VERDADEIRA-CAUSA e DEV-INIMIGO-COMUM são as
+     alavancas de ÂNGULO. Helena usa a taxonomia pra garantir que cada ângulo da
+     matriz tenha um MUP e um MSOL distintos (evita ângulos que são o mesmo beat
+     com roupa diferente).
+
+  4) VERA VEREDITO (review/rubrica 10 critérios) — NOVO GATE / enriquece rubrica:
+     Vira checklist estrutural. Vera audita se o roteiro tem os beats OBRIGATÓRIOS
+     do esqueleto escolhido (tem Ponte para Esperança? tem Prova antes do CTA? tem
+     Invalidação de Soluções?). Um roteiro a que falte DEV-SPOILER-MSOL ou PROVA-*
+     antes de OFF-CTA-* reprova por "buraco estrutural" — novo critério objetivo,
+     não subjetivo. Também reforça o gate anti-IA: beats bem sequenciados soam
+     como copy humana de DR, não como texto genérico de IA.
+
+  5) DANTE DADOS (matriz de teste) — enriquece knowledge:
+     Permite testar VARIÁVEIS ISOLADAS por beat (ex.: mesmo roteiro trocando só o
+     HOOK-PARADOX por HOOK-RECEITA, ou testar OFF-CTA-DIRETO vs
+     OFF-CTA-INDIRETO-DISFARCADO). A matriz de teste ganha um eixo de variação
+     estruturado por id de beat.

@@ -1,0 +1,150 @@
+# formatos-plataforma.yaml
+# Propósito: Specs técnicas e comportamentais por plataforma (Meta, TikTok, YouTube):
+# aspect ratios por placement, durações recomendadas por formato, safe zones,
+# limites de texto, regras de legenda/caption e particularidades de cada canal.
+# Convenção de fontes: itens vindos da base de conhecimento citam # [fonte: EXTRACT-...];
+# specs técnicas padrão de mercado (dimensões, limites de caracteres, safe zones)
+# são marcadas # [padrao-de-mercado] para distinguir a origem.
+# Usado por: Vitor Vídeo (video-scripter — duração e texto on-screen por placement),
+# Sofia Estática (static-creator — dimensões, limites de texto e safe zones),
+# Dante Dados (test-strategist — placements da matriz de teste),
+# Vera Veredito (reviewer — validação de specs no review de lote).
+# Quando consumir: nos steps 07-08 (produção do lote) e step-09 (review).
+
+version: "1.0"
+language: "pt-BR"
+plataformas_cobertas: ["meta", "tiktok", "youtube"]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# REGRAS UNIVERSAIS (valem para TODA plataforma e TODO formato)
+# ─────────────────────────────────────────────────────────────────────────────
+regras_universais:
+  assumir_mute: "Os primeiros 6 segundos devem funcionar SEM som — 'Starting 6s must be juicy, assume mute — captions hardcoded'"  # [fonte: EXTRACT-MOD-14-16.md]
+  legendas_hardcoded: true  # [fonte: EXTRACT-MOD-14-16.md] legendas ON (hardcoded) — texto on-screen em 100% dos vídeos
+  thumbnail_sempre: "Sempre ter thumbnail — autoplay falha ~6,4% das vezes"  # [fonte: EXTRACT-MOD-14-16.md]
+  contexto_e_rei: "Antes de escrever, cruzar estágio de awareness × plataforma — a combinação decide formato (vídeo longo vs short ad) e tom (educacional vs direto)"  # [fonte: EXTRACT-MOD-01-03.md]
+  compliance_de_gancho: "Evitar ganchos conspiratórios se os canais (Meta/YouTube) os penalizam; claims clínicos/estatísticos passam por revisão"  # [fonte: EXTRACT-MOD-04-08.md]
+  legibilidade_estatico: "Prioridade nº 1: legibilidade (fundo claro + fonte escura; evitar caixa alta se >5 palavras); imagem lateral, não central"  # [fonte: EXTRACT-EVALDO-S09-11.md]
+  resolucao_minima_video: "1080p na captura; mínimo 720p no upload"  # [padrao-de-mercado]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# META (Facebook + Instagram)
+# ─────────────────────────────────────────────────────────────────────────────
+meta:
+  aspect_ratios_por_placement:
+    feed_quadrado: "1:1 (1080x1080px)"           # [padrao-de-mercado]
+    feed_vertical: "4:5 (1080x1350px) — recomendado para feed mobile (ocupa mais tela)"  # [padrao-de-mercado]
+    stories_reels: "9:16 (1080x1920px)"          # [padrao-de-mercado]
+    right_column_desktop: "1:1 (1080x1080px)"    # [padrao-de-mercado]
+    regra_de_producao: "Produzir cada peça em 2 masters: 4:5 (feed) e 9:16 (Stories/Reels); derivar 1:1 do 4:5"  # [padrao-de-mercado]
+
+  duracoes_recomendadas_por_formato:
+    retail_expose_segundos: 15                  # [fonte: EXTRACT-MOD-09-13.md]
+    reply_video_segundos: "32-42"               # [fonte: EXTRACT-MOD-09-13.md]
+    standard_video_ad_segundos: "30-60"         # [fonte: EXTRACT-MOD-09-13.md]
+    video_revela_produto_minutos: "1-2"         # [fonte: EXTRACT-MOD-09-13.md]
+    video_ad_funil_2_passos_minutos: "2-3"      # [fonte: EXTRACT-ZIP-MOD-07-VSL-EXAMPLES.md]
+    adhd_hook_in_feed_minutos: "3-7"            # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md] "most of the time, VSLs of this length are run as in-feed ads on meta"
+    reels_maximo_recomendado_segundos: 90       # [padrao-de-mercado] Reels aceita mais, mas 90s é o teto recomendado para ad
+    limite_tecnico_feed_minutos: 240            # [padrao-de-mercado] teto técnico — irrelevante na prática; usar durações acima
+
+  safe_zones:
+    stories_reels_topo_pct: 14      # [padrao-de-mercado] ~250px superiores (perfil/ícones) — sem texto ou logo
+    stories_reels_rodape_pct: 20    # [padrao-de-mercado] ~350px inferiores (CTA/swipe) — sem texto crítico
+    laterais_pct: 6                 # [padrao-de-mercado] ~65px por lado em 9:16
+    regra: "Todo texto on-screen e elemento-chave dentro da zona central de segurança; validar no preview de cada placement"  # [padrao-de-mercado]
+
+  limites_de_texto:
+    primary_text_visivel_caracteres: 125   # [padrao-de-mercado] trunca com "ver mais" no mobile — gancho nos primeiros 125
+    primary_text_maximo_caracteres: 2200   # [padrao-de-mercado]
+    headline_visivel_caracteres: "27-40"   # [padrao-de-mercado] headline curta não trunca; teto técnico 255
+    descricao_visivel_caracteres: "25-30"  # [padrao-de-mercado] nem sempre exibida — nunca colocar informação crítica
+    texto_na_imagem: "Sem limite formal (regra dos 20% foi descontinuada), mas excesso de texto na imagem reduz distribuição — priorizar 1 headline visual"  # [padrao-de-mercado]
+
+  legendas_e_caption:
+    regra_mute: "Assumir mute: legendas hardcoded em 100% dos vídeos; primeiros 6s funcionam sem som"  # [fonte: EXTRACT-MOD-14-16.md]
+    caption_formato: "2 linhas PPC-friendly ('Write 3 PPC-friendly 2-line captions for Meta/Instagram')"  # [fonte: EXTRACT-MOD-09-13.md]
+
+  particularidades:
+    sell_the_click: "Ads de Meta vendem o CLIQUE, não o produto — CTA 'watch this'/'check out this video' quando o destino é VSL; nunca 'buy now' em tease"  # [fonte: EXTRACT-ZIP-MOD-04-VSL-STRUCTURE.md]
+    dois_modos_de_cta: "3-7min in-feed: modo tease (não revela produto; 'go watch a video or read a report') OU modo venda direta com desconto"  # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md]
+    formatos_que_escalam: "UGC selfie (homemade > professional), topical news, pop culture, slide show 2-3min (script do COPYWRITER, não do video team), authority/expert autêntico, reviews + dynamic ads"  # [fonte: EXTRACT-1000-BUYERS.md]
+    headlines_compativeis: "Gerar versões de headline já compatíveis com as políticas do Facebook Ads"  # [fonte: EXTRACT-EVALDO-S01-04.md]
+    politicas_sensiveis: "Meta restringe before/after e referências a atributos pessoais ('você está acima do peso?') — reescrever claims para observação em 3ª pessoa/resultado geral"  # [padrao-de-mercado]
+    jornada_recomendada: "Vídeo 1-2min que revela produto → advertorial → PDP; static direto ao PDP = CPA $400-500"  # [fonte: EXTRACT-MOD-09-13.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TIKTOK
+# ─────────────────────────────────────────────────────────────────────────────
+tiktok:
+  aspect_ratios_por_placement:
+    in_feed: "9:16 (1080x1920px) — único formato que parece nativo"  # [padrao-de-mercado]
+    aceitos_tecnicamente: ["9:16", "1:1", "16:9"]                    # [padrao-de-mercado] 1:1 e 16:9 aceitos mas performam como "ad de fora"
+    regra: "Produzir SEMPRE em 9:16 vertical nativo"                 # [padrao-de-mercado]
+
+  duracoes_recomendadas_por_formato:
+    retail_expose_segundos: 15            # [fonte: EXTRACT-MOD-09-13.md] script TikTok com texto on-screen, timing de cortes e tom forbidden/insider
+    reply_video_segundos: "32-42"         # [fonte: EXTRACT-MOD-09-13.md] formato nativo TikTok (sticker de comentário)
+    in_feed_recomendado_segundos: "21-34" # [padrao-de-mercado] faixa recomendada pela própria plataforma para in-feed ads
+    limite_tecnico_segundos: "5-600"      # [padrao-de-mercado]
+    regra_de_decisao: "80% do tráfego decide em <30s — o criativo precisa resolver hook + promessa + CTA dentro de 30s"  # [fonte: EXTRACT-ZIP-MOD-13-FUNNEL-FACTORS.md]
+
+  safe_zones:
+    topo_px: 130          # [padrao-de-mercado] relógio/status — sem texto
+    rodape_px: 440        # [padrao-de-mercado] caption, música e CTA da plataforma — sem texto crítico
+    direita_px: 140       # [padrao-de-mercado] coluna de ícones (like/comment/share) — sem texto ou rosto
+    regra: "Centralizar texto on-screen no terço central-esquerdo da tela"  # [padrao-de-mercado]
+
+  limites_de_texto:
+    ad_text_caracteres: "1-100"        # [padrao-de-mercado] texto do anúncio (caption) — sem emoji em alguns objetivos
+    brand_name_caracteres: "2-20"      # [padrao-de-mercado]
+    regra_caption: "Caption curta e coloquial; a venda acontece no vídeo e no texto on-screen, não na caption"  # [padrao-de-mercado]
+
+  legendas_e_caption:
+    regra_mute: "Menos crítico que no Meta (TikTok abre com som), mas manter legendas hardcoded — regra universal do squad"  # [fonte: EXTRACT-MOD-14-16.md]
+    texto_on_screen: "Retail-expose exige 'exact on-screen text' e timing de cada corte no script"  # [fonte: EXTRACT-MOD-09-13.md]
+
+  particularidades:
+    comportamento: "8% do tráfego compra ou sai em 30 segundos no mobile; hooks instantâneos e formatos curtos (15s, 30-45s)"  # [fonte: EXTRACT-MOD-09-13.md]
+    estilo_nativo: "Vertical punchy + estética UGC/creator; anúncio 'produzido demais' morre — combinar com multi-step warm-up no funil para tráfego frio"  # [fonte: EXTRACT-ZIP-MOD-13-FUNNEL-FACTORS.md]
+    stack_de_producao: "tocomment.com (stickers de comentário) + CapCut (edição vertical)"  # [fonte: EXTRACT-MOD-09-13.md]
+    spark_ads: "Rodar como Spark Ads (boost de post nativo do perfil) preserva cara orgânica e comentários"  # [padrao-de-mercado]
+    search_ads: "TikTok Search Ads: case StriVectin +188% novos clientes, +78% ROAS — considerar como camada de teste"  # [fonte: EXTRACT-ZIP-MOD-02-RESEARCH.md]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# YOUTUBE
+# ─────────────────────────────────────────────────────────────────────────────
+youtube:
+  aspect_ratios_por_placement:
+    in_stream: "16:9 (1920x1080px)"              # [padrao-de-mercado]
+    shorts: "9:16 (1080x1920px)"                 # [padrao-de-mercado]
+    in_feed_discovery: "16:9 + thumbnail 1280x720px"  # [padrao-de-mercado]
+
+  duracoes_recomendadas_por_formato:
+    skippable_in_stream_segundos: "15-180"   # [padrao-de-mercado] recomendado 30-90s para resposta direta
+    non_skippable_segundos: "15-20"          # [padrao-de-mercado]
+    bumper_segundos: 6                       # [padrao-de-mercado] não pulável — só retargeting/lembrete
+    shorts_ads_segundos: "15-60"             # [padrao-de-mercado]
+    video_ad_dr_minutos: "1-4"               # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md] short form 1-4 min (200-800 palavras) adapta bem ao in-stream
+
+  safe_zones:
+    in_stream_rodape_pct: 15    # [padrao-de-mercado] barra de progresso + botão skip + CTA overlay — sem texto crítico
+    shorts_topo_px: 130         # [padrao-de-mercado]
+    shorts_rodape_px: 440       # [padrao-de-mercado] título, canal e ícones
+    regra: "No in-stream, canto inferior direito é do botão 'Pular anúncio' — nunca posicionar CTA ali"  # [padrao-de-mercado]
+
+  limites_de_texto:
+    headline_curta_caracteres: 15     # [padrao-de-mercado] video action campaigns
+    headline_longa_caracteres: 90     # [padrao-de-mercado]
+    descricao_caracteres: 70          # [padrao-de-mercado]
+    cta_botao_caracteres: 10          # [padrao-de-mercado]
+
+  legendas_e_caption:
+    regra_mute: "In-stream costuma tocar com som, mas Shorts e mobile variam — manter legendas hardcoded (regra universal)"  # [fonte: EXTRACT-MOD-14-16.md]
+
+  particularidades:
+    regra_do_skip: "Botão 'Pular' aparece aos 5 segundos — o hook precisa vencer a decisão de pular ANTES dos 5s (equivalente ao scroll-stop de 3s do feed)"  # [padrao-de-mercado]
+    hook_pre_skip: "Micro-hooks nos primeiros segundos, hook rate como métrica de retenção inicial — mesmo framework de feed (Meta/YouTube/Reels)"  # [fonte: EXTRACT-MOD-04-08.md]
+    compliance: "YouTube penaliza ganchos conspiratórios e claims médicos sem evidência — mesmo regime do Meta"  # [fonte: EXTRACT-MOD-04-08.md]
+    formato_educacional: "Público de YouTube tolera vídeo mais longo e educacional que o feed — vídeo-ad 1-4min com explanation de 30-60s roda bem em in-stream"  # [fonte: EXTRACT-ZIP-MOD-06-VSL-CLAUDE-SETUP.md]
+    thumbnail_discovery: "In-feed/discovery depende de thumbnail intrigante + título legível em 2-3 segundos"  # [fonte: EXTRACT-EVALDO-S09-11.md]

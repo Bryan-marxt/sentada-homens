@@ -1,0 +1,214 @@
+# retargeting-tiers.yaml
+# Propósito: Estrutura de público-alvo segmentada por temperatura (cold > warm > hot
+# > buyer > loyal) para campanhas de tráfego pago Meta/Google/TikTok.
+# Cada tier define: critérios de entrada, estratégia de criativo,
+# ângulo de comunicação, ênfase de oferta e exemplos de campanha.
+# Usado por: Dante Dados (test-strategist) na matriz de teste e plano de lançamento.
+# Quando consumir: na construção da estrutura de campanha + criação de criativos
+# segmentados por tier.
+
+version: "1.0"
+language: "pt-BR"
+applies_to: ["Meta Ads", "Google Ads", "TikTok Ads"]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# REGRAS GERAIS
+# ─────────────────────────────────────────────────────────────────────────────
+general_rules:
+  budget_split_recommended:
+    cold: "60-70%"
+    warm: "20-25%"
+    hot: "8-12%"
+    buyer: "2-5%"
+    loyal: "1-2%"
+  refresh_creative_every_days: 7
+  exclude_buyers_from_cold_warm: true
+  pixel_setup_minimum: ["ViewContent", "Lead", "AddToCart", "Purchase"]
+  examples_nota: "Os campos examples dos tiers são ilustrativos de UM nicho (info/educação) — modelar a ESTRUTURA (ângulo, promessa, CTA por temperatura), NUNCA o assunto. Adaptar ao nicho do briefing."
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TIERS
+# ─────────────────────────────────────────────────────────────────────────────
+tiers:
+
+  - tier: cold
+    name: "Público Frio — Aquisição"
+    description: "Pessoas que NUNCA tiveram contato com a marca/produto"
+    criteria:
+      - "Lookalike 1-3% baseado em compradores"
+      - "Lookalike 1-5% baseado em leads qualificados"
+      - "Interesses amplos do nicho (não use interest-stacking)"
+      - "Open targeting com criativo segmentado (a partir de 200+ compras/mês)"
+    audience_size_target: "500.000 a 5.000.000 pessoas"
+    ad_strategy:
+      creative_type: "Vídeo curto (15-30s) com hook forte nos primeiros 3s"
+      frequency_cap: "1.5-2.5 nos primeiros 7 dias"
+      cpm_tolerable_brl: "R$ 25 a R$ 60"
+      objective: "Conversão (lead) ou Tráfego (VSL)"
+    creative_angle: "Educacional + curiosidade — NÃO vender direto"
+    hook_strategy: "Pattern Interrupt + Big Idea / Outrage / Magic Mechanism"
+    offer_emphasis: "Mecanismo único + promessa específica + ZERO pressão de venda"
+    cta_recommended: "Saiba mais / Assista agora / Cadastre-se grátis"
+    creative_duration:
+      reels_tiktok: "15-30s"
+      vsl_long: "10-20min"
+    examples:
+      - "Anúncio em vídeo: 'O que copywriters de R$ 50k/mês fazem com IA — e ninguém ensina'"
+      - "Anúncio com depoimento: 'Pedreiro de Anápolis fatura R$ 30k/mês com IA'"
+      - "Anúncio educativo: 'Por que sua copy não converte (e não é por talento)'"
+    avoid:
+      - "Pitch direto"
+      - "Mostrar preço"
+      - "CTA agressivo (compre agora)"
+
+  - tier: warm
+    name: "Público Morno — Engajamento"
+    description: "Já teve contato — viu vídeo, engajou no perfil, visitou site"
+    criteria:
+      - "Visualizou >25% de vídeo em 30/60/90 dias"
+      - "Engajou no perfil (curtida, comentário, salvar) em 30/60 dias"
+      - "Visitou site em 14/30/60 dias mas não converteu lead"
+      - "Abriu mas não clicou no CTA principal"
+    audience_size_target: "10.000 a 200.000 pessoas (depende da escala)"
+    ad_strategy:
+      creative_type: "Vídeo médio (30-90s) ou carrossel com prova social"
+      frequency_cap: "3-5 em 14 dias"
+      cpm_tolerable_brl: "R$ 18 a R$ 45"
+      objective: "Conversão (lead)"
+    creative_angle: "Aprofundar o argumento — provar autoridade + remover dúvida inicial"
+    hook_strategy: "Authority Reveal + Insider Reveal + Story Hook"
+    offer_emphasis: "Caso real + prova social + soft CTA pra entrar no funil"
+    cta_recommended: "Pegue grátis / Veja o método / Garanta sua vaga"
+    creative_duration:
+      reels_tiktok: "30-60s"
+      vsl_long: "12-25min"
+    examples:
+      - "Carrossel: '5 alunos que aplicaram o método e o que aconteceu em 30 dias'"
+      - "Vídeo: 'O que o [MENTOR] me ensinou que mudou minhas VSLs (e o que ninguém te conta)'"
+      - "Live snippet: 'Por que 90% das VSLs em 2026 vão usar IA — e os 10% que vão dominar'"
+    avoid:
+      - "Repetir hook do anúncio frio (fadiga)"
+      - "Conteúdo idêntico ao consumido antes"
+
+  - tier: hot
+    name: "Público Quente — Conversão"
+    description: "Está dentro do funil — virou lead, abriu VSL, abandonou checkout"
+    criteria:
+      - "Lead capturado nos últimos 7-30 dias (sem comprar)"
+      - "Visualizou >75% da VSL"
+      - "Abriu checkout mas não comprou (em 1-7 dias)"
+      - "Adicionou ao carrinho sem finalizar"
+      - "Clicou em link de oferta direta"
+    audience_size_target: "500 a 50.000 pessoas"
+    ad_strategy:
+      creative_type: "Vídeo direto + objection handling + escassez"
+      frequency_cap: "5-10 em 14 dias (pode ser agressivo)"
+      cpm_tolerable_brl: "R$ 12 a R$ 35"
+      objective: "Conversão (compra)"
+    creative_angle: "Quebra de objeção específica + prova social + escassez real"
+    hook_strategy: "Confession Lead + Warning Lead + FOMO Lead + Calendar Lead"
+    offer_emphasis: "Bônus + garantia + escassez (sair em X dias) + risco zero"
+    cta_recommended: "Garanta agora / Última chance / Volte e finalize"
+    creative_duration:
+      reels_tiktok: "20-45s"
+      vsl_long: "Re-direcionamento para checkout"
+    examples:
+      - "Vídeo: 'Vi que você quase comprou — deixa eu tirar uma dúvida que talvez tenha travado'"
+      - "Depoimento curto: 'Eu também travei na hora de comprar. Aqui tá o que aconteceu depois.'"
+      - "Anúncio com escassez: 'Mais 47 vagas. Sai do ar quinta-feira 23h59.'"
+    avoid:
+      - "Conteúdo educativo de tier frio (já passou disso)"
+      - "Hook genérico"
+
+  - tier: buyer
+    name: "Comprador — Cross-sell + Upsell"
+    description: "Já comprou pelo menos 1 produto — pronto pra subir ticket"
+    criteria:
+      - "Comprou nos últimos 30/60/90 dias"
+      - "Comprou produto de entrada (front-end <R$ 297)"
+      - "Engajou com onboarding/grupo VIP/área de membros"
+    audience_size_target: "100 a 10.000 pessoas"
+    ad_strategy:
+      creative_type: "Vídeo dedicado + apresentação de oferta complementar"
+      frequency_cap: "3-7 em 21 dias"
+      cpm_tolerable_brl: "R$ 8 a R$ 25"
+      objective: "Conversão (compra adicional)"
+    creative_angle: "Já que você fez X, agora dá pra escalar com Y"
+    hook_strategy: "Identity Lead + Result Lead + Insider Reveal"
+    offer_emphasis: "Continuidade do método + acesso premium + dor específica de quem já começou"
+    cta_recommended: "Suba de nível / Entre no avançado / Ative o módulo X"
+    creative_duration:
+      reels_tiktok: "30-60s"
+      vsl_long: "8-15min (mais curta, audiência já aquecida)"
+    examples:
+      - "Vídeo: 'Quem fez o curso A e quer acelerar — o módulo Pro abre amanhã'"
+      - "Anúncio identitário: 'Pra você que já viu como funciona a primeira camada — vamos pra segunda'"
+      - "Mini-VSL: 'O que vem depois do método base (e por que 80% dos alunos pedem)'"
+    avoid:
+      - "Reapresentar o produto que já comprou"
+      - "Tom de aquisição (já é cliente)"
+
+  - tier: loyal
+    name: "Cliente Leal — Advocacy + Referral"
+    description: "Comprador recorrente, NPS alto, advoga pela marca"
+    criteria:
+      - "Comprou 2+ produtos"
+      - "NPS >=9 ou avaliação 5 estrelas"
+      - "Indicou outros compradores"
+      - "Engajou >30 dias após onboarding"
+      - "LTV no top 20% da base"
+    audience_size_target: "50 a 2.000 pessoas (mantenha pequeno e qualificado)"
+    ad_strategy:
+      creative_type: "Convites privados + lançamento limitado + acesso antecipado"
+      frequency_cap: "2-4 em 30 dias (sem pressão)"
+      cpm_tolerable_brl: "R$ 5 a R$ 18"
+      objective: "Conversão (compra premium) ou Mensagem (programa de afiliado)"
+    creative_angle: "Você é parte do círculo interno — convite, não anúncio"
+    hook_strategy: "Confession Lead + Insider Reveal + Story Hook"
+    offer_emphasis: "Exclusividade + acesso antecipado + benefício de parceria/afiliado"
+    cta_recommended: "Aceite o convite / Entre no programa / Fale com a gente"
+    creative_duration:
+      reels_tiktok: "30-90s (pode ser mais íntimo)"
+      vsl_long: "Carta em vídeo, estilo conversa"
+    examples:
+      - "Vídeo direto à câmera: 'Pra você que já tá com a gente há um tempo — quero te oferecer algo'"
+      - "Convite: 'Vagas limitadas pro programa de afiliados — só pra alunos com case real'"
+      - "Lançamento privado: 'Antes de abrir pro público, queria te mostrar primeiro'"
+    avoid:
+      - "Tom comercial agressivo (quebra a relação)"
+      - "Anúncio idêntico ao público frio"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# MATRIZ DE EXCLUSÃO
+# ─────────────────────────────────────────────────────────────────────────────
+exclusion_matrix:
+  cold_excludes: ["warm", "hot", "buyer", "loyal"]
+  warm_excludes: ["hot", "buyer", "loyal"]
+  hot_excludes: ["buyer", "loyal"]
+  buyer_excludes: ["loyal"]
+  loyal_excludes: []
+  reason: "Evita pagar caro pra impactar quem já está mais avançado no funil"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ALERTAS DE PERFORMANCE
+# ─────────────────────────────────────────────────────────────────────────────
+performance_alerts:
+  cold_underperforming:
+    signal: "CPL no cold > 2x CPL warm por 5+ dias"
+    action: "Hook fraco — gerar 30+ novos com hook-formulas.yaml"
+
+  warm_saturation:
+    signal: "Frequency >5 e CTR caindo >30%"
+    action: "Trocar criativo OU expandir audiência warm (incluir mais pixels)"
+
+  hot_no_conversion:
+    signal: "Hot rodando 7 dias sem converter"
+    action: "Revisar oferta — provavelmente objeção não tratada (ver objections-playbook.yaml)"
+
+  buyer_not_responding:
+    signal: "Cross-sell com CTR <0.5% por 14 dias"
+    action: "Onboarding incompleto — produto base não entregou ainda"
+
+  loyal_burnout:
+    signal: "Frequency >4 em 30 dias com engajamento caindo"
+    action: "Reduzir frequência drasticamente — proteger relação"
