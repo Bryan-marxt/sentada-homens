@@ -182,3 +182,5 @@ pedir à máquina pra gerar, deixar isso explícito." / "Pode ser só 1… o tak
   objeto ou cenário que o take não tenha. Demonstração: take do banco primeiro; movimento de pessoa gerado = Higgsfield
   (créditos), só com o Igor confirmando; Veo 3 / Nano Banana Pro para cena sem pessoa em movimento. Na dúvida, expert
   falando + insert do banco.
+- Geração paga (Higgsfield, reprodução de movimento) vai nos hooks, que é o que chama atenção; o body fica simples, com a
+  expert falando e inserts do banco (Igor, 24/12, AD349).
