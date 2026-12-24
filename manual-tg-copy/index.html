@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual da TG Copy</title>
+<meta name="claude:search" content="Manual da skill TG Copy: o processo completo para escrever anúncios em vídeo modelados nos validados de qualquer produto, com os passos, os checkpoints, as travas automáticas, a rubrica da revisão independente, a regra de corte do teste e os comandos. Página de documentação com índice de seções, fluxo em etapas e tabelas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#10201c,#e8efe9);--soft:light-dark(#4a5a55,#a9b8b2);--line:light-dark(#dfe6e2,#25332e);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--panel:light-dark(#f3f7f4,#16211d);--new:light-dark(#fff1ec,#3a201b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;margin-top:1.4em}
+p,li{max-width:70ch}a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--green);color:#fff}
+.hero p{color:#d7e8df;font-size:17px}
+.hero .lede{font-size:19px;color:#fff;max-width:60ch}
+.status{display:inline-block;background:var(--coral);color:#1b0b07;font-weight:600;padding:4px 10px;border-radius:6px;font-size:14px;margin-bottom:14px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:28px}
+.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 12px 14px}
+.step b{display:block;font-family:"Inter Tight";font-size:15px;color:#fff}
+.step span{font-size:13.5px;color:#cfe2d8;line-height:1.4;display:block;margin-top:4px}
+.step.n{background:var(--lime);border-color:var(--lime)}.step.n b,.step.n span{color:#0d2a23}
+.step small{display:inline-block;font-size:12px;font-weight:600;margin-top:6px;color:#0d2a23;background:#fff;border-radius:4px;padding:0 6px}
+.step.c{outline:2px solid var(--coral);outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:14px;color:#d7e8df}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:6px;background:var(--panel)}
+nav a:focus-visible,nav a:hover{background:var(--lime);color:#0d2a23}
+section{border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.box{background:var(--panel);border-radius:10px;padding:18px 20px}
+.new{background:var(--new);border-radius:10px;padding:16px 20px;margin:14px 0}
+.tag{font-size:12px;font-weight:600;background:var(--coral);color:#1b0b07;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-family:"Inter Tight";font-size:14px;color:var(--soft)}
+.tw{overflow-x:auto;margin:10px 0 18px}
+code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
+ol.cta{counter-reset:c;list-style:none;padding:0;display:grid;gap:8px}
+ol.cta li{counter-increment:c;background:var(--panel);border-radius:8px;padding:10px 14px 10px 48px;position:relative;max-width:none}
+ol.cta li::before{content:counter(c);position:absolute;left:14px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-weight:600;font-size:13px;display:grid;place-items:center}
+.bar{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar div{height:26px;border-radius:5px;background:var(--green);color:#fff;font-size:13px;display:flex;align-items:center;padding-left:8px}
+.bar div.k{background:var(--coral);color:#1b0b07}
+footer{background:var(--green);color:#d7e8df;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.bar{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<span class="status">Peças novas na branch claude/tg-copy-revisor-independente · ainda não estão na máquina 24h</span>
+<h1>Manual da TG Copy</h1>
+<p class="lede">A TG Copy escreve anúncios em vídeo para qualquer produto cadastrado, modelando a estrutura invisível dos criativos que já validaram. Cada lote testa ideia nova, passa por um revisor que não escreveu e termina como remessa no Creative Lab, pronta para a expert gravar e o editor montar.</p>
+<div class="flow" aria-label="Fluxo da TG Copy">
+<div class="step"><b>Produto e base</b><span>Resolver o código, conferir briefing e numeração</span></div>
+<div class="step"><b>Pedido</b><span>Quantidade, remessa, fatia</span></div>
+<div class="step"><b>Ler</b><span>Briefing, estruturas, voz, público + cobertura.py</span></div>
+<div class="step n"><b>Destino e fontes</b><span>O que a página mostra; trecho literal de cada claim</span><small>novo</small></div>
+<div class="step n"><b>Concorrentes</b><span>Ângulos que escalam no nicho e ainda não usamos</span><small>novo</small></div>
+<div class="step c"><b>Matriz</b><span>Estrutura · nível · ângulo · fatia · formato · 3 hooks</span></div>
+<div class="step"><b>Escrever</b><span>Função por função do validado, oferta e CTA no ângulo</span></div>
+<div class="step"><b>Validar em laço</b><span>validar_payload.py + perguntas obrigatórias</span></div>
+<div class="step n c"><b>Revisão independente</b><span>Nota de quem não escreveu, mínimo 8</span><small>novo</small></div>
+<div class="step c"><b>Entregar</b><span>Doc da remessa, planilha, roteiro da expert</span></div>
+<div class="step n c"><b>Rodada</b><span>Resultados → banco de hooks → próximo lote</span><small>novo</small></div>
+</div>
+<div class="legend"><span><i style="background:var(--lime)"></i>Trazido do teste do squad do Antoni (24/12)</span><span><i style="background:transparent;outline:2px solid var(--coral)"></i>Checkpoint do Igor</span></div>
+</div>
+</header>
+
+<nav class="toc" aria-label="Seções"><div class="scroll">
+<a href="#passos">Passo a passo</a><a href="#checkpoints">Checkpoints</a><a href="#travas">Travas</a><a href="#revisao">Revisão independente</a><a href="#cta">Oferta e CTA</a><a href="#teste">Teste e rodada</a><a href="#regras">Regras do dono</a><a href="#modos">Outros pedidos</a><a href="#comandos">Arquivos e comandos</a><a href="#origem">De onde veio</a>
+</div></nav>
+
+<main>
+<section class="band" id="passos"><div class="wrap">
+<h2>O passo a passo, do pedido à remessa</h2>
+<p>Vale para qualquer produto: o código (SDA, ADP, DGO…) define briefing, público, voz, prefixo dos anúncios e numeração. A estrutura do validado manda na ordem das funções; o ângulo manda no que se afirma em cada função; a fatia manda nas cenas e palavras.</p>
+
+<h3>1. Resolver o produto e conferir a base</h3>
+<p>Pelo passo da TG Base. Sem isso o lote sai com briefing e numeração errados.</p>
+
+<h3>2. Entender o pedido</h3>
+<p>O que o Igor fixar ganha de qualquer regra. Padrões: 5 anúncios, remessa e AD seguintes do próprio produto (cada produto tem sua sequência), documento com o prefixo do produto, PT-BR, avatar e voz do perfil. Fatia fixada: varia a situação dentro dela.</p>
+
+<h3>3. Ler</h3>
+<p>Briefing, estruturas invisíveis, público, formatos, ganchos visuais, voz, ângulos; o produto pago se houver anúncio consciente do produto; o catálogo de avatares. Para modelar, o índice do produto e só os arquivos dos anúncios que vai usar. Antes de escrever a partir de uma referência, ver o criativo quadro a quadro (<code>ver_video.py</code>). Depois, <code>cobertura.py</code>: o que já foi testado e o que nunca foi.</p>
+
+<div class="new"><h3 style="margin-top:0">3b. Destino e fontes <span class="tag">novo</span></h3>
+<p>O anúncio vende o clique; só promete o que o destino mostra. Em <code>references/produtos/&lt;CÓDIGO&gt;/destino.md</code>: mecanismo e promessa com trecho literal, o que é grátis e o que é pago, a consciência que a página supõe e o CTA permitido. No lote, <code>historico/&lt;lote&gt;.fontes.md</code> com uma linha por claim (trecho literal + onde está). Com <code>meta.fontes_arquivo</code>, o validador avisa todo número sem fonte. A prova varia entre os corpos do lote.</p></div>
+
+<div class="new"><h3 style="margin-top:0">3c. Ângulos dos concorrentes do nicho <span class="tag">novo</span></h3>
+<p>Spy Library do nicho, só infoproduto, por anúncios ativos e dias no ar. Para cada ângulo que escala fora e ainda não usamos: cabe no destino? o destino sustenta? está saturado? tem frase do público ou prova? passa no pitch de uma frase? Entra na matriz com a fonte; o descartado fica registrado com o motivo.</p></div>
+
+<h3>4. Matriz de variação</h3>
+<div class="grid2">
+<div><p><b>Cada lote testa ideia nova.</b> Pelo menos metade usa núcleo ou ângulo nunca testado. Combinação núcleo × ângulo já testada não volta; ideia e hook também não.</p>
+<p><b>Nível:</b> ~40% dor, 30% solução, 30% produto. <b>Ângulo primeiro</b>, um por anúncio. <b>Estrutura-base pelo ângulo</b> (contraste → AD075/AD060, inimigo comum → AD157…). <b>Formato</b> do validado; troca em no máximo 1/3 do lote.</p></div>
+<div><p><b>3 hooks por anúncio:</b> H1 = o hook da própria estrutura-base; H2 e H3 = hooks de outros validados, com ideias diferentes, todos emendando no mesmo body. Cada hook leva o gancho visual do criativo em que foi modelado.</p>
+<p class="new" style="margin:0"><b>Banco de hooks</b> <span class="tag">novo</span><br>Hook vencedor vira modelo de H2/H3; ideia de hook perdedor não volta (<code>banco_hooks.py</code>).</p></div>
+</div>
+
+<h3>5. Escrever</h3>
+<p>Função por função da estrutura invisível, na mesma ordem; dor, rival, desejo e objeção saem da fatia. Oferta e CTA com as mesmas funções do validado, falando o ângulo. Tamanho dentro de ±15% do criativo-base para cada hook. Instruções do editor: uma linha por coisa que aparece na tela. Roteiro "Para expert gravar" agrupado por local. Avatar: duas opções de take (o vermelho validado + variedade).</p>
+
+<h3>6. Revisar e validar em laço</h3>
+<p><code>validar_payload.py</code> até zerar ERRO e tratar cada AVISO. Depois, anúncio por anúncio: todas as funções na ordem, toda prova com fonte, voz da expert, ousadia no nível dos validados, 3 hooks diferentes. Perguntas obrigatórias até um sim inequívoco: teste cego do ângulo, fidelidade de ângulo e fatia, fidelidade à estrutura, força no nível dos validados, iniciante entende na primeira escuta, o hook para o scroll. Teste de especificidade: frase que cabe em outro anúncio é genérica.</p>
+
+<div class="new"><h3 style="margin-top:0">6b. Revisão independente <span class="tag">novo</span></h3>
+<p>Um subagente que não escreveu o lote (ou a tarefa <code>revisar_copy</code> na fila) dá nota de 0 a 10 em 10 critérios, com as âncoras de nota 3 e 8. Devolve FIX de 1 linha; não reescreve. Detalhes em <a href="#revisao">Revisão independente</a>.</p></div>
+
+<h3>7. Entregar</h3>
+<p><code>enviar_documento.py</code>: Google Doc da remessa (uma aba por anúncio), linha em Criativos IA e no detalhamento, roteiro "Para expert gravar" na mesma pasta. Produto que já existe sai sempre como remessa, nunca como texto solto.</p>
+
+<h3>8. Responder</h3>
+<p>Links (documento, roteiro, pasta), a matriz final, o registro na planilha, os avisos mantidos e por quê, a nota da revisão independente e o <b>plano de teste</b> <span class="tag">novo</span>.</p>
+</div></section>
+
+<section class="band" id="checkpoints"><div class="wrap">
+<h2>Os checkpoints: onde o Igor decide</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Momento</th><th>O que o Igor vê</th><th>Para quando</th></tr></thead>
+<tbody>
+<tr><td>Matriz</td><td>Tabela AD · estrutura · nível · ângulo · fatia · formato, com os ângulos novos e a fonte</td><td>Segue direto; só espera se ele pedir para ver antes</td></tr>
+<tr><td>Revisão independente</td><td>Nota por anúncio e os FIX aplicados</td><td>Abaixo de 8 não vai para produção; no 3º ciclo com o mesmo problema, para e mostra</td></tr>
+<tr><td>Entrega</td><td>Documento da remessa, roteiro da expert, plano de teste</td><td>Aprovação da copy antes da gravação e da edição</td></tr>
+<tr><td>Rodada</td><td>Diagnóstico KILL / SCALE / RE-HOOK / ESPERAR por anúncio</td><td>Ele confirma a direção antes do próximo lote</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="travas"><div class="wrap">
+<h2>Travas automáticas, com número</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Trava</th><th>Regra</th><th>Quem confere</th></tr></thead>
+<tbody>
+<tr><td>Tamanho</td><td>hook + body + CTA dentro de ±15% do criativo-base, para cada hook</td><td>validador</td></tr>
+<tr><td>Repetição</td><td>hook ≥ 75% parecido ou gancho visual ≥ 80% parecido com o histórico = aviso</td><td>validador</td></tr>
+<tr><td>Cara de IA <span class="tag">novo</span></td><td>lista em <code>anti-ia.json</code> (molde "não é X, é Y", tríades, autoridade anônima, palavra de coach…); no lote, até 20% dos anúncios com padrão crítico</td><td>validador + revisor</td></tr>
+<tr><td>Fontes <span class="tag">novo</span></td><td>0 número ou depoimento sem linha na tabela de fontes</td><td>validador + revisor</td></tr>
+<tr><td>Destino <span class="tag">novo</span></td><td>0 promessa de conteúdo que só existe no pago</td><td>revisor</td></tr>
+<tr><td>Nota</td><td>todos os critérios ≥ 7 e média ≥ 8; critério &lt; 4 = refaz com outra ideia</td><td>revisor</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="revisao"><div class="wrap">
+<h2>Revisão independente: a nota é de quem não escreveu</h2>
+<p>A rubrica mede o que vende no nicho, não só se a copy está limpa. No teste de 24/12, a régua genérica do squad deu nota maior para a versão mais morna; por isso os critérios 5 e 8 pesam.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Critério</th><th>Nota 3</th><th>Nota 8</th></tr></thead>
+<tbody id="rub"></tbody></table></div>
+<div class="grid2">
+<div class="box"><b>Laço</b><p>Revisão 1 → FIX de 1 linha → quem escreveu corrige → revisão 2. Se o mesmo problema voltar no 3º ciclo, para e mostra ao Igor. O revisor relê as âncoras a cada 10 anúncios.</p></div>
+<div class="box"><b>O revisor também erra</b><p>Todo "sem fonte" é conferido na fonte antes de cortar. No teste, os "500 km" estavam no print da VSL e o revisor tinha dito que não.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="cta"><div class="wrap">
+<h2>Oferta e CTA: a estrutura dos validados, com a fala do ângulo</h2>
+<p>Os elementos da oferta são o que converte e entram sempre, na ordem da estrutura-base. A redação não é copiada: cada CTA liga a aula ao ângulo e à fatia daquele anúncio. Exemplo da estrutura do AD075 e do AD060:</p>
+<ol class="cta">
+<li><b>O que ela vai ver:</b> na prática, com modelos reais, passo a passo, sem teoria, pra não ter dúvida na hora</li>
+<li><b>Comando claro:</b> clica no botão Saiba mais aqui embaixo</li>
+<li><b>Ação imediata:</b> assiste e aplica hoje à noite</li>
+<li><b>Prova de volta:</b> "depois você me conta"</li>
+<li><b>Resultado nele, do ângulo:</b> a cena que aquela mulher quer ver</li>
+<li><b>Urgência com lastro:</b> "essa aula já foi derrubada várias vezes" (dos materiais do produto)</li>
+</ol>
+<p>Proibido o genérico tipo "toca em Saiba mais e assiste". O mesmo CTA em todo anúncio vira ruído para quem vê vários.</p>
+</div></section>
+
+<section class="band" id="teste"><div class="wrap">
+<h2>Teste e rodada: o lote fecha o ciclo com o resultado</h2>
+<div class="grid2">
+<div>
+<p><b>Conceito</b> = ângulo × estrutura-base (o body). <b>Variação</b> = os hooks do mesmo body. O número-mestre é o CPA-alvo do produto (<code>cpa_alvo</code> no perfil).</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Situação</th><th>Decisão</th></tr></thead>
+<tbody>
+<tr><td>Venda com custo ≤ CPA-alvo</td><td><b>Vencedor</b>: escala e testa hooks novos sobre o mesmo body</td></tr>
+<tr><td>Gastou ≥ 3,5× o CPA sem venda</td><td><b>Perdedor</b>: mata o hook; todos mortos = mata o conceito</td></tr>
+<tr><td>Custo por venda &gt; 2× o CPA</td><td><b>Perdedor</b></td></tr>
+<tr><td>Body vendeu, um hook afunda</td><td><b>Re-hook</b>: 3 hooks novos antes de matar</td></tr>
+<tr><td>Gasto abaixo do corte</td><td><b>Esperar</b></td></tr>
+</tbody></table></div>
+</div>
+<div>
+<p><b>Exemplo SDA</b> (R$ 100 por criativo, CPA R$ 30):</p>
+<div class="bar"><span>Verba por criativo</span><div style="width:83%">R$ 100</div></div>
+<div class="bar"><span>Corte (3,5× CPA)</span><div class="k" style="width:88%">R$ 105</div></div>
+<div class="bar"><span>CPA-alvo</span><div style="width:25%">R$ 30</div></div>
+<p>R$ 100 sem venda já é quase o corte; uma venda a R$ 30 ou menos é vencedor.</p>
+<p><b>Rodada:</b> resultados da aba "Resultados Anúncios" → <code>banco_hooks.py --resultados</code> → diagnóstico por anúncio com a regra aplicada → próximo lote com re-hook ou lapidação dos vencedores e sem os conceitos mortos.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="regras"><div class="wrap">
+<h2>Regras do dono que valem em todo lote</h2>
+<ul id="regras-l"></ul>
+</div></section>
+
+<section class="band" id="modos"><div class="wrap">
+<h2>Outros pedidos que a TG Copy atende</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Pedido</th><th>Como funciona</th></tr></thead>
+<tbody id="modos-t"></tbody></table></div>
+</div></section>
+
+<section class="band" id="comandos"><div class="wrap">
+<h2>Arquivos e comandos</h2>
+<p>Tudo roda na pasta da TG Base (na máquina 24h <code>~/.claude/skills/criativos-sda</code>).</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Comando ou arquivo</th><th>Para quê</th></tr></thead>
+<tbody id="cmd-t"></tbody></table></div>
+</div></section>
+
+<section class="band" id="origem"><div class="wrap">
+<h2>De onde vieram as peças novas</h2>
+<div class="grid2">
+<div class="box"><b>Trazido do squad do Antoni (teste com a SDA, 24/12)</b>
+<ul><li>Destino do clique e tabela de fontes</li><li>Revisor independente com rubrica e âncoras</li><li>Ângulos a partir dos concorrentes do nicho, com descartes registrados</li><li>Banco de hooks com status e métrica</li><li>Regra de corte por gasto e rodada</li><li>Lista explícita de cara de IA</li></ul></div>
+<div class="box"><b>Não trazido, e por quê</b>
+<ul><li>Modo conservador genérico: suaviza a copy, contra a regra "sem suavizar"</li><li>Esqueletos de outros nichos: a nossa base são os validados do produto</li><li>80 hooks e 30 peças por rodada: o lote padrão é 5 anúncios × 3 hooks</li><li>Cinco checkpoints e persona de orquestrador: a TG Copy só para onde o Igor decide</li></ul></div>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">TG Copy · skills/tg-copy/SKILL.md no repositório criativos-sda · peças novas em references/destino-e-fontes.md, revisao-independente.md, angulos-de-concorrentes.md, teste-e-rodada.md, anti-ia.json e scripts/banco_hooks.py</div></footer>
+
+<script>
+{
+const rub=[
+["Gancho para o scroll (falado + visual, 0-3 s)","Abre explicando, cena parada","Cena forte do validado + frase concreta da dor ou desejo da fatia no 1º segundo"],
+["Fiel à estrutura do validado","Funções fora de ordem, body vira texto novo","Cada função da estrutura invisível na ordem, com o argumento do ângulo"],
+["Ângulo do hook ao CTA (teste cego)","Tapando o campo, não dá para saber o ângulo","O movimento do ângulo aparece nos hooks, na dor, no future pacing e no CTA"],
+["Voz do público e da expert","Frase que ninguém fala","Frase da pesquisa de voz, dita como a expert fala"],
+["Ousadia no nível dos validados","Careta e suavizada, ou vulgar vazia","Tão direta quanto os validados do nicho, sem ser escrota"],
+["Especificidade","Frase que cabe em qualquer anúncio","Cena, objeto, número com fonte e o nome do mecanismo deste anúncio"],
+["Sem cara de IA","Dois ou mais padrões da lista, tríades, frase de efeito abstrata","Fala de gente, frase curta, nenhum padrão crítico"],
+["Oferta e CTA completos","\"Toca em Saiba mais e assiste\"","Os elementos da oferta do validado ligados ao ângulo, sem copiar a redação"],
+["Congruência com o destino","Promete o que a página não mostra","Promete só o que o destino mostra, com consciência ≤ a da página"],
+["Prova com fonte","Número ou depoimento sem lastro","Toda prova na tabela de fontes, variada no lote"]];
+const regras=["Copy modelada de anúncios validados do mesmo nicho (só infoproduto), lidos na dissecação; nunca estrutura de outro nicho.","Sem suavizar: a copy não sai mais fraca nem mais segura que os validados do nicho; mecanismo sempre com nome próprio.","Copy concreta: gancho com situação do público, prova específica e CTA com o motivo de clicar.","O que a copy fala de concreto aparece real; imagem de IA só para persona ou cena impossível de filmar.","Formatos mistos: no máximo 2 ou 3 animações em 10, e só quando a ficha pedir.","Revisão com nota abaixo de 8 não vai para produção; a nota é de quem não escreveu.","Produto novo segue a esteira de Ofertas; criativo de produto existente sai como remessa no Creative Lab.","Personagens, direções e rótulos (\"Mari:\", \"(outra noite)\", \"CTA DO MEIO:\") são instrução, nunca vão para o áudio.","Cada produto tem sua própria sequência de remessa e de AD."];
+const modos=[["Micro leads","Abertura da VSL para público frio: só dor ou solução, termina no future pacing, sem CTA. Remessa própria (ML R1…)."],["Lapidação","3 hooks + início de body curto na frente de um validado inteiro; a ponte pede o que o validado entrega logo depois."],["Adaptar para formato novo","H1 = hook original no formato, H2 e H3 novos; manter de 70% a 95% da copy e adaptar a fala à situação do formato."],["Frankenstein","Hook de um validado com o corpo de outro; tamanho = hook de um + body e CTA do outro."],["Extrair estrutura invisível","Copy quebrada em trechos curtos com a função de cada um, pronta para colar na aba Estruturas."],["Só hooks novos","3 a 5 hooks modelados em hooks validados, com gancho visual, no chat."],["Rodada","Lê resultados, atualiza o banco de hooks e propõe o próximo lote (novo)."]];
+const cmd=[["cobertura.py --produto <CÓDIGO>","Mapa do que já foi testado e do que nunca foi"],["ver_video.py <vídeo>","Ver a referência quadro a quadro antes de modelar"],["validar_payload.py historico/<lote>.json --html …","Validador: erros, avisos, tamanho, repetição, cara de IA, números sem fonte"],["roteiro_expert.py historico/<lote>.json","O roteiro como a expert vai ler"],["enviar_documento.py historico/<lote>.json","Doc da remessa, planilha e roteiro da expert"],["banco_hooks.py --produto <CÓDIGO> --resultados <arquivo>","Banco de hooks com status pela regra de corte (novo)"],["references/produtos/<CÓDIGO>/destino.md","O que o destino promete e mostra (novo)"],["historico/<lote>.fontes.md","Tabela de fontes do lote (novo)"],["references/revisao-independente.md","Rubrica e travas do revisor (novo)"],["references/anti-ia.json","Padrões de cara de IA (novo)"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('rub').innerHTML=rub.map((r,i)=>`<tr><td><b>${i+1}. ${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+document.getElementById('regras-l').innerHTML=regras.map(r=>`<li>${esc(r)}</li>`).join('');
+document.getElementById('modos-t').innerHTML=modos.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+document.getElementById('cmd-t').innerHTML=cmd.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
