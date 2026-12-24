@@ -181,3 +181,15 @@ pedir à máquina pra gerar, deixar isso explícito." / "Pode ser só 1… o tak
 - Briefing com só os apontamentos de produção que precisam (Igor, 24/12): o editor lê a copy e escolhe os takes; o
   briefing aponta só o que ele não resolveria sozinho (ex.: gerar a cena da Vanessa fazendo o movimento, no Higgsfield).
   O foco é escrever melhor.
+
+## SDA: a Vanessa grava a voz; aba "ÁUDIOS GRAVADOS" na remessa (Igor, 24/12)
+"Vou começar a passar grande parte das demandas da SDA para a Vanessa gravar os áudios... quando ela gravar, cria uma nova
+guia no documento da remessa com áudios gravados... quando eu mandar para editar, usa esses áudios para fazer o DreamFace,
+ao invés de gerar um áudio no ElevenLabs."
+
+- Remessa pronta + "manda pra Vanessa gravar": cada anúncio vira uma linha em `gravacoes_audio` (Ferramentas › Gravar
+  áudio, link da expert) com Hook 1/2/3, Body e CTA do texto aprovado e SEMPRE `produto`, `remessa`, `anuncio` e
+  `doc_url`.
+- Quando ela grava (status gravado), o gatilho `gravacao_audio_para_remessa` põe na fila uma tarefa que salva o áudio na
+  subpasta AUDIOS da remessa e cria/atualiza a aba "ÁUDIOS GRAVADOS" no doc, com "VOZ: gravada pela expert" na edição.
+- Na edição: doc com a aba "ÁUDIOS GRAVADOS" = voz dela (`audios.py preparar`) no DreamFace; nada de ElevenLabs.
