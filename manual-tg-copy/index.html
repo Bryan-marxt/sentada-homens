@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual da TG Copy</title>
-<meta name="claude:search" content="Manual explicado da skill TG Copy, que escreve anúncios em vídeo modelados nos criativos validados. Conta, com desenhos, o que acontece quando se pede uma remessa nova, quando se manda um anúncio de referência (nosso ou de concorrente) e como o resultado do teste volta para o próximo lote. Guia de processo com fluxogramas, árvore de decisão, anatomia de um anúncio e tabelas de consulta.">
+<meta name="claude:search" content="Manual explicado da skill TG Copy, que escreve anúncios em vídeo modelados nos criativos validados, com quatro modos de tarefa (replicar, escalar, explorar, modelar). Conta, com desenhos, o que acontece quando se pede uma remessa nova, quando se manda um anúncio de referência (nosso ou de concorrente) e como o resultado do teste volta para o próximo lote. Guia de processo com fluxogramas, árvore de decisão, anatomia de um anúncio e tabelas de consulta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -65,10 +65,11 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 <body>
 
 <header class="band hero"><div class="wrap">
-<span class="status">As etapas marcadas como "nova" estão na branch claude/tg-copy-revisor-independente e ainda não rodam na máquina 24h</span>
+<span class="status">Versão em produção desde 24/12: as etapas marcadas como "nova" já rodam na máquina 24h</span>
 <h1>Manual da TG Copy</h1>
-<p class="lede">A TG Copy é quem escreve os anúncios em vídeo de qualquer produto. Ela não cria do zero: pega um anúncio que já vendeu, entende o papel de cada frase dele e escreve um anúncio novo que cumpre os mesmos papéis, com outro ângulo, outra mulher (fatia) e outras cenas. Este manual conta o que acontece em cada situação.</p>
+<p class="lede">A TG Copy é quem escreve os anúncios em vídeo de qualquer produto. Ela não cria do zero: pega um anúncio que já vendeu, entende o papel de cada frase dele e escreve um anúncio novo que cumpre os mesmos papéis, com outro ângulo, outro formato e outras cenas. Quanto ela fica presa ao que já validou depende do modo da tarefa: replicar, escalar, explorar ou modelar. Este manual conta o que acontece em cada situação.</p>
 <div class="doors">
+<a class="door" href="#modos"><b>Os 4 modos de tarefa</b><span>Replicar, escalar, explorar e modelar, e o meio a meio da remessa</span></a>
 <a class="door" href="#remessa"><b>Você pede uma remessa nova</b><span>"Faz 5 anúncios novos da SDA" — o caminho inteiro, do pedido ao documento</span></a>
 <a class="door" href="#referencia"><b>Você manda um anúncio de referência</b><span>Nosso ou de concorrente: o que ela faz com cada um</span></a>
 <a class="door" href="#rodada"><b>Depois que o anúncio sobe</b><span>Como o resultado volta e decide o próximo lote</span></a>
@@ -76,7 +77,7 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 </div></header>
 
 <nav class="toc" aria-label="Seções"><div class="scroll">
-<a href="#ideia">A ideia central</a><a href="#remessa">Remessa nova</a><a href="#anatomia">Como um anúncio é montado</a><a href="#revisao">A revisão</a><a href="#referencia">Anúncio de referência</a><a href="#rodada">Depois que sobe</a><a href="#voce">Onde você decide</a><a href="#consulta">Consulta rápida</a>
+<a href="#ideia">A ideia central</a><a href="#modos">Modos de tarefa</a><a href="#remessa">Remessa nova</a><a href="#anatomia">Como um anúncio é montado</a><a href="#revisao">A revisão</a><a href="#referencia">Anúncio de referência</a><a href="#rodada">Depois que sobe</a><a href="#radar">Radar</a><a href="#voce">Onde você decide</a><a href="#consulta">Consulta rápida</a>
 </div></nav>
 
 <main>
@@ -86,7 +87,7 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 <h2>Um anúncio que vendeu é uma sequência de funções, não um texto</h2>
 <p>Cada frase de um validado faz um trabalho na cabeça de quem assiste: parar o scroll, mostrar a dor, apresentar a rival, nomear o mecanismo, provar, oferecer a aula, mandar clicar. Essa lista de trabalhos, na ordem, é a <b>estrutura invisível</b>. A TG Copy guarda a estrutura e troca o conteúdo.</p>
 <figure class="fig">
-<svg viewBox="0 0 980 300" role="img" aria-label="A estrutura invisível do AD075 é mantida; só o conteúdo de cada função muda para o novo ângulo e a nova fatia">
+<svg viewBox="0 0 980 300" role="img" aria-label="A estrutura invisível do AD075 é mantida; só o conteúdo de cada função muda para o novo ângulo">
 <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <text x="20" y="28" font-size="14" font-weight="700" fill="currentColor">Validado (AD075)</text>
 <text x="400" y="28" font-size="14" font-weight="700" fill="currentColor">Estrutura invisível</text>
@@ -101,7 +102,7 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 <g><rect x="380" y="148" width="260" height="40" rx="7" fill="var(--g2)" opacity=".16"/><text x="394" y="173" font-weight="600">3. nomeia o mecanismo</text></g>
 <g><rect x="380" y="200" width="260" height="40" rx="7" fill="var(--g2)" opacity=".16"/><text x="394" y="225" font-weight="600">4. oferta + CTA</text></g>
 <g><rect x="700" y="44" width="260" height="40" rx="7" fill="none" stroke="var(--c2)"/><text x="712" y="69">gancho do ângulo novo</text></g>
-<g><rect x="700" y="96" width="260" height="40" rx="7" fill="none" stroke="var(--c2)"/><text x="712" y="121">a rival desta fatia</text></g>
+<g><rect x="700" y="96" width="260" height="40" rx="7" fill="none" stroke="var(--c2)"/><text x="712" y="121">a rival deste ângulo</text></g>
 <g><rect x="700" y="148" width="260" height="40" rx="7" fill="none" stroke="var(--c2)"/><text x="712" y="173">mecanismo com o argumento</text></g>
 <g><rect x="700" y="200" width="260" height="40" rx="7" fill="none" stroke="var(--c2)"/><text x="712" y="225">oferta falando o ângulo</text></g>
 </g>
@@ -110,10 +111,43 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 <line x1="642" y1="64" x2="696" y2="64"/><line x1="642" y1="116" x2="696" y2="116"/><line x1="642" y1="168" x2="696" y2="168"/><line x1="642" y1="220" x2="696" y2="220"/>
 </g>
 <text x="350" y="276" font-size="12.5" fill="currentColor" opacity=".8">extrai a função</text>
-<text x="660" y="276" font-size="12.5" fill="currentColor" opacity=".8">preenche com ângulo + fatia</text>
+<text x="660" y="276" font-size="12.5" fill="currentColor" opacity=".8">preenche com o ângulo novo</text>
 </svg>
 <figcaption>O que fica é a coluna do meio: a ordem dos trabalhos, o ritmo e o tamanho (±15% das palavras). O que muda é o que se diz dentro de cada trabalho. Por isso o anúncio novo herda o que fez o validado vender, sem repetir as mesmas frases.</figcaption>
 </figure>
+</div></section>
+
+<section class="band" id="modos"><div class="wrap">
+<div class="kicker">Antes de tudo · nova</div>
+<h2>O modo da tarefa decide o quanto ela copia o que já validou</h2>
+<p>Se a TG Copy só replicasse os 5 validados da SDA, nunca validaria uma estrutura nova. Por isso cada anúncio do lote tem um modo, e o modo diz o que fica fixo e o que é livre.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Modo</th><th>Quando</th><th>O que fica fixo</th><th>O que é livre</th></tr></thead>
+<tbody>
+<tr><td><b>Replicar</b></td><td>Produto novo; levar uma oferta para outro país ou cultura</td><td>Estrutura, tempos, formato e visual do validado de referência, bem perto</td><td>Idioma, cultura, cenas, nosso mecanismo</td></tr>
+<tr><td><b>Escalar</b></td><td>Produto com validados que ainda rendem</td><td>A estrutura de um validado nosso</td><td>Ângulo, formato, cenário, hook e visual</td></tr>
+<tr><td><b>Explorar</b></td><td>Produto que já rodou muito; quando há expert para testar coisa nova</td><td>Voz da expert, mecanismo, elementos da oferta e do CTA, fontes</td><td>A estrutura (nova), ângulo e formato nunca usados, visual novo</td></tr>
+<tr><td><b>Modelar</b></td><td>Referência externa: concorrente do nicho, outro nicho escalando ou orgânico viral</td><td>O que a fonte pede (veja <a href="#referencia">referências</a>)</td><td>Tudo o que é do nosso produto</td></tr>
+</tbody></table></div>
+<figure class="fig">
+<svg viewBox="0 0 940 260" role="img" aria-label="Ciclo meio a meio: metade da remessa escala o que deu certo, metade explora; o que vence na exploração passa a ser escalado">
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="12.5" fill="currentColor">
+<rect x="330" y="20" width="280" height="56" rx="10" fill="var(--g2)" opacity=".18"/><text x="470" y="44" text-anchor="middle" font-weight="700">remessa semanal</text><text x="470" y="62" text-anchor="middle">10 anúncios</text>
+<rect x="60" y="120" width="300" height="76" rx="10" fill="none" stroke="currentColor"/><text x="210" y="146" text-anchor="middle" font-weight="700">5 escalar</text><text x="210" y="166" text-anchor="middle">ângulos e formatos que venceram,</text><text x="210" y="184" text-anchor="middle">levados para formato ou cenário novo</text>
+<rect x="580" y="120" width="300" height="76" rx="10" fill="none" stroke="var(--c2)" stroke-width="1.8"/><text x="730" y="146" text-anchor="middle" font-weight="700">5 explorar / modelar</text><text x="730" y="166" text-anchor="middle">estrutura nova, ângulo ou formato nunca</text><text x="730" y="184" text-anchor="middle">usado, cartões aprovados do Radar</text>
+<text x="470" y="218" text-anchor="middle" opacity=".85">o que vence na exploração vira escala na próxima remessa</text>
+</g>
+<g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a0)" opacity=".75">
+<path d="M400 78 L250 116"/><path d="M540 78 L690 116"/><path d="M730 198 C730 250 210 250 210 200"/>
+</g>
+</svg>
+<figcaption>Remessa de rotina de produto com validados sai meio a meio (Igor, 24/12: "50% com base no que está dando certo e 50% para explorar coisas novas… e continua o ciclo"). Produto novo ou outro país sai em replicar. O que você disser no pedido manda.</figcaption>
+</figure>
+<div class="grid2">
+<div class="box"><b>Explorar não é escrever solto</b><p>Sem validado como régua, a estrutura nova precisa cumprir 4 pontos, marcados no lote com o trecho que cumpre cada um: abre quebrando uma crença dela; derruba o que ela já tentou; nomeia o mecanismo com nome próprio; fecha com prova, oferta e CTA. O validador avisa se faltar algum.</p></div>
+<div class="box"><b>Padrão visual em todo anúncio</b><p>O visual às vezes vende tanto quanto a copy: o AD075 vende pela sentada. Cada anúncio anota o padrão visual do gancho e do corpo. Escalar repete o padrão que validou com encenação nova; explorar testa um padrão novo. O que a plataforma barra hoje é recriado com IA (Veo 3, Nano Banana Pro) no nível que o Meta aceita.</p></div>
+</div>
 </div></section>
 
 <section class="band" id="remessa"><div class="wrap">
@@ -138,8 +172,8 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 <rect x="92" y="128" width="112" height="44" rx="8" fill="none" stroke="currentColor"/><text x="148" y="148" text-anchor="middle">1. produto</text><text x="148" y="163" text-anchor="middle">e base</text>
 <rect x="216" y="128" width="112" height="44" rx="8" fill="none" stroke="currentColor"/><text x="272" y="148" text-anchor="middle">2. lê o que</text><text x="272" y="163" text-anchor="middle">já existe</text>
 <rect x="340" y="128" width="112" height="44" rx="8" fill="none" stroke="var(--c2)" stroke-width="1.8"/><text x="396" y="148" text-anchor="middle">3. destino</text><text x="396" y="163" text-anchor="middle">e fontes</text>
-<rect x="464" y="128" width="112" height="44" rx="8" fill="none" stroke="var(--c2)" stroke-width="1.8"/><text x="520" y="148" text-anchor="middle">4. olha os</text><text x="520" y="163" text-anchor="middle">concorrentes</text>
-<rect x="588" y="128" width="112" height="44" rx="8" fill="none" stroke="currentColor"/><text x="644" y="148" text-anchor="middle">5. monta</text><text x="644" y="163" text-anchor="middle">a matriz</text>
+<rect x="464" y="128" width="112" height="44" rx="8" fill="none" stroke="var(--c2)" stroke-width="1.8"/><text x="520" y="148" text-anchor="middle">4. mapa, Radar</text><text x="520" y="163" text-anchor="middle">e referências</text>
+<rect x="588" y="128" width="112" height="44" rx="8" fill="none" stroke="currentColor"/><text x="644" y="148" text-anchor="middle">5. matriz</text><text x="644" y="163" text-anchor="middle">meio a meio</text>
 <rect x="712" y="128" width="112" height="44" rx="8" fill="none" stroke="currentColor"/><text x="768" y="148" text-anchor="middle">6. escreve</text><text x="768" y="163" text-anchor="middle">os 5</text>
 <rect x="836" y="128" width="140" height="44" rx="8" fill="none" stroke="currentColor"/><text x="906" y="148" text-anchor="middle">7. validador</text><text x="906" y="163" text-anchor="middle">em laço</text>
 <rect x="760" y="238" width="216" height="44" rx="8" fill="none" stroke="var(--c2)" stroke-width="1.8"/><text x="868" y="258" text-anchor="middle">8. nota de quem não escreveu</text><text x="868" y="273" text-anchor="middle">mínimo 8 por anúncio</text>
@@ -181,30 +215,30 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 <p>Ela lê o lugar para onde o clique leva (a VSL ou aula, a página, o app) e anota três coisas: o que a página promete, o que ela mostra de graça e o que fica no pago. Depois abre uma tabela com cada número, credencial e depoimento que o lote pode usar, com o trecho literal e onde está.</p>
 <div class="cols"><div><b>Por quê</b>No teste, um anúncio prometia "destravar o quadril na aula grátis", mas isso é do curso pago; outros citavam "40/50 anos" e "câimbra", que não estavam na VSL.</div><div><b>O que muda</b>O validador agora avisa todo número sem linha na tabela. E a prova varia entre os anúncios, sem o mesmo depoimento em todos.</div></div></div></div>
 
-<div class="st new"><div class="n">4</div><div><h3>Olha o que está escalando nos concorrentes do nicho <span class="tag">nova</span></h3>
-<p>Na Spy Library, só infoproduto do mesmo nicho, por anúncios ativos e dias no ar. Para cada ângulo que funciona lá fora e a gente nunca usou, ela testa: cabe no destino? a página sustenta? tem frase real do público ou prova? Os que passam entram como candidatos; os que não passam ficam registrados com o motivo.</p>
-<div class="cols"><div><b>Exemplo SDA</b>Cátia Damasceno, com 882 anúncios ativos, abre com "Você é mãe… mas tem sido mulher?". Daí saiu o ângulo "mãe, esposa… e mulher?", que a SDA nunca tinha testado.</div><div><b>Limite</b>Traz o ângulo e a estrutura; a frase é sempre nossa, na voz da expert.</div></div></div></div>
+<div class="st new"><div class="n">4</div><div><h3>Lê o mapa de ângulos e formatos, o Radar e as referências <span class="tag">nova</span></h3>
+<p>O mapa (<code>mapa_angulos.py</code>) junta tudo o que já foi escrito com os resultados de cada criativo e mostra, por ângulo e por formato, quanto gastou, quanto vendeu, se venceu ou perdeu, e quais nunca foram usados. A metade de escala sai dos que venceram; a metade de exploração, dos nunca usados e dos cartões do Radar que você aprovou.</p>
+<div class="cols"><div><b>Exemplo SDA</b>No histórico real, 41 ângulos e 45 formatos já foram usados; o mapa lista 44 ângulos e 59 formatos que a SDA nunca testou.</div><div><b>Referências externas</b>Concorrente do nicho escalando (estrutura perto), anúncio de outro nicho escalando muito (só a mecânica) e orgânico viral (principalmente o ângulo). Cada uma entra com a fonte e os números.</div></div></div></div>
 
 <div class="st"><div class="n">5</div><div><h3>Monta a matriz: o que cada anúncio vai testar</h3>
 <p>Antes de escrever uma linha, ela decide a combinação de cada anúncio. A regra de ouro é que o lote teste ideia nova: pelo menos metade com núcleo ou ângulo nunca usado, nenhuma combinação núcleo × ângulo repetida.</p>
 <figure class="fig" style="margin:14px 0">
-<svg viewBox="0 0 900 250" role="img" aria-label="A matriz decide, para cada anúncio, a estrutura-base, o nível, o ângulo, a fatia, o formato e os três hooks">
+<svg viewBox="0 0 900 250" role="img" aria-label="A matriz decide, para cada anúncio, o modo, a estrutura, o ângulo, o formato e o padrão visual">
 <g font-size="12.5" fill="currentColor">
-<g font-weight="700"><text x="16" y="26">AD</text><text x="80" y="26">estrutura-base</text><text x="220" y="26">nível</text><text x="330" y="26">ângulo</text><text x="560" y="26">fatia</text><text x="760" y="26">formato</text></g>
+<g font-weight="700"><text x="16" y="26">AD</text><text x="80" y="26">modo</text><text x="170" y="26">estrutura</text><text x="290" y="26">ângulo</text><text x="560" y="26">formato</text><text x="720" y="26">padrão visual</text></g>
 <line x1="10" y1="36" x2="890" y2="36" stroke="currentColor" opacity=".3"/>
-<g><text x="16" y="64">AD201</text><text x="80" y="64">AD075</text><text x="220" y="64">dor</text><text x="330" y="64" fill="var(--c2)" font-weight="600">mãe, esposa… e mulher?</text><text x="560" y="64">casada, 2 filhos</text><text x="760" y="64">demonstração</text></g>
-<g><text x="16" y="98">AD202</text><text x="80" y="98">AD157</text><text x="220" y="98">dor</text><text x="330" y="98">conversa não resolve</text><text x="560" y="98">marido frio</text><text x="760" y="98">arrume-se comigo</text></g>
-<g><text x="16" y="132">AD203</text><text x="80" y="132">AD060</text><text x="220" y="132">solução</text><text x="330" y="132" fill="var(--c2)" font-weight="600">pra quem já sabe o básico</text><text x="560" y="132">experiente</text><text x="760" y="132">talking head</text></g>
-<g><text x="16" y="166">AD204</text><text x="80" y="166">AD050</text><text x="220" y="166">solução</text><text x="330" y="166">sentada que não cansa</text><text x="560" y="166">40+, joelho ruim</text><text x="760" y="166">talking head</text></g>
-<g><text x="16" y="200">AD205</text><text x="80" y="200">AD157</text><text x="220" y="200">produto</text><text x="330" y="200">objeção "mais do mesmo"</text><text x="560" y="200">já viu a aula</text><text x="760" y="200">tela da plataforma</text></g>
-<text x="16" y="238" font-size="11.5" opacity=".8">exemplo ilustrativo · em vermelho, ângulos nunca usados que entram primeiro</text>
+<g><text x="16" y="64">AD201</text><text x="80" y="64">escalar</text><text x="170" y="64">AD075</text><text x="290" y="64">contraste que venceu</text><text x="560" y="64" fill="var(--c2)" font-weight="600">podcast</text><text x="720" y="64">sentada em tela cheia</text></g>
+<g><text x="16" y="98">AD202</text><text x="80" y="98">escalar</text><text x="170" y="98">AD157</text><text x="290" y="98">inimigo comum que venceu</text><text x="560" y="98">arrume-se comigo</text><text x="720" y="98">expert de vermelho</text></g>
+<g><text x="16" y="132">AD203</text><text x="80" y="132" fill="var(--c2)" font-weight="600">explorar</text><text x="170" y="132">nova</text><text x="290" y="132" fill="var(--c2)" font-weight="600">mãe, esposa… e mulher?</text><text x="560" y="132" fill="var(--c2)" font-weight="600">caixinha de pergunta</text><text x="720" y="132">novo</text></g>
+<g><text x="16" y="166">AD204</text><text x="80" y="166" fill="var(--c2)" font-weight="600">explorar</text><text x="170" y="166">nova</text><text x="290" y="166" fill="var(--c2)" font-weight="600">pra quem já sabe o básico</text><text x="560" y="166">talking head</text><text x="720" y="166">sentada recriada com IA</text></g>
+<g><text x="16" y="200">AD205</text><text x="80" y="200" fill="var(--c2)" font-weight="600">modelar</text><text x="170" y="200">do Radar</text><text x="290" y="200">ângulo de orgânico viral</text><text x="560" y="200">o do original</text><text x="720" y="200">o do original</text></g>
+<text x="16" y="238" font-size="11.5" opacity=".8">exemplo ilustrativo · em vermelho, o que é novo para o produto</text>
 </g>
 </svg>
 </figure>
-<div class="cols"><div><b>Como escolhe a estrutura-base</b>Pelo ângulo: contraste → AD075 ou AD060; inimigo comum → AD157; objeção → AD050. Entre as que servem, a menos usada.</div><div><b>Nível de consciência</b>Cerca de 40% dor, 30% solução, 30% produto. Anúncio de produto vai para a página de vendas, não para a aula.</div><div><b>3 hooks por anúncio</b>H1 vem do próprio validado; H2 e H3 de outros validados, com ideias diferentes. <span class="tag">nova</span> O banco de hooks diz quais já venceram (viram modelo) e quais perderam (não voltam).</div></div></div></div>
+<div class="cols"><div><b>Ângulo e formato são os eixos</b>Fatia, cluster e nível de consciência saíram da matriz. A mulher de cada anúncio continua concreta nas cenas, mas não é campo nem eixo.</div><div><b>Estrutura</b>Escalar: o validado que carrega o argumento do ângulo (contraste → AD075 ou AD060; inimigo comum → AD157; objeção → AD050). Explorar: estrutura nova com os 4 pontos.</div><div><b>~10 hooks, 3 na produção</b> <span class="tag">nova</span>Ela escreve uns 10 hooks de tipos diferentes por anúncio, peneira e fica com os 3 melhores, os que vão para gravação e edição. Os outros ficam guardados para re-hook. O banco de hooks diz quais já venceram (viram modelo) e quais perderam (não voltam).</div></div></div></div>
 
 <div class="st"><div class="n">6</div><div><h3>Escreve os 5, um por um</h3>
-<p>Para cada anúncio: abre a lista de funções do validado e escreve função por função, na mesma ordem. A dor, a rival e o desejo saem da fatia e das frases reais do briefing. A oferta e o CTA mantêm os elementos que convertem e falam o ângulo daquele anúncio. Junto, escreve o que o editor vai ver na tela, o roteiro da expert e escolhe dois avatares. Veja a <a href="#anatomia">anatomia de um anúncio</a>.</p></div></div>
+<p>Para cada anúncio: abre a lista de funções do validado e escreve função por função, na mesma ordem. A dor, a rival e o desejo saem do público do anúncio e das frases reais do briefing. No modo explorar não há validado: ela escreve a estrutura nova bloco por bloco e marca os 4 pontos. A oferta e o CTA mantêm os elementos que convertem e falam o ângulo daquele anúncio. Junto, escreve o que o editor vai ver na tela, o roteiro da expert e escolhe dois avatares. Veja a <a href="#anatomia">anatomia de um anúncio</a>.</p></div></div>
 
 <div class="st"><div class="n">7</div><div><h3>Passa no validador, em laço</h3>
 <p>O <code>validar_payload.py</code> confere tamanho (±15% do validado), hook repetido do histórico, gancho visual repetido, frases com cara de IA e, agora, números sem fonte. Depois ela se faz as perguntas obrigatórias até a resposta ser um sim claro: dá para adivinhar o ângulo tapando o nome dele? uma iniciante entende na primeira escuta? o hook para o scroll? a copy está tão forte quanto os validados?</p></div></div>
@@ -220,7 +254,7 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 <section class="band" id="anatomia"><div class="wrap">
 <div class="kicker">Por dentro da etapa 6</div>
 <h2>Como um anúncio é montado</h2>
-<p>Cada anúncio tem três ganchos diferentes que caem no mesmo corpo. Assim, um único roteiro gravado vira três criativos (H1, H2, H3), e o teste mostra qual porta de entrada funciona melhor para aquele ângulo.</p>
+<p>Cada anúncio tem três ganchos diferentes que caem no mesmo corpo, escolhidos entre uns 10 candidatos. Assim, um único roteiro gravado vira três criativos (H1, H2, H3), e o teste mostra qual porta de entrada funciona melhor para aquele ângulo.</p>
 <figure class="fig">
 <svg viewBox="0 0 980 330" role="img" aria-label="Três hooks, cada um com gancho visual próprio, emendam no mesmo body, que termina num CTA com os seis elementos da oferta">
 <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -230,7 +264,7 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 <rect x="20" y="234" width="250" height="62" rx="9" fill="none" stroke="var(--c2)" stroke-width="1.6"/><text x="34" y="258" font-weight="700">H3 · de outro validado</text><text x="34" y="280">ideia diferente dos dois</text>
 <rect x="350" y="70" width="330" height="190" rx="12" fill="var(--g2)" opacity=".14"/>
 <text x="366" y="98" font-weight="700">Body (igual para os 3)</text>
-<text x="366" y="124">identificação da fatia</text><text x="366" y="146">dor com cena concreta</text><text x="366" y="168">rival ou inimigo do ângulo</text><text x="366" y="190">mecanismo com nome próprio</text><text x="366" y="212">prova da tabela de fontes</text><text x="366" y="234">future pacing da fatia</text>
+<text x="366" y="124">identificação do público</text><text x="366" y="146">dor com cena concreta</text><text x="366" y="168">rival ou inimigo do ângulo</text><text x="366" y="190">mecanismo com nome próprio</text><text x="366" y="212">prova da tabela de fontes</text><text x="366" y="234">future pacing do ângulo</text>
 <rect x="740" y="90" width="220" height="150" rx="12" fill="none" stroke="currentColor"/>
 <text x="756" y="116" font-weight="700">CTA</text>
 <text x="756" y="140">o que ela vai ver</text><text x="756" y="160">clica em Saiba mais</text><text x="756" y="180">aplica hoje à noite</text><text x="756" y="200">"depois me conta"</text><text x="756" y="220">resultado nele + urgência</text>
@@ -315,8 +349,12 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 <div class="box"><h3 style="margin-top:0">Se é de concorrente</h3>
 <p><b>1. Mapeia.</b> Abre o link da Biblioteca de Anúncios, pega anunciante, data de início, texto e o vídeo do card certo, e salva o vídeo no Drive (SPY CONCORRENTES).</p>
 <p><b>2. Disseca.</b> Gera as folhas de quadros e os prints de cada corte e preenche os 17 campos do padrão único: formato, os 3 primeiros segundos segundo a segundo, linha do tempo, avatares, edição, transcrição literal. Dissecação só com a copy é proibida.</p>
-<p><b>3. Responde.</b> O link do bloco na aba Spy, o formato, a estrutura em 5 a 8 linhas e 2 ou 3 ideias de como modelar para o produto (qual fatia, qual ângulo).</p>
-<p><b>4. Modela quando você pede.</b> "Modela o spy 3": a ordem, os tempos e as funções do concorrente viram o esqueleto; a fatia, o ângulo, a voz e a oferta são do nosso produto. As palavras são sempre nossas.</p></div>
+<p><b>3. Responde.</b> O link do bloco na aba Spy, o formato, a estrutura em 5 a 8 linhas e 2 ou 3 ideias de como modelar para o produto (qual ângulo, qual formato).</p>
+<p><b>4. Modela quando você pede.</b> "Modela o spy 3": a ordem, os tempos e as funções do concorrente viram o esqueleto; o ângulo, a voz e a oferta são do nosso produto. As palavras são sempre nossas.</p></div>
+</div>
+<div class="grid2" style="margin-top:24px">
+<div class="box"><h3 style="margin-top:0">Se é de outro nicho escalando muito <span class="tag">nova</span></h3><p>Ela pega só a mecânica: estrutura, formato, ritmo de edição e padrão visual. Tema, ângulo, promessa e todas as palavras são do nosso produto; nunca o argumento de outro nicho.</p></div>
+<div class="box"><h3 style="margin-top:0">Se é orgânico viral do nicho <span class="tag">nova</span></h3><p>Ela pega principalmente o ângulo, a ideia que fez viralizar, e a linguagem dos comentários. A estrutura de anúncio, a oferta e o CTA continuam os nossos.</p></div>
 </div>
 </div></section>
 
@@ -363,6 +401,16 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 <h3 style="margin-top:0">Por que separar conceito e variação</h3>
 <p>O <b>conceito</b> é o ângulo com o body (o anúncio). A <b>variação</b> é cada hook. Como os 3 hooks caem no mesmo body, o resultado diz duas coisas diferentes: se o ângulo vende (algum hook vendeu?) e qual abertura funciona melhor (qual hook vendeu mais barato). Mudar uma coisa por vez é o que torna o número legível.</p>
 </div>
+</div>
+</div></section>
+
+<section class="band" id="radar"><div class="wrap">
+<div class="kicker">Rotina · nova</div>
+<h2>O Radar do copywriter: pesquisa diária de oportunidades</h2>
+<p>Todo dia às 07h17, para cada produto com o Radar ligado, a máquina 24h olha concorrentes do mesmo nicho escalando, anúncios de outros nichos escalando muito e orgânico viral. Ela cruza tudo com o mapa de ângulos e formatos e devolve de 3 a 5 cartões do tipo "achei isto escalando, dá para modelar assim".</p>
+<div class="grid2">
+<div class="box"><b>Onde fica</b><p>Creative Lab › página do produto › Radar. No topo, o botão de ligar e desligar: a busca diária só olha os produtos ligados. Cada cartão traz o que foi achado, os números, o link, o que pegar, como fica no produto, ângulo, formato e modo, com Aprovar e Descartar.</p></div>
+<div class="box"><b>Como chega a você</b><p>No WhatsApp, para quem marcou "Radar do copywriter" em Configurações › WhatsApp, com o link da seção Radar de cada produto. O cartão aprovado entra na próxima remessa, na metade de exploração.</p></div>
 </div>
 </div></section>
 
@@ -414,9 +462,9 @@ footer{background:var(--green);color:#d7e8df;font-size:14px}
 
 <script>
 {
-const rub=[["Gancho para o scroll (falado + visual)","Abre explicando, cena parada","Cena forte do validado + frase concreta da dor ou desejo no 1º segundo"],["Fiel à estrutura do validado","Funções fora de ordem, body vira texto novo","Cada função na ordem, com o argumento do ângulo"],["Ângulo do hook ao CTA","Tapando o nome, não dá para saber o ângulo","O ângulo aparece nos hooks, na dor, no future pacing e no CTA"],["Voz do público e da expert","Frase que ninguém fala","Frase da pesquisa de voz, dita como a expert fala"],["Ousadia no nível dos validados","Careta e suavizada, ou vulgar vazia","Tão direta quanto os validados do nicho, sem ser escrota"],["Especificidade","Frase que cabe em qualquer anúncio","Cena, objeto, número com fonte e mecanismo deste anúncio"],["Sem cara de IA","Padrões da lista, tríades, frase de efeito","Fala de gente, frase curta"],["Oferta e CTA completos","\"Toca em Saiba mais e assiste\"","Os elementos da oferta ligados ao ângulo, sem copiar a redação"],["Congruência com o destino","Promete o que a página não mostra","Promete só o que o destino mostra"],["Prova com fonte","Número ou depoimento sem lastro","Toda prova na tabela de fontes, variada no lote"]];
+const rub=[["Gancho e padrão visual (0-3 s)","Abre explicando, cena parada, visual genérico","Padrão visual que para o scroll + frase concreta da dor ou desejo no 1º segundo"],["Estrutura certa para o modo","Escalar: funções fora de ordem; explorar: monólogo sem os 4 pontos","Escalar ou replicar: cada função do validado na ordem; explorar: estrutura nova com os 4 pontos"],["Ângulo do hook ao CTA","Tapando o nome, não dá para saber o ângulo","O ângulo aparece nos hooks, na dor, no future pacing e no CTA"],["Voz do público e da expert","Frase que ninguém fala","Frase da pesquisa de voz, dita como a expert fala"],["Ousadia no nível dos validados","Careta e suavizada, ou vulgar vazia","Tão direta quanto os validados do nicho, sem ser escrota"],["Especificidade","Frase que cabe em qualquer anúncio","Cena, objeto, número com fonte e mecanismo deste anúncio"],["Sem cara de IA","Padrões da lista, tríades, frase de efeito","Fala de gente, frase curta"],["Oferta e CTA completos","\"Toca em Saiba mais e assiste\"","Os elementos da oferta ligados ao ângulo, sem copiar a redação"],["Congruência com o destino","Promete o que a página não mostra","Promete só o que o destino mostra"],["Prova com fonte","Número ou depoimento sem lastro","Toda prova na tabela de fontes, variada no lote"]];
 const regras=["Copy modelada de validados do mesmo nicho (só infoproduto); nunca estrutura de outro nicho.","Sem suavizar: a copy não sai mais fraca nem mais segura que os validados; mecanismo com nome próprio.","Copy concreta: gancho com situação do público, prova específica e CTA com motivo para clicar.","O que a copy fala de concreto aparece real; IA só para persona ou cena impossível.","No máximo 2 ou 3 animações em 10, e só quando a ficha do formato pedir.","Nota abaixo de 8 não vai para produção, e a nota é de quem não escreveu.","Produto novo segue a esteira de Ofertas; criativo de produto existente sai como remessa no Creative Lab.","Nomes de personagem, direções e rótulos são instrução para a edição, nunca vão para o áudio.","Cada produto tem a própria sequência de remessa e de AD."];
-const cmd=[["cobertura.py --produto <CÓDIGO>","O que já foi testado e o que nunca foi"],["ver_video.py <vídeo>","Ver a referência quadro a quadro"],["validar_payload.py historico/<lote>.json","Validador: tamanho, repetição, cara de IA, números sem fonte"],["roteiro_expert.py historico/<lote>.json","O roteiro como a expert vai ler"],["enviar_documento.py historico/<lote>.json","Doc da remessa, planilha e roteiro da expert"],["spy.py baixar / preparar / enviar","Mapear anúncio de concorrente na aba Spy"],["banco_hooks.py --produto <CÓDIGO> --resultados <arquivo>","Banco de hooks com status (novo)"],["references/produtos/<CÓDIGO>/destino.md","O que o destino promete e mostra (novo)"],["historico/<lote>.fontes.md","Tabela de fontes do lote (novo)"],["references/revisao-independente.md","Rubrica e travas do revisor (novo)"]];
+const cmd=[["cobertura.py --produto <CÓDIGO>","O que já foi testado e o que nunca foi"],["ver_video.py <vídeo>","Ver a referência quadro a quadro"],["validar_payload.py historico/<lote>.json","Validador: tamanho, repetição, cara de IA, números sem fonte"],["roteiro_expert.py historico/<lote>.json","O roteiro como a expert vai ler"],["enviar_documento.py historico/<lote>.json","Doc da remessa, planilha e roteiro da expert"],["spy.py baixar / preparar / enviar","Mapear anúncio de concorrente na aba Spy"],["mapa_angulos.py --produto <CÓDIGO> --resultados <arquivo>","Ângulos e formatos que venceram e os nunca usados (novo)"],["banco_hooks.py --produto <CÓDIGO> --resultados <arquivo>","Banco de hooks com status (novo)"],["references/modos-de-tarefa.md","Os 4 modos e o meio a meio (novo)"],["references/produtos/<CÓDIGO>/destino.md","O que o destino promete e mostra (novo)"],["historico/<lote>.fontes.md","Tabela de fontes do lote (novo)"],["references/revisao-independente.md","Rubrica e travas do revisor (novo)"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById('rub').innerHTML=rub.map((r,i)=>`<tr><td><b>${i+1}. ${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
 document.getElementById('regras-l').innerHTML=regras.map(r=>`<li>${esc(r)}</li>`).join('');
