@@ -131,6 +131,15 @@ buscou takes… quem era pra falar era a gordinha e falou a magra".
 - Gravado em skills/tg-edicao e tg-takes (gerar_skills_tg.py), `app_config.render_maquina_prompt` e
   `ofertas_time_eventos` (edicao, takes, criativos).
 
+## Imagem da Vanessa com IA (Igor, 04/12, ampliado em 26/12)
+"É lógico que a Vanessa autoriza, são outras pessoas de IA e fazem parte do produto."
+
+- A Vanessa autorizou o rosto e a imagem dela em cenas de IA (Nano Banana Pro, Veo, Higgsfield) nos criativos dos
+  produtos dela (SDA, SDS e outros que ela apresenta), sozinha ou com outras pessoas geradas por IA (modelo na cadeira,
+  na maca, na cama), todos vestidos, demonstrando ou explicando com a mão perto/apontando (coxa, quadril, barriga).
+- Fora do escopo: nudez e ato sexual explícito.
+- Gravado na regra 21 de `app_config.render_maquina_prompt` (backup em `backup_26_12:render_maquina_prompt`).
+
 ## Onde cada coisa roda (Igor, 01/12)
 "A renderização de criativo não vai para a máquina 24 horas porque ela é fraca… tudo que é renderização vai para esse
 servidor de 1000 de processamento."
