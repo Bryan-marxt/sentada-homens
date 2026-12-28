@@ -74,6 +74,10 @@ que ser coisa real… a copy também não ficou boa… a gente tá usando a inte
   o TEMPLATE BRIEFING ANÚNCIOS (Drive, id 1Z4o1ApzG3DvYx2gSrBq52hHnOTfV5sCBjWwMWd-4MBk) não tem mais Cluster, Fatia de
   Público nem Nível de Consciência (backup: "TEMPLATE BRIEFING ANÚNCIOS (backup antes de simplificar, 30-11)"). Vale para
   todos os produtos; o Apps Script pula campo que não acha no template.
+- Tipo e Referência no briefing (Igor, 28/12): logo abaixo do título, "Tipo" (Lapidação = lapidar criativo nosso;
+  Novo = copy do zero; Modelado = de concorrente ou de criativo nosso; Novos hooks; Troca formato) e "Referência"
+  (nome do criativo com o link no nome; "—" no Novo). Template e R65 do SDA já têm; o gerador é o Apps Script v43 +
+  scripts/tipo_criativo.py da criativos-sda. O seletor (menu suspenso) do Tipo só se cria à mão: a API do Google não cria.
 - Ângulo no briefing é curto e direto, 2 a 6 palavras, sem travessão (Igor, 30/11): "top 3 passos", "marido perdeu
   tesão no casamento", "o vestido que não entrava".
 - Formato no briefing é só o nome, 1 a 4 palavras, sem descrição nem duração (Igor, 30/11): "novela 3D", "UGC da
