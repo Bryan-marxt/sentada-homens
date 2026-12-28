@@ -155,7 +155,9 @@ servidor de 1000 de processamento."
   - PIII vale também na cópia exata (Igor 28/12: "todas as reedições com PIII"), medido no áudio final.
 - **Erros do editor de 28/12 que não podem voltar** (Igor: "foram erros que têm que ser corrigidos"):
   - card criado à mão em `lab_edicoes` tem `anuncio` igual ao nome do roteiro (ex.: "SDA AD279 REED"); o editor agora
-    acha também por `previa.roteiro_arquivo` (criativos-sda 584ebc6);
+    acha também por `previa.roteiro_arquivo` (criativos-sda 584ebc6). Aprovar card sem "|maquina-" na chave não abria
+    o render final (AD317 H9 REED, 28/12): o gatilho `lab_edicao_decisao_maquina` agora aceita também card com
+    `previa.tarefa_id`;
   - número de take novo sai do maior TK da aba "<PRODUTO> Takes", e o catálogo do editor sincroniza com ela a cada
     minuto (185f135). O TK 411 repetido veio do catálogo da máquina parado no 409;
   - cópia exata montada pela máquina não pode gravar os tempos do corpo contando o hook (linha do tempo +6 s e troca no
