@@ -145,6 +145,9 @@ servidor de 1000 de processamento."
 - **Máquina 24h (VPS da AWS, t3.medium, 2 vCPU, Claude instalado):** substitui o PC do Igor para o que precisa de máquina
   ligada: tocar a fila (`maquina_tarefas`), abrir o Chrome (TikTok, Instagram, Flow/Veo, Drive), minerar e baixar takes,
   planejar, gerar voz/IA e montar o JSON da edição. Não é para render.
+- **Correção de tarefa que a máquina já pegou** (lição de 28/12, AD317 H9 saiu com o avatar errado): editar o `pedido`
+  de uma tarefa em "fazendo" não chega na máquina, porque ela lê o pedido só no início. Correção vira tarefa NOVA (ajuste no
+  mesmo card) ou espera a prévia e vai como "Pedir ajuste"; nunca diga ao Igor que a correção está valendo sem isso.
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
