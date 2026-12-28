@@ -149,6 +149,10 @@ servidor de 1000 de processamento."
   exata cópia desse criativo, só inserir mais takes"): a base é o vídeo que está no ar (mesmo avatar, mesmo áudio, mesma
   edição, takes como inserts para trocar no editor). Nunca refazer do zero, trocar avatar, gerar voz ou aplicar regra nova
   que ele não pediu. Antes de criar a tarefa, confirme com ele qual vídeo é o original.
+  - Na cópia exata, a legenda e os títulos estão queimados na base: todo insert recria a legenda e o título por cima, no
+    mesmo estilo, senão somem (AD287/AD279, 28/12). Trecho da base em que a expert fica parada, olha pra cima, mexe no
+    celular ou não gesticula é coberto por take (ou trocado por trecho bom do mesmo avatar).
+  - PIII vale também na cópia exata (Igor 28/12: "todas as reedições com PIII"), medido no áudio final.
 - **Erros do editor de 28/12 que não podem voltar** (Igor: "foram erros que têm que ser corrigidos"):
   - card criado à mão em `lab_edicoes` tem `anuncio` igual ao nome do roteiro (ex.: "SDA AD279 REED"); o editor agora
     acha também por `previa.roteiro_arquivo` (criativos-sda 584ebc6);
