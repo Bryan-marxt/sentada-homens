@@ -171,7 +171,12 @@ servidor de 1000 de processamento."
   o AD287 REED duas vezes, os renders do AD350/351/352 e as prévias do ZEL, que voltaram pra fila e recomeçaram; Igor:
   "voltou pra fila meu deus"). Antes do push, `select … from maquina_tarefas where estado='fazendo'`: se tiver tarefa
   longa (prévia, render, lip sync), espere ela terminar ou combine o horário com o Igor. Mudança de código fica num branch
-  até a janela livre.
+  até a janela livre. Causa achada (diagnóstico b32a4676): o `pgrep -f "painel_lab.py atender"` do render_maquina_script
+  casava com o prompt das tarefas e mandava SIGTERM; corrigido às 19h30 UTC (padrão ancorado no python, adotado). Depois de
+  publicar, conferir que nenhuma tarefa caiu com "saida 143".
+- **Cor do lip sync** (28/12, AD352 desbotado): take de iPhone é HDR (HLG/bt2020) e o DreamFace apaga a marcação de cor.
+  `producao.igualar_cor` (no `sincronizar` e no `lipsync_curto cortar`) recoloca a marcação da base e confere 5 quadros;
+  se não bater, para. Na revisão do final, comparar a cor com a prévia aprovada.
 - **Publicar o tgtracker daqui** (28/12): produção = projeto Vercel `tgtracker-novo` a partir do branch
   `claude/affectionate-wozniak-9f6kkl` (vários terminais publicam dele: commit em cima do último, sem force). Push e
   redeploy são cancelados pelo "Ignored Build Step"; publica com o conector da Vercel `create_deployment` (target
