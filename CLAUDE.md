@@ -156,8 +156,10 @@ servidor de 1000 de processamento."
 - **Erros do editor de 28/12 que não podem voltar** (Igor: "foram erros que têm que ser corrigidos"):
   - card criado à mão em `lab_edicoes` tem `anuncio` igual ao nome do roteiro (ex.: "SDA AD279 REED"); o editor agora
     acha também por `previa.roteiro_arquivo` (criativos-sda 584ebc6). Aprovar card sem "|maquina-" na chave não abria
-    o render final (AD317 H9 REED, 28/12): o gatilho `lab_edicao_decisao_maquina` agora aceita também card com
-    `previa.tarefa_id`;
+    o render final (AD317 H9 REED, 28/12; Igor: "independente de onde eu abrir a tarefa, tem que abrir correta"): o
+    gatilho `lab_edicao_decisao_maquina` vale para todo card, venha de onde vier, e acha a tarefa da prévia por
+    `previa.tarefa_id`, pelo id na chave ou pelo `pedido.lab_chave`; sem tarefa, o card vai para "erro" com o aviso
+    (nunca fica parado em "esperando um PC"). Card criado à mão leva `previa.tarefa_id` e `pedido.lab_chave` na tarefa;
   - número de take novo sai do maior TK da aba "<PRODUTO> Takes", e o catálogo do editor sincroniza com ela a cada
     minuto (185f135). O TK 411 repetido veio do catálogo da máquina parado no 409;
   - cópia exata montada pela máquina não pode gravar os tempos do corpo contando o hook (linha do tempo +6 s e troca no
