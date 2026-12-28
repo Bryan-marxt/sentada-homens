@@ -177,6 +177,12 @@ servidor de 1000 de processamento."
 - **Cor do lip sync** (28/12, AD352 desbotado): take de iPhone é HDR (HLG/bt2020) e o DreamFace apaga a marcação de cor.
   `producao.igualar_cor` (no `sincronizar` e no `lipsync_curto cortar`) recoloca a marcação da base e confere 5 quadros;
   se não bater, para. Na revisão do final, comparar a cor com a prévia aprovada.
+- **Card aprovado abre a pasta de Aprovados da remessa** (Igor 28/12, R65: "toda vez eu tenho que te corrigir isso…
+  grava isso"): todo card de criativo tem o link da pasta da remessa ("Pasta da remessa …"); sem ele o gatilho
+  `lab_edicao_organiza_pasta` não organizava (AD350/AD351 ficaram fora de Aprovados). Agora o gatilho acha a pasta no
+  resultado das tarefas do card (`pasta_remessa`/`pasta_drive`), grava o link e cria a tarefa `organizar_remessa`, que
+  devolve `aprovados_url`; o gatilho `lab_organizar_link_aprovados` grava "Pasta Aprovados" nos cards aprovados dessa
+  pasta, e o botão "Abrir pasta no Drive" abre ela.
 - **Publicar o tgtracker daqui** (28/12): produção = projeto Vercel `tgtracker-novo` a partir do branch
   `claude/affectionate-wozniak-9f6kkl` (vários terminais publicam dele: commit em cima do último, sem force). Push e
   redeploy são cancelados pelo "Ignored Build Step"; publica com o conector da Vercel `create_deployment` (target
