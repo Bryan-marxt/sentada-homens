@@ -167,6 +167,13 @@ servidor de 1000 de processamento."
 - **Correção de tarefa que a máquina já pegou** (lição de 28/12, AD317 H9 saiu com o avatar errado): editar o `pedido`
   de uma tarefa em "fazendo" não chega na máquina, porque ela lê o pedido só no início. Correção vira tarefa NOVA (ajuste no
   mesmo card) ou espera a prévia e vai como "Pedir ajuste"; nunca diga ao Igor que a correção está valendo sem isso.
+- **Publicar o tgtracker daqui** (28/12): produção = projeto Vercel `tgtracker-novo` a partir do branch
+  `claude/affectionate-wozniak-9f6kkl` (vários terminais publicam dele: commit em cima do último, sem force). Push e
+  redeploy são cancelados pelo "Ignored Build Step"; publica com o conector da Vercel `create_deployment` (target
+  production, gitSource do branch + sha) passando `projectSettings.commandForIgnoringBuildStep: "exit 1"`. Edge function:
+  `gh api -X POST repos/Bryan-marxt/tgtracker/actions/workflows/deploy-esteira.yml/dispatches -f ref=<branch>
+  -f 'inputs[funcoes]=creative-lab'`. Editor/prévia do Lab = bundles de criativos-sda edicao/painel em
+  public/creative-lab-painel e public/creative-lab-previa (nome com data, index.html apontando).
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
