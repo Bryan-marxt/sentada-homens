@@ -149,6 +149,13 @@ servidor de 1000 de processamento."
   exata cópia desse criativo, só inserir mais takes"): a base é o vídeo que está no ar (mesmo avatar, mesmo áudio, mesma
   edição, takes como inserts para trocar no editor). Nunca refazer do zero, trocar avatar, gerar voz ou aplicar regra nova
   que ele não pediu. Antes de criar a tarefa, confirme com ele qual vídeo é o original.
+- **Erros do editor de 28/12 que não podem voltar** (Igor: "foram erros que têm que ser corrigidos"):
+  - card criado à mão em `lab_edicoes` tem `anuncio` igual ao nome do roteiro (ex.: "SDA AD279 REED"); o editor agora
+    acha também por `previa.roteiro_arquivo` (criativos-sda 584ebc6);
+  - número de take novo sai do maior TK da aba "<PRODUTO> Takes", e o catálogo do editor sincroniza com ela a cada
+    minuto (185f135). O TK 411 repetido veio do catálogo da máquina parado no 409;
+  - cópia exata montada pela máquina não pode gravar os tempos do corpo contando o hook (linha do tempo +6 s e troca no
+    trecho errado). Correção pedida nas tarefas b9e19e9c / 964ad05d.
 - **Correção de tarefa que a máquina já pegou** (lição de 28/12, AD317 H9 saiu com o avatar errado): editar o `pedido`
   de uma tarefa em "fazendo" não chega na máquina, porque ela lê o pedido só no início. Correção vira tarefa NOVA (ajuste no
   mesmo card) ou espera a prévia e vai como "Pedir ajuste"; nunca diga ao Igor que a correção está valendo sem isso.
