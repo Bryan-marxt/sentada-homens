@@ -167,6 +167,11 @@ servidor de 1000 de processamento."
 - **Correção de tarefa que a máquina já pegou** (lição de 28/12, AD317 H9 saiu com o avatar errado): editar o `pedido`
   de uma tarefa em "fazendo" não chega na máquina, porque ela lê o pedido só no início. Correção vira tarefa NOVA (ajuste no
   mesmo card) ou espera a prévia e vai como "Pedir ajuste"; nunca diga ao Igor que a correção está valendo sem isso.
+- **Não publicar no main da criativos-sda com tarefa rodando na máquina** (28/12: os pushes das 18h31 e 19h02 derrubaram
+  o AD287 REED duas vezes, os renders do AD350/351/352 e as prévias do ZEL, que voltaram pra fila e recomeçaram; Igor:
+  "voltou pra fila meu deus"). Antes do push, `select … from maquina_tarefas where estado='fazendo'`: se tiver tarefa
+  longa (prévia, render, lip sync), espere ela terminar ou combine o horário com o Igor. Mudança de código fica num branch
+  até a janela livre.
 - **Publicar o tgtracker daqui** (28/12): produção = projeto Vercel `tgtracker-novo` a partir do branch
   `claude/affectionate-wozniak-9f6kkl` (vários terminais publicam dele: commit em cima do último, sem force). Push e
   redeploy são cancelados pelo "Ignored Build Step"; publica com o conector da Vercel `create_deployment` (target
