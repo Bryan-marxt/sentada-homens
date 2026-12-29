@@ -42,6 +42,23 @@ que ser coisa real… a copy também não ficou boa… a gente tá usando a inte
 - As mesmas regras estão gravadas para os agentes (`ofertas_time_eventos` tipo `pedido_do_dono` nos cargos criativos,
   copy, estrategia, edicao, takes) e na máquina de render (`app_config.render_maquina_prompt`, "REGRA DO DONO 17/11").
 
+## Modelar anúncio = dissecar no Gemini + mapear no Spy + TG Copy (Igor, 29/12)
+"Isso tem q ser regra na skill, mais um erro.. sempre q formos modelar um anuncio, tem que dissecar ele completo pelo
+processo do gemini, mapear no spy do creative lab do produto... e seguir as regras da skill de copy de modelagem."
+(Lição da R67 do SDA para o YouTube, modelada só pela transcrição dos anúncios e escrita no terminal.)
+
+- Antes de escrever qualquer copy modelada, cada anúncio de referência precisa de: (1) dissecação COMPLETA pelo Gemini
+  (`scripts/ia_externa.py dissecar`, padrão `references/dissecagem.md` da criativos-sda, gravada em `dissecagens`);
+  (2) bloco na aba "<COD> Spy" do Creative Lab do produto. Faltou: tarefa `mapear_spy` ("Dissecar envios do Spy") e só
+  depois a copy.
+- Vale para qualquer fonte (Biblioteca da Meta, Google Ads Transparency/YouTube, TikTok, orgânico). Transcrição ou
+  legenda do vídeo não é dissecação.
+- A copy é escrita pela TG Copy no modo `modelar` (com a copy-senior), com o validador e a revisão independente (nota 8
+  ou mais). Este terminal NÃO escreve copy de modelagem para mandar à máquina como "copy literal": ele pede a tarefa.
+- Gravado na TG Copy, na tg-modelagem, em `references/referencias-externas.md`, no `validar_payload.py` (exige
+  `meta.referencia.spy`), em `app_config.copy_diaria_instrucoes_redator/revisor` e em `ofertas_time_eventos`
+  (`pedido_do_dono`: copy, criativos, nicho, analise, estrategia, edicao, anuncios).
+
 ## Mineração e dissecação: sobrevivência = só infoproduto (Igor, 17/11)
 "Tem muita oferta de sobrevivência que foi minerada que não é infoproduto."
 
