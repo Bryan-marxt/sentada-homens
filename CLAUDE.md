@@ -144,3 +144,12 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Toda campanha publicada fica acompanhada na dashboard do produto (Igor, 31/12)
+"Sempre que subirmos uma campanha de um produto numa conta, nova ou não, conferir se na dashboard daquele produto essas
+contas estão marcadas para acompanhar o tráfego… sem risco de me deixar esquecer."
+
+- A cada publicação (Publicar Ads, chat, WhatsApp, este terminal), a conta entra na dashboard do produto
+  (`realtime_dashboards.account_ids`, achada pelo começo do nome da campanha) e, por ela, sincroniza no dashboard geral
+  (`account_sync_settings`). O `publicar` do tg-ads-mcp faz isso sozinho e devolve o campo `dashboard`.
+- Sem dashboard do produto: avisar e perguntar onde pôr (ou criar). Ao fim de cada subida, dizer em qual dashboard ficou.
