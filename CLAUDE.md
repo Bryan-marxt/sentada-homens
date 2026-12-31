@@ -144,3 +144,17 @@ servidor de 1000 de processamento."
 - **Render (Remotion Lambda da AWS, São Paulo, concorrência 1.000):** todo render de criativo vai para lá
   (`edicao.py render … --nuvem` ou `--paralelo`, passo a passo em references/edicao.md da Criativos SDA). Na máquina 24h,
   só `npx remotion still` para conferir quadros. Chave em `chaves/aws.txt` da skill, nunca no GitHub.
+
+## Edição dos ads: checklist do TXT "Alterações nos ads" (Igor, 31/12)
+"Siga à risca aquele documento TXT para que não tenhamos erros semelhantes." Vale para todo ad editado (não só SDA).
+
+- Takes: nenhum take repetido no mesmo anúncio; variar e preferir os inserts mais novos do banco; takes a até 2 s um do
+  outro viram um trecho só.
+- Todo take/insert entra em tela dividida. Na tela dividida a legenda vai para o meio e depois volta à posição fixa.
+- Lettering na tela: sem legenda. Título/headline: pode headline + legenda. Headline nunca colada no topo (margem ou
+  meio); headline e legenda no meio = headline em cima da legenda, sem encostar.
+- Áudio: tudo a 1,15x; erro de fala ou repetição da expert sai, fica só a versão certa; nunca cortar a última sílaba
+  (folga curta no fim da frase, sem picotar).
+- SDA: fala de "sentada" ou que pede demonstração usa os takes de sentada da Vanessa (TK 626 a 633, de 28/12).
+- Conferir cada ad pelo checklist do TXT antes de mandar (a tarefa devolve `resultado.checklist_txt`).
+- Gravado em `ofertas_time_eventos` (`pedido_do_dono`, chaves edicao, criativos, takes).
